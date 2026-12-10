@@ -1,0 +1,18 @@
+description = "Phase 7 (Fresh-Context Independent Review): Spawn an unbiased clean-slate reviewer to check requirements vs code quality separately (Lanes 1-3)"
+
+prompt = """
+Invoke the allrounder-workflow skill at Phase 7: Independent Fresh-Context Review & Bounded Fix Loop (for Lanes 1-3; skip for Lane 0).
+
+Plain-English Purpose: Avoid author tunnel vision by having a brand-new, clean-context reviewer ("Goldfish") inspect the work from scratch.
+
+Steps:
+1. Freeze edits temporarily (check-freeze) and spawn clean-context reviewers with no prior chat history.
+2. Keep two review axes separate:
+   - Spec Compliance: Does the code actually fulfill SPEC.md / user requirements? (Can a fresh Goldfish reviewer understand it?)
+   - Engineering Standards: Is it clean, minimal, secure, and accessible?
+3. Report only verified/repro-proven issues (interrogate), remove AI bloat/dead code (unslop), and cap fix-and-recheck cycles at <=5 rounds (circuit breaker + "Rulings I made" if exceeded).
+4. Record any spec changes in a Spec Delta / drift report.
+
+Exit Gate: Fresh-context review passes both Spec and Standards within <=5 rounds. Proceed to Phase 8.
+User Narration: Explain Step 7 (Spec vs Standards review findings and rounds), recommend /allrounder-check-freeze (write lock), /allrounder-ui-unslop (UI redline + RTL), /allrounder-unslop (bloat removal), and /allrounder-egm-review-loop, and state Next -> Phase 8 (/allrounder-p8).
+"""

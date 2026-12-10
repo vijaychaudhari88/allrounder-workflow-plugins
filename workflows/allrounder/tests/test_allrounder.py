@@ -1,0 +1,654 @@
+#!/usr/bin/env python3
+"""Unit and CLI integration tests for the Allrounder Workflow CLI."""
+
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parent.parent
+BIN = ROOT / "bin" / "allrounder.py"
+sys.path.insert(0, str(ROOT / "bin"))
+
+import allrounder  # noqa: E402
+
+IMPL = sys.modules.get("_allrounder_impl", allrounder)
+GIT = shutil.which("git")
+
+
+def _git(cwd: Path, *args: str) -> None:
+    subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
+
+
+class TestAllrounderDefectFixes(unittest.TestCase):
+    def test_nonexistent_root_fails_gate(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out = allrounder.run_check_gate(Path(tmp) / "no-such-dir")
+            self.assertFalse(out["passed"])
+            self.assertIn("ROOT_INVALID", out["failure_codes"])
+            self.assertIn("not a directory", "\n".join(out["errors"]))
+
+    def test_scaffold_substitutes_agents_template_vars(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "proj"
+            allrounder.run_scaffold(dest, lane=0, target="script")
+            text = (dest / "AGENTS.md").read_text(encoding="utf-8")
+            self.assertNotIn("{{ALLROUNDER_CLI}}", text)
+            self.assertNotIn("{{ALLROUNDER_DOC}}", text)
+            self.assertIn("skills/allrounder-workflow/bin/allrounder.py", text)
+            self.assertIn("skills/allrounder-workflow/SKILL.md", text)
+
+            installed = Path(tmp) / "installed"
+            fake_wf = installed / ".opencode" / "skills" / "allrounder-workflow"
+            with mock.patch.object(IMPL, "WORKFLOW_ROOT", fake_wf):
+                allrounder.run_scaffold(installed, lane=0, target="script")
+            installed_text = (installed / "AGENTS.md").read_text(encoding="utf-8")
+            self.assertIn(".opencode/skills/allrounder-workflow/bin/allrounder.py", installed_text)
+            self.assertIn(".opencode/skills/allrounder-workflow/SKILL.md", installed_text)
+
+    def test_lane0_non_git_skips_overflow_with_warning(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for i in range(6):
+                (root / f"f{i}.py").write_text(f"x = {i}\n", encoding="utf-8")
+            out = allrounder.run_check_gate(root, lane=0)
+            self.assertTrue(out["passed"], msg=str(out))
+            self.assertNotIn("LANE0_OVERFLOW", out["failure_codes"])
+            self.assertTrue(any("skipped" in w for w in out["warnings"]))
+
+    def test_skill_pack_integrity_in_installed_layout(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            skill_wf = root / ".opencode" / "skills" / "allrounder-workflow"
+            cmd_dir = skill_wf / "commands"
+            cmd_dir.mkdir(parents=True)
+            (cmd_dir / "README.md").write_text("# Commands\n/demo\n", encoding="utf-8")
+            (cmd_dir / "demo.md").write_text("# Demo\n", encoding="utf-8")
+            (root / ".opencode" / "skills" / "release-manifest.json").write_text('{"files":{}}', encoding="utf-8")
+            (skill_wf / "upstream-sources.json").write_text(
+                json.dumps(
+                    {
+                        "sources": [
+                            {
+                                "id": 7,
+                                "adopted": [
+                                    {
+                                        "local_files": [
+                                            "skills/missing.md",
+                                            "workflows/allrounder/templates/SPEC.template.md",
+                                        ]
+                                    }
+                                ],
+                            }
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            with mock.patch.object(IMPL, "WORKFLOW_ROOT", skill_wf):
+                errors = allrounder._audit_skill_pack_integrity(root)
+            joined = "\n".join(errors)
+            self.assertIn("demo.md: missing matching .toml", joined)
+            self.assertIn("missing entry for skills/allrounder-workflow/commands/demo.md", joined)
+            self.assertIn("missing local_file skills/missing.md", joined)
+            self.assertNotIn("SPEC.template.md", joined)
+
+    def test_manifest_sha_checked_only_in_source_layout(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            rel = "skills/allrounder-workflow/commands/demo.md"
+            manifest = {"files": {rel: {"sha256": "0" * 64}}}
+            installed_wf = root / ".opencode" / "skills" / "allrounder-workflow"
+            (installed_wf / "commands").mkdir(parents=True)
+            (installed_wf / "commands" / "demo.md").write_text("# Demo\n", encoding="utf-8")
+            (root / ".opencode" / "skills" / "release-manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            with mock.patch.object(IMPL, "WORKFLOW_ROOT", installed_wf):
+                installed_errors = allrounder._audit_skill_pack_integrity(root)
+            self.assertFalse(any("stale SHA-256" in e for e in installed_errors), installed_errors)
+
+            source_wf = root / "skills" / "allrounder-workflow"
+            (source_wf / "commands").mkdir(parents=True)
+            (source_wf / "commands" / "demo.md").write_text("# Demo\n", encoding="utf-8")
+            (root / "skills" / "release-manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            (root / "workflows" / "allrounder").mkdir(parents=True)
+            with mock.patch.object(IMPL, "WORKFLOW_ROOT", source_wf):
+                source_errors = allrounder._audit_skill_pack_integrity(root)
+            self.assertTrue(any("stale SHA-256" in e for e in source_errors), source_errors)
+
+    def test_missing_git_degrades_to_non_git_paths(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with mock.patch.object(allrounder.shutil, "which", return_value=None):
+                doctor = allrounder.run_doctor(root)
+                fp = allrounder._compute_workspace_fingerprint(root)
+                receipt = allrounder._resolve_receipt_path(root)
+            self.assertFalse(doctor["git"]["is_repo"])
+            self.assertEqual(fp["vcs"], "none")
+            self.assertIn("allrounder-proofs", receipt.as_posix())
+
+    def test_prove_run_user_errors_exit_2(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            escape = subprocess.run(
+                [sys.executable, str(BIN), "prove-run", "--root", str(root), "--cwd", "..", "--", "echo", "hi"],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(escape.returncode, 2)
+            self.assertIn("must stay inside", escape.stderr)
+            missing = subprocess.run(
+                [sys.executable, str(BIN), "prove-run", "--root", str(root), "--", "definitely-not-a-real-executable-xyz"],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(missing.returncode, 2)
+            self.assertIn("prove-run:", missing.stderr)
+
+    def test_receipt_command_is_redacted(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            secret = "sk-ant-" + "a1" * 12
+            out = allrounder.run_prove_run(root, ["python3", "-c", f"print('{secret}')"], lane=1)
+            receipt_path = Path(out["receipt_path"])
+            try:
+                receipt_text = receipt_path.read_text(encoding="utf-8")
+            finally:
+                receipt_path.unlink(missing_ok=True)
+            self.assertNotIn(secret, receipt_text)
+            self.assertIn("[REDACTED]", receipt_text)
+
+    def test_non_object_receipt_json_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            receipt_path = allrounder._resolve_receipt_path(root)
+            receipt_path.parent.mkdir(parents=True, exist_ok=True)
+            receipt_path.write_text("[]\n", encoding="utf-8")
+            try:
+                gate = allrounder.run_check_gate(root, lane=1)
+            finally:
+                receipt_path.unlink(missing_ok=True)
+            self.assertFalse(gate["passed"])
+            self.assertEqual(gate["receipt_status"], "stale")
+
+    def test_prove_run_tolerates_non_object_receipt(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            receipt_path = allrounder._resolve_receipt_path(root)
+            receipt_path.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                for bad_receipt in ("[]\n", '{"fingerprint": [], "checks": 3}\n'):
+                    receipt_path.write_text(bad_receipt, encoding="utf-8")
+                    out = allrounder.run_prove_run(root, ["python3", "-c", "print('ok')"], lane=1)
+                    self.assertEqual(out["exit_code"], 0)
+            finally:
+                receipt_path.unlink(missing_ok=True)
+
+    def test_corrupt_pack_json_is_reported_as_gate_error(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "skills").mkdir()
+            (root / "skills" / "release-manifest.json").write_text("{not json", encoding="utf-8")
+            wf = root / "workflows" / "allrounder"
+            wf.mkdir(parents=True)
+            (wf / "upstream-sources.json").write_text("[bad", encoding="utf-8")
+            gate = allrounder.run_check_gate(root)
+            joined = "\n".join(gate["errors"])
+            self.assertIn("release-manifest.json: invalid JSON", joined)
+            self.assertIn("upstream-sources.json: invalid JSON", joined)
+
+    def test_wrong_shape_pack_json_does_not_crash(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cmd_dir = root / "skills" / "allrounder-workflow" / "commands"
+            cmd_dir.mkdir(parents=True)
+            (cmd_dir / "demo.md").write_text("# Demo\n", encoding="utf-8")
+            (root / "skills" / "release-manifest.json").write_text(
+                json.dumps({"files": {"skills/allrounder-workflow/commands/demo.md": "not-an-entry"}}), encoding="utf-8"
+            )
+            wf = root / "workflows" / "allrounder"
+            wf.mkdir(parents=True)
+            (wf / "upstream-sources.json").write_text(
+                json.dumps({"sources": [1, {"id": 2, "adopted": [{"local_files": [3, "skills/missing.md"]}]}]}),
+                encoding="utf-8",
+            )
+            errors = allrounder._audit_skill_pack_integrity(root)
+            self.assertIn("missing local_file skills/missing.md", "\n".join(errors))
+
+    def test_verify_ledger_preserves_preamble_and_contains_paths(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "app.py").write_text("def add(a, b):\n    return a + b\n", encoding="utf-8")
+            ledger_dir = root / "verify"
+            ledger_dir.mkdir()
+            ledger = ledger_dir / "ledger.tsv"
+            ledger.write_text(
+                "# verification ledger\n"
+                "# generated by hand\n"
+                "\n"
+                "id\tfile\tsha256\tproperty\tstatus\n"
+                "malformed row without tabs\n"
+                "p1\tapp.py\toutdated00000000\tinvariant\tstale\n"
+                "p2\t../../etc/hostname\toutdated00000000\tescape\tstale\n",
+                encoding="utf-8",
+            )
+            res = allrounder.run_verify_ledger(root)
+            self.assertFalse(res["passed"])
+            self.assertEqual(res["stale"], ["p1"])
+            self.assertEqual(res["outside"], ["p2"])
+
+            allrounder.run_verify_ledger(root, sync=True)
+            synced = ledger.read_text(encoding="utf-8").splitlines()
+            self.assertIn("# verification ledger", synced)
+            self.assertIn("# generated by hand", synced)
+            self.assertIn("malformed row without tabs", synced)
+            self.assertIn("id\tfile\tsha256\tproperty\tstatus", synced)
+            self.assertIn("p2\t../../etc/hostname\toutdated00000000\tescape\toutside", synced)
+            self.assertTrue(any(line.startswith("p1\tapp.py\t") and line.endswith("\tverified") for line in synced))
+
+    def test_proxy_only_heuristic_keeps_legitimate_commands(self) -> None:
+        self.assertFalse(allrounder._is_proxy_only_command("echo building && make test"))
+        self.assertFalse(allrounder._is_proxy_only_command("python3 -m unittest workflows/allrounder/tests/test_allrounder.py"))
+        self.assertTrue(allrounder._is_proxy_only_command("python3 allrounder.py check-gate --root ."))
+        self.assertTrue(allrounder._is_proxy_only_command("echo hello"))
+        self.assertTrue(allrounder._is_proxy_only_command('python3 -c "print(1)"'))
+
+    def test_prove_run_without_fcntl(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "ok.py").write_text("assert True\n", encoding="utf-8")
+            with mock.patch.object(IMPL, "fcntl", None):
+                out = allrounder.run_prove_run(root, ["python3", "ok.py"], lane=1)
+            Path(out["receipt_path"]).unlink(missing_ok=True)
+            self.assertEqual(out["exit_code"], 0)
+
+
+@unittest.skipUnless(GIT, "git is required for VCS tests")
+class TestAllrounderVcsDefectFixes(unittest.TestCase):
+    def _init_repo(self, path: Path) -> None:
+        _git(path, "init", "-q")
+        _git(path, "config", "user.email", "test@example.com")
+        _git(path, "config", "user.name", "Test")
+
+    def test_check_diff_covers_staged_deleted_and_non_git(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            self._init_repo(repo)
+            target = repo / "test_sample.py"
+            target.write_text("assert True\n", encoding="utf-8")
+            _git(repo, "add", ".")
+            _git(repo, "commit", "-qm", "init")
+
+            target.write_text("# @ts-ignore\nassert True\n", encoding="utf-8")
+            _git(repo, "add", "test_sample.py")
+            staged = allrounder.run_check_gate(repo, check_diff=True)
+            self.assertFalse(staged["passed"])
+            self.assertIn("added suppression", "\n".join(staged["errors"]))
+
+            _git(repo, "reset", "-q")
+            unstaged = allrounder.run_check_gate(repo, check_diff=True)
+            self.assertFalse(unstaged["passed"])
+            self.assertIn("added suppression", "\n".join(unstaged["errors"]))
+
+            _git(repo, "checkout", "--", "test_sample.py")
+            target.unlink()
+            _git(repo, "add", "-A")
+            deleted = allrounder.run_check_gate(repo, check_diff=True)
+            self.assertFalse(deleted["passed"])
+            self.assertIn("removed test assertion", "\n".join(deleted["errors"]))
+
+            with tempfile.TemporaryDirectory() as nogit:
+                outside = allrounder.run_check_gate(Path(nogit), check_diff=True)
+                self.assertFalse(outside["passed"])
+                self.assertIn("git diff HEAD failed", "\n".join(outside["errors"]))
+
+    def test_untracked_subdirectory_file_is_fingerprinted_and_counted(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            self._init_repo(repo)
+            sub = repo / "sub"
+            sub.mkdir()
+            (repo / "tracked.txt").write_text("x\n", encoding="utf-8")
+            _git(repo, "add", ".")
+            _git(repo, "commit", "-qm", "init")
+
+            new = sub / "new.txt"
+            new.write_text("a\n", encoding="utf-8")
+            first = allrounder._compute_workspace_fingerprint(sub)
+            new.write_text("b\n", encoding="utf-8")
+            second = allrounder._compute_workspace_fingerprint(sub)
+            self.assertNotEqual(first["tree_digest"], second["tree_digest"])
+
+            touched, changed_lines = allrounder._lane0_diff_stats(sub, second)
+            self.assertIn("sub/new.txt", touched)
+            self.assertEqual(changed_lines, 1)
+
+    def test_unborn_head_check_diff_and_lane0(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            _git(repo, "init", "-q")
+            _git(repo, "config", "user.email", "test@example.com")
+            _git(repo, "config", "user.name", "Test")
+
+            (repo / "app.ts").write_text("// @ts-ignore\nconst x: number = 'y';\n", encoding="utf-8")
+            _git(repo, "add", "app.ts")
+            gate = allrounder.run_check_gate(repo, check_diff=True)
+            joined = "\n".join(gate["errors"])
+            self.assertNotIn("git diff HEAD failed", joined)
+            self.assertIn("added suppression", joined)
+
+            for i in range(6):
+                (repo / f"f{i}.py").write_text("x = 1\n" * 50, encoding="utf-8")
+            _git(repo, "add", ".")
+            lane0 = allrounder.run_check_gate(repo, lane=0)
+            self.assertIn("LANE0_OVERFLOW", lane0["failure_codes"])
+
+    def test_receipt_staleness_in_repo_subdirectory(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            self._init_repo(repo)
+            sub = repo / "sub"
+            sub.mkdir()
+            (sub / "app.py").write_text("x = 1\n", encoding="utf-8")
+            _git(repo, "add", ".")
+            _git(repo, "commit", "-qm", "init")
+
+            proof = allrounder.run_prove_run(sub, ["python3", "-c", "import sys; sys.exit(0)"], lane=1)
+            self.assertEqual(proof["exit_code"], 0)
+            self.assertEqual(proof["fingerprint"].get("unreadable"), [])
+
+            (sub / "app.py").write_text("x = 2\n", encoding="utf-8")
+            gate = allrounder.run_check_gate(sub, lane=1)
+            self.assertFalse(gate["passed"])
+            self.assertIn("RECEIPT_STALE", gate["failure_codes"])
+
+    def test_receipt_recorded_on_dirty_tree_is_stale_after_revert(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            self._init_repo(repo)
+            target = repo / "test_app.py"
+            target.write_text("assert False\n", encoding="utf-8")
+            _git(repo, "add", ".")
+            _git(repo, "commit", "-qm", "init")
+
+            target.write_text("assert True\n", encoding="utf-8")
+            proof = allrounder.run_prove_run(repo, ["python3", "test_app.py"], lane=1)
+            self.assertEqual(proof["exit_code"], 0)
+
+            _git(repo, "checkout", "--", "test_app.py")
+            gate = allrounder.run_check_gate(repo, lane=1)
+            self.assertFalse(gate["passed"])
+            self.assertIn("RECEIPT_STALE", gate["failure_codes"])
+
+    def test_lane0_git_still_flags_overflow(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            self._init_repo(repo)
+            for i in range(3):
+                (repo / f"f{i}.py").write_text("x = 0\n", encoding="utf-8")
+            _git(repo, "add", ".")
+            _git(repo, "commit", "-qm", "init")
+            for i in range(3):
+                (repo / f"f{i}.py").write_text("x = 1\n", encoding="utf-8")
+            gate = allrounder.run_check_gate(repo, lane=0)
+            self.assertIn("LANE0_OVERFLOW", gate["failure_codes"])
+
+    def test_git_fingerprint_hashes_large_changed_file_content(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            self._init_repo(repo)
+            big = repo / "big.bin"
+            size = 2 * 1024 * 1024 + 32
+            big.write_bytes(b"a" * size)
+            _git(repo, "add", ".")
+            _git(repo, "commit", "-qm", "init")
+
+            big.write_bytes(b"b" * size)
+            first = allrounder._compute_workspace_fingerprint(repo)
+            big.write_bytes(b"c" * size)
+            second = allrounder._compute_workspace_fingerprint(repo)
+            self.assertNotEqual(first["tree_digest"], second["tree_digest"])
+
+
+class TestAllrounderClassify(unittest.TestCase):
+    def test_routes_small_script_to_lane_0(self) -> None:
+        res = allrounder.classify_task(
+            "Write a small bash script to rotate logs",
+            files=1,
+            lines=40,
+        )
+        self.assertEqual(res["lane"], 0)
+        self.assertFalse(res["spec_required"])
+        self.assertEqual([p["id"] for p in res["profiles"]], ["script"])
+
+    def test_routes_standard_single_surface_to_lane_1(self) -> None:
+        res = allrounder.classify_task(
+            "Add pagination controls to the product table in React",
+            files=4,
+            lines=180,
+        )
+        self.assertEqual(res["lane"], 1)
+        self.assertFalse(res["spec_required"])
+        self.assertEqual(res["profiles"][0]["id"], "web")
+
+    def test_routes_cross_platform_app_to_lane_2(self) -> None:
+        res = allrounder.classify_task(
+            "Build shared OAuth authentication across Android, macOS, and backend API",
+            multi_component=True,
+        )
+        self.assertEqual(res["lane"], 2)
+        self.assertTrue(res["spec_required"])
+        ids = {p["id"] for p in res["profiles"]}
+        self.assertTrue({"android", "macos", "backend"}.issubset(ids))
+
+    def test_routes_ai_eval_task_to_lane_3(self) -> None:
+        res = allrounder.classify_task(
+            "Optimize RAG retriever and build an MCP server eval harness",
+        )
+        self.assertEqual(res["lane"], 3)
+        self.assertTrue(res["spec_required"])
+        self.assertEqual(res["profiles"][0]["id"], "ai")
+
+    def test_detect_repo_profiles_on_temp_android_and_desktop_repos(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            (t / "build.gradle.kts").write_text("", encoding="utf-8")
+            (t / "package.json").write_text(json.dumps({"devDependencies": {"electron": "30.0.0"}}), encoding="utf-8")
+            detected = allrounder.detect_repo_profiles(t)
+            self.assertIn("android", detected)
+            self.assertIn("desktop", detected)
+
+
+class TestAllrounderScaffoldAndGate(unittest.TestCase):
+    def test_scaffold_respects_lane_and_no_overwrite(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp)
+            out1 = allrounder.run_scaffold(dest, lane=0, target="script")
+            self.assertFalse((dest / "SPEC.md").exists())
+            self.assertIn("AGENTS.md", out1["created"])
+            self.assertIn("CONTEXT_LEDGER.md", out1["created"])
+
+            (dest / "AGENTS.md").write_text("custom rules\n", encoding="utf-8")
+            out2 = allrounder.run_scaffold(dest, lane=2, target="macos")
+            self.assertIn("AGENTS.md", out2["skipped"])
+            self.assertIn("SPEC.md", out2["created"])
+            self.assertEqual((dest / "AGENTS.md").read_text(encoding="utf-8"), "custom rules\n")
+            self.assertTrue((dest / "SPEC.md").exists())
+
+            gate = allrounder.run_check_gate(dest, strict_ledger=True)
+            self.assertTrue(gate["passed"], msg=str(gate))
+
+    def test_check_gate_blocks_stubs_secrets_and_bad_skill_frontmatter(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            allrounder.run_scaffold(repo, lane=2, target="backend")
+            bad_py = repo / "app.py"
+            bad_py.write_text("# " + "TO" + "DO: finish parser\nx = 1\n", encoding="utf-8")
+            bad_swift = repo / "ViewModel.swift"
+            bad_swift.write_text("// " + "FIX" + "ME: wire keychain\n", encoding="utf-8")
+            skill_dir = repo / "skills" / "demo-skill"
+            skill_dir.mkdir(parents=True)
+            (skill_dir / "SKILL.md").write_text(
+                "---\nname: wrong-name\nallowed-tools: [read_file, edit_file]\n---\n",
+                encoding="utf-8",
+            )
+            gate = allrounder.run_check_gate(repo, strict_ledger=True)
+            self.assertFalse(gate["passed"])
+            joined = "\n".join(gate["errors"])
+            self.assertIn("app.py:1: forbidden stub", joined)
+            self.assertIn("ViewModel.swift:1: forbidden stub", joined)
+            self.assertIn("name 'wrong-name' != directory 'demo-skill'", joined)
+            self.assertIn("allowed-tools must be a space-separated string", joined)
+
+    def test_cli_invocation_json(self) -> None:
+        proc = subprocess.run(
+            [sys.executable, str(BIN), "classify", "--task", "Build Windows WPF desktop installer", "--json"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        payload = json.loads(proc.stdout)
+        self.assertEqual(payload["profiles"][0]["id"], "desktop")
+        self.assertIn(payload["lane"], (0, 1, 2, 3))
+        self.assertGreaterEqual(len(payload["active_phases"]), 4)
+
+    def test_phases_command_reports_nine_inclusive_phases(self) -> None:
+        proc = subprocess.run(
+            [sys.executable, str(BIN), "phases", "--json"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        payload = json.loads(proc.stdout)
+        self.assertEqual(payload["total_phases"], 9)
+        self.assertEqual([p["id"] for p in payload["phases"]], list(range(1, 10)))
+        lane0 = allrounder.classify_task("Small bash script", files=1, lines=20)
+        lane2 = allrounder.classify_task("Cross-platform auth migration", multi_component=True)
+        self.assertEqual(len(lane0["active_phases"]), 6)
+        self.assertEqual(len(lane2["active_phases"]), 9)
+
+    def test_verify_ledger_detects_stale_and_syncs_hashes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            src = root / "app.py"
+            src.write_text("def add(a, b):\n    return a + b\n", encoding="utf-8")
+            ledger_dir = root / "verify"
+            ledger_dir.mkdir()
+            ledger = ledger_dir / "ledger.tsv"
+            ledger.write_text("id\tfile\tsha256\tproperty\tstatus\np1\tapp.py\toutdated00000000\tinvariant\tstale\n", encoding="utf-8")
+
+            stale_res = allrounder.run_verify_ledger(root)
+            self.assertFalse(stale_res["passed"])
+            self.assertEqual(stale_res["stale"], ["p1"])
+
+            sync_res = allrounder.run_verify_ledger(root, sync=True)
+            self.assertTrue(sync_res["passed"])
+            self.assertEqual(sync_res["entries"][0]["status"], "verified")
+
+            src.write_text("def add(a, b):\n    return a - b\n", encoding="utf-8")
+            after_edit = allrounder.run_verify_ledger(root)
+            self.assertFalse(after_edit["passed"])
+            self.assertEqual(after_edit["stale"], ["p1"])
+
+    def test_check_gate_catches_pack_and_manifest_drift(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cmd_dir = root / "skills" / "allrounder-workflow" / "commands"
+            cmd_dir.mkdir(parents=True)
+            (cmd_dir / "README.md").write_text("# Commands\n", encoding="utf-8")
+            (cmd_dir / "allrounder-demo.md").write_text("# Demo\n", encoding="utf-8")
+            (root / "skills" / "release-manifest.json").write_text('{"files":{}}', encoding="utf-8")
+            wf = root / "workflows" / "allrounder"
+            wf.mkdir(parents=True)
+            (wf / "upstream-sources.json").write_text(
+                '{"sources":[{"id":99,"adopted":[{"local_files":["skills/missing.md"]}]}]}',
+                encoding="utf-8",
+            )
+            skill_wf = root / "skills" / "allrounder-workflow"
+            (skill_wf / "upstream-sources.json").write_text('{"sources":[]}', encoding="utf-8")
+            gate = allrounder.run_check_gate(root)
+            self.assertFalse(gate["passed"])
+            joined = "\n".join(gate["errors"])
+            self.assertIn("missing matching .toml", joined)
+            self.assertIn("missing /allrounder-demo", joined)
+            self.assertIn("missing entry for skills/allrounder-workflow/commands/allrounder-demo.md", joined)
+            self.assertIn("missing local_file skills/missing.md", joined)
+            self.assertIn("mirror drift: workflows/allrounder/upstream-sources.json != skills/allrounder-workflow/upstream-sources.json", joined)
+
+    def test_greenfield_classify_and_declared_profile_detection(self) -> None:
+        res = allrounder.classify_task("Build a Habit Tracker web app")
+        self.assertEqual(res["lane"], 2)
+        self.assertTrue(res["spec_required"])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            proj = Path(tmp)
+            (proj / "package.json").write_text('{"name":"demo","version":"1.0.0"}', encoding="utf-8")
+            (proj / "AGENTS.md").write_text("- **Target Profile:** `web`\n", encoding="utf-8")
+            profiles = allrounder.detect_repo_profiles(proj)
+            self.assertIn("web", profiles)
+            self.assertNotIn("backend", profiles)
+
+    def test_prove_run_redaction_lane0_and_receipt_gates(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            proj = Path(tmp)
+            (proj / "README.md").write_text("# Doc\n", encoding="utf-8")
+            # Bare check-gate remains backward-compatible
+            bare = allrounder.run_check_gate(proj)
+            self.assertTrue(bare["passed"])
+
+            # Lane 0 doc-only <= 2 files passes without receipt
+            l0_ok = allrounder.run_check_gate(proj, lane=0)
+            self.assertTrue(l0_ok["passed"])
+
+            # Lane 1 without receipt fails with RECEIPT_MISSING
+            l1_miss = allrounder.run_check_gate(proj, lane=1)
+            self.assertFalse(l1_miss["passed"])
+            self.assertIn("RECEIPT_MISSING", l1_miss["failure_codes"])
+
+            # Proxy-only command fails RECEIPT_PROXY_ONLY
+            allrounder.run_prove_run(proj, ["python3", "-c", "print('14 passed')"], lane=1)
+            l1_proxy = allrounder.run_check_gate(proj, lane=1)
+            self.assertFalse(l1_proxy["passed"])
+            self.assertIn("RECEIPT_PROXY_ONLY", l1_proxy["failure_codes"])
+
+            # Failing real command -> RECEIPT_NONZERO_EXIT, then passing re-run replaces it
+            (proj / "test_ok.py").write_text("assert True\n", encoding="utf-8")
+            # Add to git so fingerprint doesn't change between runs
+            subprocess.run(["git", "add", "test_ok.py"], cwd=proj, capture_output=True)
+            subprocess.run(["git", "commit", "-m", "add test_ok"], cwd=proj, capture_output=True)
+            bad = allrounder.run_prove_run(proj, ["python3", "-m", "unittest", "nonexistent_mod"], lane=1)
+            self.assertNotEqual(bad["exit_code"], 0)
+            l1_bad = allrounder.run_check_gate(proj, lane=1)
+            self.assertIn("RECEIPT_NONZERO_EXIT", l1_bad["failure_codes"])
+
+            # Redaction + passing re-run
+            good = allrounder.run_prove_run(proj, ["python3", "-m", "py_compile", "test_ok.py"], lane=1)
+            self.assertEqual(good["exit_code"], 0)
+            # Commit the state after good run so fingerprint matches
+            subprocess.run(["git", "add", "test_ok.py"], cwd=proj, capture_output=True)
+            subprocess.run(["git", "commit", "-m", "test_ok after good"], cwd=proj, capture_output=True)
+            # Run same command again (replaces previous entry in receipt)
+            good2 = allrounder.run_prove_run(proj, ["python3", "-m", "py_compile", "test_ok.py"], lane=1)
+            self.assertEqual(good2["exit_code"], 0)
+            l1_ok = allrounder.run_check_gate(proj, lane=1)
+            self.assertTrue(l1_ok["passed"], l1_ok["errors"])
+
+            # Dirty edit invalidates receipt -> RECEIPT_STALE
+            (proj / "test_ok.py").write_text("assert True\n# v3\n", encoding="utf-8")
+            l1_stale = allrounder.run_check_gate(proj, lane=1)
+            self.assertFalse(l1_stale["passed"])
+            self.assertIn("RECEIPT_STALE", l1_stale["failure_codes"])
+
+            # Redaction helper scrubs secrets
+            red = allrounder._redact_text("Authorization: Bearer secret_token_12345\nAPI_KEY=supersecret\n")
+            self.assertNotIn("secret_token_12345", red)
+            self.assertNotIn("supersecret", red)
+
+
+if __name__ == "__main__":
+    unittest.main()

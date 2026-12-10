@@ -1,0 +1,14 @@
+description = "Arena (from pstack): Run a blinded multi-option / cross-vendor evaluation rubric to pick the best design or solution"
+
+prompt = """
+Invoke the allrounder-workflow skill using the arena pattern (from plugins/pstack, Phases 4 & 6).
+
+Plain-English Purpose: Compare competing designs, prompts, or implementations fairly using a blinded scoring rubric.
+
+Steps:
+1. Define 2+ candidate solutions for the same requirement.
+2. Blind/anonymize candidates before judging to avoid bias.
+3. Score against explicit criteria (correctness, simplicity, edge cases, performance/token cost) and document the winning choice.
+
+User Narration: Explain Phase 4 (Blinded Design Evaluation) findings cleanly, recommend relevant follow-up commands, and state Next -> Record winning architecture, update `SPEC.md`/ADR, and proceed to Phase 5 (`/allrounder-p5`).
+"""

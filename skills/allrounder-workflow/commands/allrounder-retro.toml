@@ -1,0 +1,14 @@
+description = "Retro (from mattpocock/skills): Convert recurring mistakes or review catches into permanent lints, hooks, or tests"
+
+prompt = """
+Invoke the allrounder-workflow skill using retro (from mattpocock/skills, Phase 9).
+
+Plain-English Purpose: Convert recurring mistakes or review catches into permanent automated checks.
+
+Steps:
+1. Review friction, bugs, or review findings from the task.
+2. Turn repeatable catches into deterministic lints, hooks, tests, or skill rules.
+3. Verify `repo check script if present` passes.
+
+User Narration: Explain Phase 9 (Compound Learning) findings cleanly, recommend relevant follow-up commands, and state Next -> Ensure new hooks/lints/evals pass (`allrounder-p8`) before closing via `/allrounder-p9`.
+"""

@@ -1,0 +1,15 @@
+description = "Karpathy Guidelines (from multica-ai/andrej-karpathy-skills): Enforce Think Before Coding, Simplicity First, Surgical Changes, and Goal-Driven Execution"
+
+prompt = """
+Invoke the allrounder-workflow skill using karpathy-guidelines (from multica-ai/andrej-karpathy-skills, Phases 2, 3, 5 & 7).
+
+Plain-English Purpose: Prevent silent guessing, over-engineering, drive-by refactoring, and unverified fixes.
+
+Rules:
+1. Think Before Coding: Surface hidden assumptions and ambiguities instead of silently guessing.
+2. Simplicity First: Write the minimum clean code that solves the task; nothing speculative.
+3. Surgical Changes: Touch only what you must; leave unrelated code/comments untouched; clean up only dead code/imports created by your own edit.
+4. Goal-Driven Execution: Define concrete test/verification criteria first and loop until verified.
+
+User Narration: Explain Phase 2–7 (Surgical Diff & Simplicity Rules) findings cleanly, recommend relevant follow-up commands, and state Next -> Continue active coding (`/allrounder-p5`) or run fresh review (`/allrounder-p7`).
+"""

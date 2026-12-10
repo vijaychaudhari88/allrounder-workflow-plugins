@@ -1,0 +1,16 @@
+description = "Phase 4 (Task Breakdown & Safe Workspace Isolation): Split big work into non-overlapping tasks, isolate git worktrees, and clear stale chat context (Lanes 2-3)"
+
+prompt = """
+Invoke the allrounder-workflow skill at Phase 4: Architecture Decomposition, DAG & Worktree Isolation (for Lanes 2-3).
+
+Plain-English Purpose: Split large work into ordered tasks with clear file ownership so parallel edits never collide, then reset stale planning context before coding.
+
+Steps:
+1. Apply `architect` (pstack): trace touched systems, sketch 2 shapes (types/signatures/boundaries), and pick the one with single-owner state, one way per task, and minimal caller coupling (use `arena` if large/contested).
+2. Break the spec into an acyclic task graph (no circular dependencies) with clear module boundaries and blast-radius checks.
+3. Assign disjoint write globs to parallel workers (using SUBAGENT_BRIEF.template.md) and isolate parallel branches in git worktrees (.gitignore verified).
+4. Update CONTEXT_LEDGER.md with the active plan, then issue /clear (or /compact at 50-60% context) before coding.
+
+Exit Gate: Acyclic task DAG ready, disjoint write globs/worktrees isolated, ledger updated, and clean context ready for Phase 5.
+User Narration: Explain Step 4 (architecture shape + task split + isolation), recommend /allrounder-architect (sketch 2 shapes), /allrounder-to-tickets (ordered tasks), /allrounder-using-git-worktrees (branch isolation), and /allrounder-handoff (clean reset), and state Next -> /clear and Phase 5 (/allrounder-p5).
+"""

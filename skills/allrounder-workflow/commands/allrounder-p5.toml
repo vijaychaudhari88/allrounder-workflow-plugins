@@ -1,0 +1,15 @@
+description = "Phase 5 (Test-First Coding & Safe Retry Loop): Write a failing test or repro first, apply the smallest clean fix, and reset after 2 failed repair attempts (Lanes 0-3)"
+
+prompt = """
+Invoke the allrounder-workflow skill at Phase 5: Test-First Execution & Managed Harness Loop (runs on all coding tasks, Lanes 0-3).
+
+Plain-English Purpose: Prove the bug or requirement first with a failing test/repro, make the smallest clean fix, and avoid infinite retry loops.
+
+Steps:
+1. Write or run a failing test / reproduction BEFORE editing production code (Red -> Green).
+2. Apply the smallest clean change (subtract-before-you-add; zero TODO/FIXME/placeholder stubs; no editing binary assets; preserve unrelated docstrings).
+3. Two-Strike Reset: If 2 consecutive repair attempts fail, stop patching—rethink the root cause or /rewind / /clear. Respect ContinueGate budget/rework limits.
+
+Exit Gate: Targeted tests/repro pass cleanly with zero stubs. Proceed to Phase 6.
+User Narration: Explain Step 5 (test-first proof + minimal surgical diff), recommend /allrounder-systematic-debugging (root-cause trace), /allrounder-prove-it (planted-bug test + verify-ledger), /allrounder-code-simplify (remove bloat), and /allrounder-check-careful (destructive guard), and state Next -> Phase 6 (/allrounder-p6).
+"""

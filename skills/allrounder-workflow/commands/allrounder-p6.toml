@@ -1,0 +1,23 @@
+description = "Phase 6 (Platform Runtime Verification): Run real build, runtime, UI/device, or AI eval checks for your target platform (Lanes 0-3)"
+
+prompt = """
+Invoke the allrounder-workflow skill at Phase 6: Multi-Layer Target Verification & AI Evals (runs on all tasks, Lanes 0-3).
+
+Plain-English Purpose: Verify the solution in its real target runtime, not just in unit tests.
+
+Steps:
+1. Run the matching Target Profile runtime checks:
+   - web: typecheck + build + Playwright/browser A11y, console, and network checks.
+   - android: ./gradlew lint/unit + adb UI-tree check + manifest permission diff.
+   - macos: swift test / xcodebuild + XCTest/entitlements audit.
+   - desktop: strict build + headless IPC tests + WebView/display smoke check.
+   - backend: strict types + ephemeral DB integration + held-out/mutation tests.
+   - script: bash -n/shellcheck/ast.parse + --dry-run in $TMPDIR + idempotency.
+   - ai: static schema/frontmatter lint + paired A/B eval on >=20-case baseline.
+   - game: headless engine/driver + NaN/FPS/error telemetry.
+   - custom: domain-specific oracle per profile definition.
+2. Obey Verification Iron Law & floor-guard: run checks AFTER the final edit, report exact observed counts, and never weaken/delete assertions to pass.
+
+Exit Gate: Target runtime oracle and eval metrics are green.
+User Narration: Explain Step 6 (exact Target Profile runtime checks and observed counts), recommend /allrounder-a11y (accessibility), /allrounder-webperf (performance), and /allrounder-p6 (re-verify), and state Next -> Phase 7 (/allrounder-p7 for Lanes 1-3) or Phase 8 (/allrounder-p8 for Lane 0).
+"""

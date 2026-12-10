@@ -1,0 +1,14 @@
+description = "Unslop (from pstack): Prune AI-generated bloat, dead wrappers, redundant comments, and over-engineering"
+
+prompt = """
+Invoke the allrounder-workflow skill using the unslop + comment-sicko pattern (from plugins/pstack, Phase 7).
+
+Plain-English Purpose: Strip AI bloat, dead wrappers, unused helpers, and noisy comments after code works.
+
+Steps:
+1. Inspect `git diff` line by line.
+2. Remove unused code, redundant abstractions, and obvious "what" comments (preserve "why" comments and unrelated docstrings).
+3. Re-run tests/verification gates after cleanup to confirm zero regressions.
+
+User Narration: Explain Phase 7 (Code Bloat Removal) findings cleanly, recommend relevant follow-up commands, and state Next -> Re-run tests (`/allrounder-p6`) and proceed to Phase 8 (`/allrounder-p8`) gates.
+"""

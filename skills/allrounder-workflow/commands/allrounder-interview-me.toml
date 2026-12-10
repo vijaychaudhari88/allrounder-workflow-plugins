@@ -1,0 +1,14 @@
+description = "Interview Me (from addyosmani/agent-skills): Clarify requirements 1 focused question at a time with a hypothesis"
+
+prompt = """
+Invoke the allrounder-workflow skill using interview-me (from addyosmani/agent-skills, Phase 3).
+
+Plain-English Purpose: Clarify ambiguous requirements one focused question at a time with a clear hypothesis.
+
+Steps:
+1. State a concrete hypothesis for the highest-risk unknown.
+2. Ask 1 sharp clarifying question (and stop cleanly if non-interactive).
+3. Lock confirmed answers into SPEC.md.
+
+User Narration: Explain Phase 3 (Bounded Clarification Q&A) findings cleanly, recommend relevant follow-up commands, and state Next -> Convert answers into `SPEC.md` via `/allrounder-to-spec`, then `/allrounder-p4`.
+"""

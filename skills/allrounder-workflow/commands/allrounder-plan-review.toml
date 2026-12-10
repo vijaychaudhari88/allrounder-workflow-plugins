@@ -1,0 +1,10 @@
+description = "Interactive or Markdown 4-Verb Plan & Diff Review (STRIKE / REPLACE / COMMENT / APPROVE) with round-over-round delta checks for Phase 3 specs and Phase 7 diffs."
+prompt = """
+Run the Allrounder 4-Verb Plan & Diff Review (/allrounder-plan-review):
+1. Check ECOSYSTEM_TOOLS.md: if `plannotator` CLI is installed, hand off the plan or diff to it; otherwise review inline in Markdown.
+2. On revision rounds >= 2, surface only the round-over-round plan/spec delta to avoid re-reading unchanged text.
+3. Format every feedback item with one of the 4 verbs: STRIKE (remove scope), REPLACE (exact swap), COMMENT (line-anchored question), or APPROVE (unlock next phase).
+4. After applying edits, run `python3 skills/allrounder-workflow/bin/allrounder.py check-gate --root . --strict-ledger`.
+
+User Narration: Explain Phase 3 / 7 (4-Verb Plan & Diff Review) findings cleanly, recommend relevant follow-up commands, and state Next -> If `SPEC.md` approved -> Phase 4 (`/allrounder-p4`); if code diff approved -> Phase 8 (`/allrounder-p8`).
+"""

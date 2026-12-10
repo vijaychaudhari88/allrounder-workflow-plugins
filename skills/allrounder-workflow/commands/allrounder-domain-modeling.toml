@@ -1,0 +1,14 @@
+description = "Domain Modeling (from mattpocock/skills): Define clean domain types, invariants, and module boundaries before writing logic"
+
+prompt = """
+Invoke the allrounder-workflow skill using domain-modeling (from mattpocock/skills, Phase 4).
+
+Plain-English Purpose: Make illegal states unrepresentable by designing domain types and boundaries first.
+
+Steps:
+1. Define core entities, invariants, and valid state transitions.
+2. Encode rules in types/schemas/enums so invalid states fail fast.
+3. Keep domain logic separate from I/O and framework glue.
+
+User Narration: Explain Phase 4 (Domain Types & Boundaries) findings cleanly, recommend relevant follow-up commands, and state Next -> Break down ordered tasks (`/allrounder-to-tickets`) and proceed to Phase 5 (`/allrounder-p5`).
+"""

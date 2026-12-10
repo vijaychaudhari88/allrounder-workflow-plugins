@@ -1,0 +1,28 @@
+description = "Run the complete 9-phase Allrounder AI Agentic Coding Workflow from start to finish (self-contained, works for any app, script, or AI project)"
+
+prompt = """
+Invoke the allrounder-workflow skill (skills/allrounder-workflow/SKILL.md) and guide the user through the entire 9-phase Allrounder Workflow, explaining each active step clearly without assuming prior knowledge.
+
+First, understand the 4 Task Lanes (chosen in Phase 2):
+- Lane 0 (Quick Fix / Single Script): <=100 lines, <3 files, clear scope. Runs Phases 1, 2, 5, 6, 8, 9.
+- Lane 1 (Standard Feature / Bug): Clear multi-file change. Runs Phases 1, 2, 5, 6, 7, 8, 9.
+- Lane 2 (Major / Greenfield / High-Risk): New app, auth/payments, schema migration, or unclear requirements. Runs all 9 Phases (1-9).
+- Lane 3 (AI / Agent / RAG / MCP / Data): Prompt, model, agent, or retrieval work. Runs all 9 Phases (1-9) and locks a >=20-case offline eval before tuning.
+
+Execute in order:
+1. Phase 1 (Health Check): Run `python3 skills/allrounder-workflow/bin/allrounder.py doctor --root .`. Verify static AGENTS.md < 200 lines, CONTEXT_LEDGER.md has 6 sections, .gitignore/.ignore protect secrets/large dirs, and non-interactive env (PAGER=cat, $TMPDIR) is set.
+2. Phase 2 (Triage & Discovery): Run `python3 skills/allrounder-workflow/bin/allrounder.py classify --task "<summary>"` to lock Lane (0-3) and Target Profile (web, android, macos, desktop, backend, script, ai, game, custom). Check .out-of-scope/ and existing maps/graphs with <=200-line ranged reads to reuse existing code.
+3. Phase 3 (Spec & Contracts, Lanes 2-3): Ask <=2 concise question rounds if ambiguous, then lock a 1-page SPEC.md (When/If -> Shall criteria + Non-Goals) or >=20-case offline AI eval baseline before tuning.
+4. Phase 4 (Breakdown & Isolation, Lanes 2-3): Split work into an acyclic task graph with disjoint file ownership, isolate parallel work in git worktrees, save state in CONTEXT_LEDGER.md, and /clear before coding.
+5. Phase 5 (Test-First Execution): Write a failing test/repro first, apply the smallest clean change (no TODO/FIXME stubs, no binary asset edits), reset/rethink after 2 failed edit attempts (Two-Strike Reset), and respect budget limits.
+6. Phase 6 (Platform Runtime Verification): Run the Target Profile runtime oracle (Playwright/A11y for web, gradlew/adb for android, swift/xcodebuild for macos, headless/build tests for desktop/backend, dry-run in $TMPDIR for script, paired evals for ai). Never delete assertions to pass.
+7. Phase 7 (Fresh-Context Review, Lanes 1-3): Freeze edits, spawn a clean-context reviewer (Goldfish) with no prior chat bias, keep Spec compliance separate from Code Standards, prune bloat, and cap fix loops at 5 rounds.
+8. Phase 8 (Security & Quality Gate): Run `python3 skills/allrounder-workflow/bin/allrounder.py check-gate --root . --strict-ledger` and any repo check script if present, plus secret/PII/injection/egress/supply-chain checks.
+9. Phase 9 (Release Receipt & Learning): Bind final verification to git HEAD, update CONTEXT_LEDGER.md, and turn recurring lessons (/retro) into automated lints or hooks.
+
+At every step, give the user a concise 4-part update:
+1. Current Step & Why (Phase N/9, active Lane 0-3 and Target Profile, plus 1-line purpose).
+2. Useful Slash Commands & Tools Here (1-3 /allrounder-* commands and active ECOSYSTEM_TOOLS.md tools with a short explanation of what each is for).
+3. Result / Exit Gate (what ran and passed).
+4. Next Step (Next -> exact next phase/command and whether approval is needed before continuing).
+"""

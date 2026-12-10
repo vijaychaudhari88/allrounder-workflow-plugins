@@ -1,0 +1,18 @@
+description = "Init Project (after installing plugins): Interactively ask multiple-choice questions with recommendations, then create/update directory structure, AGENTS.md, CLAUDE.md, and ignore files"
+
+prompt = """
+Invoke the allrounder-setup skill (skills/allrounder-setup/SKILL.md) to initialize the current project directory for the Allrounder Workflow.
+
+Step 1 — Ask All Necessary Questions First (Interactive Multiple-Choice UI with Recommendations):
+Before writing files (unless choices were already given), use your interactive question tool (ask_question / AskUserQuestion) ALL AT ONCE with `(Recommended)` listed first:
+1. Target Profile: Auto-detect (Recommended), Web (web), Android/macOS, Desktop/Backend/CLI/Scripts, or AI/Agent/RAG/MCP (ai).
+2. Create starter SPEC.md if missing?: Yes — Create SPEC.md if absent (Recommended), or No — Skip SPEC.md for now.
+3. Project-local harness skills/commands?: Use environment plugin only (Recommended), Symlink into project (.agent/.claude/etc.), or Copy standalone files into project.
+4. Execution mode: Create missing files & safely merge Allrounder block into existing AGENTS.md/CLAUDE.md/GEMINI.md/ignore files (Recommended), or Dry-run preview first.
+
+Step 2 — Run Initializer with Flags:
+Run `python3 skills/allrounder-setup/scripts/init-project.py --project-dir . [--profile <p>] [--with-spec] [--with-hooks] [--target <t> --mode <symlink|copy>] [--dry-run]`
+
+Step 3 — Verify & Report:
+Run `python3 skills/allrounder-workflow/bin/allrounder.py doctor --root .` and report ECOSYSTEM_TOOLS.md findings (strict token-savers), Created, Updated, Unchanged files, and Next -> start working with /allrounder, /allrounder-p1, or /allrounder-restructure.
+"""

@@ -1,0 +1,20 @@
+description = "Phase 2 (Task Sizing, Platform Selection & Reuse Search): Decide workflow depth (Lane 0-3), pick target platform (web, android, macos, desktop, backend, script, ai, game, custom), and find existing code to reuse"
+
+prompt = """
+Invoke the allrounder-workflow skill at Phase 2: Intake, Triage & Knowledge Discovery (runs on all tasks, Lanes 0-3).
+
+Plain-English Purpose: Match process weight to task risk, select platform-specific verification rules, and find existing code/maps before reading raw files.
+
+Steps:
+1. Run `python3 skills/allrounder-workflow/bin/allrounder.py classify --task "<summary>"` to lock:
+   - Lane 0 (Quick fix/script, <=100L, <3 files -> runs P1,P2,P5,P6,P8,P9)
+   - Lane 1 (Standard feature/bug -> runs P1,P2,P5,P6,P7,P8,P9)
+   - Lane 2 (Major/greenfield/auth/payments/DB/ambiguous -> runs all P1-P9)
+   - Lane 3 (AI/Agent/RAG/MCP/Eval -> runs all P1-P9 + >=20-case eval lock)
+   - Target Profile (web, android, macos, desktop, backend, script, ai, game, custom).
+2. Check .out-of-scope/*.md (if present) so rejected ideas are not repeated.
+3. Locate reuse candidates via docs/, graphify query, or rg --files first, then use <=200-line ranged reads. Check blast-radius and tag unconfirmed guesses [⚠️ UNVERIFIED].
+
+Exit Gate: Report the locked Lane, Target Profile, reuse targets, and any [⚠️ UNVERIFIED] assumptions. (Use installed `skills/allrounder-workflow/bin/allrounder.py` if outside the main repo.)
+User Narration: Explain Step 2 (Lane + Profile + reuse map), recommend /allrounder-ketchup (catch up on changes) and /allrounder-blast-radius (trace impact), and state Next -> Phase 3 (/allrounder-p3 for Lanes 2-3) or Phase 5 (/allrounder-p5 for Lanes 0-1).
+"""

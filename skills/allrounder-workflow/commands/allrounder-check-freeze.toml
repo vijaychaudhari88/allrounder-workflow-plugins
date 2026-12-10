@@ -1,0 +1,14 @@
+description = "Check Freeze (from gstack): Lock workspace writes during Phase 7 review/verification so audits inspect a stable diff"
+
+prompt = """
+Invoke the allrounder-workflow skill using check-freeze (from gstack, Phase 7).
+
+Plain-English Purpose: Prevent edits during review/verification so audits inspect a stable snapshot.
+
+Steps:
+1. Pause file edits while review or final verification runs.
+2. Check `git status --short` and symlink boundaries for unexpected changes.
+3. Unfreeze only for an approved fix round or Phase 9 completion.
+
+User Narration: Explain Phase 7 (Write-Lock Control) findings cleanly, recommend relevant follow-up commands, and state Next -> Run clean review (`/allrounder-p7`), remove lock when done, and proceed to Phase 8 (`/allrounder-p8`).
+"""

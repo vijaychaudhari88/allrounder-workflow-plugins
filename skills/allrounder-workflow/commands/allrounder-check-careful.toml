@@ -1,0 +1,14 @@
+description = "Check Careful (from gstack): Pre-flight destructive-command and safety guard before running risky shell or git operations"
+
+prompt = """
+Invoke the allrounder-workflow skill using check-careful (from gstack, Phase 8).
+
+Plain-English Purpose: Catch destructive or irreversible shell/git commands before running them.
+
+Steps:
+1. Inspect pending commands for destructive flags (rm -rf, reset --hard, force-push, DB drops).
+2. Confirm paths stay within workspace or $TMPDIR.
+3. Ask explicit user confirmation before any irreversible action.
+
+User Narration: Explain Phase 8 (Destructive-Command Safety Guard) findings cleanly, recommend relevant follow-up commands, and state Next -> Proceed safely with verified commands or run Phase 8 (`/allrounder-p8`) / Phase 9 (`/allrounder-p9`).
+"""

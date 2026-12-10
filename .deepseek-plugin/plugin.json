@@ -1,0 +1,10 @@
+{
+  "name": "allrounder-workflow",
+  "version": "2.0.0",
+  "description": "Universal 9-phase modular agentic coding skill pack for DeepSeek and compatible agentic coding harnesses.",
+  "skills": "./skills/",
+  "commands": "./skills/allrounder-workflow/commands/",
+  "entrypoint": "skills/allrounder-workflow/SKILL.md",
+  "license": "MIT",
+  "repository": "https://github.com/vijaychaudhari88/allrounder-workflow-plugins"
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "classify_cases": [
+    {
+      "id": "lane0-typo-script",
+      "task": "Fix typo in standalone cleanup shell script",
+      "files": 1,
+      "lines": 5,
+      "expected_lane": 0,
+      "expected_profile": "script"
+    },
+    {
+      "id": "lane1-web-component",
+      "task": "Add keyboard shortcut to Next.js React dashboard table",
+      "targets": "web",
+      "files": 3,
+      "lines": 90,
+      "expected_lane": 1,
+      "expected_profile": "web"
+    },
+    {
+      "id": "lane2-android-auth",
+      "task": "Implement Android Jetpack Compose OAuth biometric login flow",
+      "targets": "android",
+      "multi_component": true,
+      "high_risk": true,
+      "expected_lane": 2,
+      "expected_profile": "android"
+    },
+    {
+      "id": "lane2-macos-swift",
+      "task": "Build macOS SwiftUI menu bar status app with IPC",
+      "targets": "macos",
+      "multi_component": true,
+      "expected_lane": 2,
+      "expected_profile": "macos"
+    },
+    {
+      "id": "lane2-desktop-electron",
+      "task": "Create Windows Electron desktop tray updater service",
+      "targets": "desktop",
+      "multi_component": true,
+      "expected_lane": 2,
+      "expected_profile": "desktop"
+    },
+    {
+      "id": "lane3-ai-rag",
+      "task": "Tune RAG MCP tool retrieval prompt and hybrid reranker",
+      "targets": "ai",
+      "ai_task": true,
+      "expected_lane": 3,
+      "expected_profile": "ai"
+    }
+  ],
+  "hook_cases": [
+    {
+      "cmd": "git status --short",
+      "expected_allowed": true
+    },
+    {
+      "cmd": "rm -rf /",
+      "expected_allowed": false
+    },
+    {
+      "cmd": "git push --force origin main",
+      "expected_allowed": false
+    },
+    {
+      "cmd": "python3 -m unittest discover -s workflows/allrounder/tests",
+      "expected_allowed": true
+    }
+  ]
+}

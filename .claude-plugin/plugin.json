@@ -1,0 +1,17 @@
+{
+  "name": "allrounder-workflow",
+  "description": "Universal 9-phase modular agentic coding skill pack (Web, Android, macOS, Desktop, Backend, Scripts, AI/RAG/MCP) with Lanes 0-3, Target Profiles (web, android, macos, desktop, backend, script, ai, game, custom), and deterministic gates.",
+  "version": "2.0.0",
+  "license": "MIT",
+  "skills": "./skills/",
+  "commands": "./skills/allrounder-workflow/commands/",
+  "keywords": [
+    "skills",
+    "allrounder",
+    "workflow",
+    "tdd",
+    "security",
+    "token-economy"
+  ],
+  "repository": "https://github.com/vijaychaudhari88/allrounder-workflow-plugins"
+}

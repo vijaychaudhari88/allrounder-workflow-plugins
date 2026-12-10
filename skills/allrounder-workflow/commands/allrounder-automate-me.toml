@@ -1,0 +1,14 @@
+description = "Automate Me (from pstack): Convert a repeated manual workflow or multi-step check into a reusable skill or script"
+
+prompt = """
+Invoke the allrounder-workflow skill using the automate-me pattern (from plugins/pstack, Phase 9).
+
+Plain-English Purpose: Turn repeated manual prompts or shell steps into a reusable script, hook, or skill.
+
+Steps:
+1. Capture the repeated steps, inputs, outputs, and edge cases.
+2. Implement as a deterministic script, hook, or focused SKILL.md with zero stubs.
+3. Verify with `repo check script if present` and tests.
+
+User Narration: Explain Phase 9 (Skill/Command Automation) findings cleanly, recommend relevant follow-up commands, and state Next -> Run `skills/allrounder-workflow/bin/allrounder.py check-gate --root .` and rebuild `release-manifest.json` if skills changed.
+"""

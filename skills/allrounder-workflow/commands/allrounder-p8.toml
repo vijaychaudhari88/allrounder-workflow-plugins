@@ -1,0 +1,15 @@
+description = "Phase 8 (Security, Privacy, Egress Firewall & AI-BOM): Scan for leaked secrets, deleted assertions, prompt injections, dangerous commands, and ignored files (Lanes 0-3)"
+
+prompt = """
+Invoke the allrounder-workflow skill at Phase 8: Security, Privacy, Egress Firewall & AI-BOM (runs on all tasks, Lanes 0-3).
+
+Plain-English Purpose: Run deterministic security, privacy, and hygiene gates so no secrets, broken tests, or huge/ignored files slip through.
+
+Steps:
+1. Run `python3 skills/allrounder-workflow/bin/allrounder.py check-gate --root . --strict-ledger` (or installed `skills/allrounder-workflow/bin/allrounder.py` in external repos; plus `repo check script if present` and `stub-audit.py --staged` in the source repo).
+2. Confirm no secrets, API keys, or PII in code/diffs; no deleted test assertions (floor-guard); no prompt injections or unauthorized network egress; and safe dependency checks.
+3. Confirm .gitignore/.ignore still shield large/reference dirs (**/graphify-out/, raw graph.json, and _extract/.
+
+Exit Gate: check-gate (and repo check script if present in source repo) pass with zero failures. Proceed to Phase 9.
+User Narration: Explain Step 8 (security/secret/gate verdict), recommend /allrounder-appsec (defensive AppSec + 7-Question Gate) and /allrounder-constraints (boundary check), and state Next -> Phase 9 (/allrounder-p9).
+"""

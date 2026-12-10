@@ -1,0 +1,14 @@
+description = "Handoff (from mattpocock/skills): Save a clean, accurate session handoff in CONTEXT_LEDGER.md before /clear or /compact"
+
+prompt = """
+Invoke the allrounder-workflow skill using handoff (from mattpocock/skills, Phases 4 & 9).
+
+Plain-English Purpose: Save clean state so a new session or agent can resume with zero lost work.
+
+Steps:
+1. Update all 6 sections of CONTEXT_LEDGER.md with observed file changes and check results.
+2. State any blockers and the exact next step.
+3. Recommend /compact or /clear once anchored.
+
+User Narration: Explain Phase 4 / 9 (Clean Context Handoff) findings cleanly, recommend relevant follow-up commands, and state Next -> Start a fresh session (`/clear`) and resume from `CONTEXT_LEDGER.md` via `/allrounder-p5` or `/allrounder`.
+"""

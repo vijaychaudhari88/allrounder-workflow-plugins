@@ -1,0 +1,15 @@
+description = "Architect (from pstack): Trace touched systems, sketch 2 design shapes, and pick the cleanest single-owner architecture before coding"
+
+prompt = """
+Invoke the allrounder-workflow skill using the architect pattern (from plugins/pstack, Phase 4).
+
+Plain-English Purpose: Prevent locking in a bad architecture by designing module shapes before coding.
+
+Steps:
+1. Trace every system, file, API, and state boundary touched by the change.
+2. Sketch two different structural shapes (types, signatures, module boundaries).
+3. Pick the shape where each piece of state has one owner, each task has one way to do it, and callers need to know the least.
+4. Redesign instead of patching if workarounds repeat; escalate large/contested designs to /allrounder-arena.
+
+User Narration: Explain Phase 4 (2-Shape Architecture Selection) findings cleanly, recommend relevant follow-up commands, and state Next -> Break down tasks via `/allrounder-to-tickets` and proceed to Phase 5 (`/allrounder-p5`).
+"""

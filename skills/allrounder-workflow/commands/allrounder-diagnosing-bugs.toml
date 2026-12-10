@@ -1,0 +1,14 @@
+description = "Diagnosing Bugs (from mattpocock/skills): Systematically isolate root cause before writing a bug fix"
+
+prompt = """
+Invoke the allrounder-workflow skill using diagnosing-bugs (from mattpocock/skills, Phase 5).
+
+Plain-English Purpose: Isolate the true root cause and lock in a regression test before fixing.
+
+Steps:
+1. Reproduce the bug reliably.
+2. Trace data/control flow to the root cause (never mask symptoms).
+3. Write a failing regression test, apply the minimal fix, and verify green.
+
+User Narration: Explain Phase 5 (Root-Cause Bug Isolation) findings cleanly, recommend relevant follow-up commands, and state Next -> Write a failing test, apply the smallest clean fix (`/allrounder-p5`), then verify in Phase 6 (`/allrounder-p6`).
+"""

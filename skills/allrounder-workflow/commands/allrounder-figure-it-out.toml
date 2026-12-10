@@ -1,0 +1,15 @@
+description = "Figure It Out (from pstack): Run structured scientific-hypothesis debugging (Phases A-E) when stuck on a hard problem"
+
+prompt = """
+Invoke the allrounder-workflow skill using the figure-it-out pattern (from plugins/pstack, Phase 5).
+
+Plain-English Purpose: Replace blind trial-and-error with scientific hypothesis-driven debugging.
+
+Steps:
+1. Observe exact error, inputs, and expected vs actual behavior.
+2. Formulate concrete, testable hypotheses.
+3. Run the smallest falsifying check for the top hypothesis.
+4. Keep only evidence-backed conclusions and apply a minimal root-cause fix + fresh verification.
+
+User Narration: Explain Phase 5 (Hypothesis-Driven Debugging) findings cleanly, recommend relevant follow-up commands, and state Next -> Turn confirmed root cause into a regression test and run Phase 6 (`/allrounder-p6`).
+"""

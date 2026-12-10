@@ -1,0 +1,6 @@
+name: allrounder-workflow
+version: 2.0.0
+description: Universal 9-phase modular agentic coding skill pack (Lanes 0-3, Profiles A-H, 58 slash commands).
+skills_dir: ./skills
+commands_dir: ./skills/allrounder-workflow/commands
+license: MIT

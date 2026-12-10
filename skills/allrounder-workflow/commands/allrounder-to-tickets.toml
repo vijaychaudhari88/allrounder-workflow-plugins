@@ -1,0 +1,14 @@
+description = "To Tickets (from mattpocock/skills): Break SPEC.md into small, ordered, independently verifiable tasks"
+
+prompt = """
+Invoke the allrounder-workflow skill using to-tickets (from mattpocock/skills, Phase 4).
+
+Plain-English Purpose: Split SPEC.md into small, dependency-ordered, verifiable tasks.
+
+Steps:
+1. Break SPEC.md into small tasks with no circular dependencies.
+2. Assign clear file ownership and an explicit verification check per task.
+3. Save the task list in CONTEXT_LEDGER.md.
+
+User Narration: Explain Phase 4 (Acyclic Task Graph) findings cleanly, recommend relevant follow-up commands, and state Next -> Optional worktrees (`/allrounder-using-git-worktrees`), then `/clear` and Phase 5 (`/allrounder-p5`).
+"""

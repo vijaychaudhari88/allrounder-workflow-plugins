@@ -1,0 +1,14 @@
+description = "To Questionnaire (from mattpocock/skills): Turn ambiguous requirements into a crisp, fast multiple-choice questionnaire"
+
+prompt = """
+Invoke the allrounder-workflow skill using to-questionnaire (from mattpocock/skills, Phase 3).
+
+Plain-English Purpose: Convert vague requirements into crisp multiple-choice questions with recommended defaults.
+
+Steps:
+1. Extract the 2-4 decisions that actually block progress.
+2. Ask concise multiple-choice questions with a recommended option first.
+3. Save the answers into SPEC.md or CONTEXT_LEDGER.md.
+
+User Narration: Explain Phase 3 (Structured Questionnaire) findings cleanly, recommend relevant follow-up commands, and state Next -> Feed user answers into `/allrounder-to-spec` to lock `SPEC.md`.
+"""

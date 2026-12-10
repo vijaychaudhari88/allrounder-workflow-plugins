@@ -1,0 +1,22 @@
+name: Plugin Pack CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python3 workflows/allrounder/bin/allrounder.py check-gate --root .
+          python3 -m unittest discover -s workflows/allrounder/tests -p 'test_*.py' -v
+          python3 skills/allrounder-workflow/evals/run_evals.py

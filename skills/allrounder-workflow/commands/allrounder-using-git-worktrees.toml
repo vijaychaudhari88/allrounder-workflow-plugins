@@ -1,0 +1,14 @@
+description = "Using Git Worktrees (from obra/superpowers): Safely create an isolated git worktree with .gitignore and superproject verification"
+
+prompt = """
+Invoke the allrounder-workflow skill using using-git-worktrees (from obra/superpowers, Phase 4).
+
+Plain-English Purpose: Isolate parallel or risky work in a separate git worktree safely.
+
+Steps:
+1. Verify .gitignore and superproject boundaries protect the worktree directory.
+2. Create the worktree (`git worktree add <path> -b <branch>`).
+3. Run baseline tests inside the worktree before making edits.
+
+User Narration: Explain Phase 4 (Worktree Isolation) findings cleanly, recommend relevant follow-up commands, and state Next -> Start test-first execution inside the isolated worktree via Phase 5 (`/allrounder-p5`).
+"""

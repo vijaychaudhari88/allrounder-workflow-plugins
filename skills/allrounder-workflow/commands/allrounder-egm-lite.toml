@@ -1,0 +1,14 @@
+description = "EGM Lite (from elephant-goldfish-model): Run lightweight adaptive gating for small/low-risk changes (Lane 0-1)"
+
+prompt = """
+Invoke the allrounder-workflow skill using egm-lite (from elephant-goldfish-model, Phases 2 & 5-9).
+
+Plain-English Purpose: Fast, lightweight workflow for small/clear tasks without skipping essential test and security gates.
+
+Steps:
+1. Confirm Lane 0 or 1 via `allrounder.py classify`.
+2. Write/run targeted test/repro, make smallest clean edit, and run runtime verification.
+3. Pass `allrounder.py check-gate --root . --strict-ledger` and any repo check script if present.
+
+User Narration: Explain Phase 2 (Adaptive Light Triage) findings cleanly, recommend relevant follow-up commands, and state Next -> Jump directly to `/allrounder-p5` (test-first implementation) for verified low-risk changes.
+"""

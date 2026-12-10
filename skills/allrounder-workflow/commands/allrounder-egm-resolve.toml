@@ -1,0 +1,14 @@
+description = "EGM Resolve (from elephant-goldfish-model): Systematically resolve conflicting review feedback, spec ambiguities, or [⚠️ UNVERIFIED] tags"
+
+prompt = """
+Invoke the allrounder-workflow skill using egm-resolve (from elephant-goldfish-model, Phases 3 & 7).
+
+Plain-English Purpose: Clear open [⚠️ UNVERIFIED] tags, ambiguities, and conflicting review items systematically.
+
+Steps:
+1. List all open unverified assumptions and review conflicts.
+2. Verify against code/tests or ask the user crisp clarifying questions.
+3. Record resolutions as verified facts or [⏳ ACK] rulings.
+
+User Narration: Explain Phase 7 (Review Resolution) findings cleanly, recommend relevant follow-up commands, and state Next -> Re-run runtime checks (`/allrounder-p6`) and proceed to Phase 8 (`/allrounder-p8`).
+"""

@@ -1,0 +1,14 @@
+description = "EGM Brainstorm (from elephant-goldfish-model): Run structured creative ideation with TRIZ contradiction solving before locking a spec"
+
+prompt = """
+Invoke the allrounder-workflow skill using egm-brainstorm (from elephant-goldfish-model, Phases 2-3).
+
+Plain-English Purpose: Explore multiple creative solutions and resolve design trade-offs before locking a spec.
+
+Steps:
+1. State the core goal and key constraints/contradictions.
+2. Generate >=3 distinct approaches (inventive_catalyst / TRIZ contradiction resolution).
+3. Compare trade-offs and recommend the simplest viable option.
+
+User Narration: Explain Phase 3 (Structured Ideation) findings cleanly, recommend relevant follow-up commands, and state Next -> Lock chosen ideas into `SPEC.md` via `/allrounder-to-spec` or `/allrounder-p3`.
+"""

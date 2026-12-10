@@ -1,0 +1,14 @@
+description = "Grill With Docs (from mattpocock/skills): Stress-test a proposed plan against existing project docs and architecture rules"
+
+prompt = """
+Invoke the allrounder-workflow skill using grill-with-docs (from mattpocock/skills, Phase 3).
+
+Plain-English Purpose: Stress-test a design plan directly against existing project docs and architecture constraints.
+
+Steps:
+1. Locate relevant project docs and CONTEXT_LEDGER.md.
+2. Check every design assumption against documented facts and .out-of-scope/ rules.
+3. Surface contradictions or missing edge cases and resolve them with the user before coding.
+
+User Narration: Explain Phase 3 (Docs Stress-Test) findings cleanly, recommend relevant follow-up commands, and state Next -> Capture resolved constraints in `/allrounder-to-spec` (`/allrounder-p3`), then `/allrounder-p4`.
+"""

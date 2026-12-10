@@ -1,0 +1,14 @@
+description = "Ponytail Debt (from ponytail): Scan and list every shortcut: <ceiling>, <trigger> debt marker as a clear ledger"
+
+prompt = """
+Invoke the allrounder-workflow skill using ponytail-debt (from ponytail, Phase 9).
+
+Plain-English Purpose: List all intentional `shortcut: <ceiling>, <trigger>` markers as an actionable debt ledger.
+
+Steps:
+1. Search tracked files with `rg -n "shortcut:|ponytail:"` (honoring .ignore).
+2. Report each marker with file:line, ceiling, and trigger condition.
+3. Highlight any shortcut whose trigger condition is now met.
+
+User Narration: Explain Phase 9 (Shortcut Debt Audit) findings cleanly, recommend relevant follow-up commands, and state Next -> Confirm every intentional shortcut has a `ceiling` + `trigger`, then finish `/allrounder-p9`.
+"""

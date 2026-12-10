@@ -1,0 +1,10 @@
+description = "Restructure / Audit Mode (ICM): Audit a messy repository or vault, classify files into Sequences, Shelves, and Catalogs, and propose a dry-run migration map before moving anything."
+prompt = """
+Run the Allrounder ICM Restructure protocol on the target directory:
+1. Audit (read-only): scan the directory respecting .ignore/.agentignore (use detected token-savers like rtk/fd/graphify).
+2. Classify files into ICM primitives: Sequences (numbered stages), Shelves (uniformly-shaped files), Catalogs (compact index files), or Archive.
+3. Propose a dry-run Migration Map table (Current Path -> Proposed ICM Path) and wait for user confirmation before moving any files.
+4. After confirmation, move files with git mv, fix links, and run `python3 skills/allrounder-workflow/bin/allrounder.py check-gate --root . --strict-ledger`.
+
+User Narration: Explain Phase 1 (ICM Repo/Vault Restructure) findings cleanly, recommend relevant follow-up commands, and state Next -> Confirm the proposed migration map, then verify with `/allrounder-p1` or `/allrounder-p8`.
+"""

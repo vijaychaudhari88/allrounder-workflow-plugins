@@ -1,0 +1,14 @@
+description = "Setup Allrounder Skill Pack: Install, link, or verify all modular Allrounder skills and slash commands across Antigravity, Claude, Codex, Cursor, Gemini, OpenCode, or Windsurf"
+
+prompt = """
+Invoke the allrounder-setup skill (skills/allrounder-setup/SKILL.md).
+
+Plain-English Purpose: Install or link the entire Allrounder Modular Skill Pack and all allrounder-* slash commands into your AI coding harness.
+
+Steps:
+1. List pack contents: `python3 skills/allrounder-setup/scripts/install-allrounder.py --list`
+2. Preview safely: `python3 skills/allrounder-setup/scripts/install-allrounder.py --target <antigravity|claude|codex|cursor|deepseek|devin|gemini|hermes|kimi|opencode|windsurf|all> --dry-run`
+3. Install/link (`--scope user` or `--scope project --project-dir <path>`, `--mode symlink|copy`).
+4. Verify with `python3 skills/allrounder-workflow/bin/allrounder.py check-gate --root .` and `python3 skills/allrounder-workflow/bin/allrounder.py doctor --root .`.
+5. Next -> run `/allrounder-init` (`python3 skills/allrounder-setup/scripts/init-project.py --project-dir .`) to scan workspace tools/token-savers and initialize project rules, ledger, and optional runtime hooks (`--with-hooks`).
+"""

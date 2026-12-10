@@ -1,0 +1,9 @@
+{
+  "name": "allrounder-workflow",
+  "version": "2.0.0",
+  "description": "Generic AAIF plugin manifest for the 9-phase Allrounder Modular Skill Pack.",
+  "skills": "./skills/",
+  "commands": "./skills/allrounder-workflow/commands/",
+  "entrypoint": "skills/allrounder-workflow/SKILL.md",
+  "license": "MIT"
+}

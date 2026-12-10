@@ -1,0 +1,24 @@
+{
+  "name": "allrounder-workflow",
+  "displayName": "Allrounder AI Agentic Coding Workflow",
+  "version": "2.0.0",
+  "description": "Universal 9-phase modular agentic coding skill pack for Web, Android, macOS, Desktop, Backend/CLI, Scripts, and AI/RAG/MCP projects.",
+  "suggestedPrompts": [
+    "/allrounder Build or fix a feature end-to-end",
+    "/allrounder-setup Install Allrounder skills and slash commands",
+    "/allrounder-p2 Classify task Lane (0-3) and Target Profile (web, android, macos, desktop, backend, script, ai, game, custom)"
+  ],
+  "category": "Developer Tools",
+  "keywords": [
+    "skills",
+    "allrounder",
+    "workflow",
+    "tdd",
+    "verification",
+    "token-economy"
+  ],
+  "skills": "./skills/",
+  "commands": "./skills/allrounder-workflow/commands/",
+  "license": "MIT",
+  "repository": "https://github.com/vijaychaudhari88/agentic-coding-workflow"
+}

@@ -1,0 +1,14 @@
+description = "Ketchup (from pstack): Quickly catch up on recent project state, git history, and CONTEXT_LEDGER.md when returning to a project"
+
+prompt = """
+Invoke the allrounder-workflow skill using the ketchup pattern (from plugins/pstack, Phases 1-2).
+
+Plain-English Purpose: Fast context catch-up after a break or compaction without scanning the whole repo.
+
+Steps:
+1. Read CONTEXT_LEDGER.md (modified files, active errors, pending tasks).
+2. Check `git status -sb` and `git log -n 10 --oneline`.
+3. Summarize current state, blockers, and the next concrete step.
+
+User Narration: Explain Phase 2 (Context Catch-Up) findings cleanly, recommend relevant follow-up commands, and state Next -> Run `/allrounder-p2` (lock Lane/Profile) or `/allrounder-p5` (start coding).
+"""

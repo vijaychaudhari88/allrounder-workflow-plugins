@@ -1,0 +1,14 @@
+description = "EGM Drift Report (from elephant-goldfish-model): Detect where implementation or docs have drifted away from SPEC.md"
+
+prompt = """
+Invoke the allrounder-workflow skill using egm-drift-report (from elephant-goldfish-model, Phases 7 & 9).
+
+Plain-English Purpose: Detect mismatches between SPEC.md/docs and the actual implementation.
+
+Steps:
+1. Compare SPEC.md, docs, and CONTEXT_LEDGER.md against current code and git diff.
+2. List every drift item with exact file:line citations.
+3. Recommend fixing the code or updating the spec via a Spec Delta.
+
+User Narration: Explain Phase 7 (Spec vs Code Drift Check) findings cleanly, recommend relevant follow-up commands, and state Next -> Update `SPEC.md` / delta spec to match reality, then proceed to Phase 8 (`/allrounder-p8`).
+"""

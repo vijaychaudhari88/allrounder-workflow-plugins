@@ -1,0 +1,14 @@
+description = "Code Simplify (from addyosmani/agent-skills): Simplify complex logic while preserving exact behavior and honoring BLOCK_<hash> ignores"
+
+prompt = """
+Invoke the allrounder-workflow skill using code-simplify (from addyosmani/agent-skills, Phases 5 & 7).
+
+Plain-English Purpose: Reduce complexity, duplication, and nesting in working code without changing behavior.
+
+Steps:
+1. Inspect modified code (honoring any simplify-ignore / BLOCK_<hash> markers).
+2. Extract shared helpers for duplicated logic and flatten nesting with early returns.
+3. Re-run tests to prove behavior is unchanged.
+
+User Narration: Explain Phase 5 (Behavioral Simplification) findings cleanly, recommend relevant follow-up commands, and state Next -> Re-run verification tests via Phase 6 (`/allrounder-p6`) to prove zero regressions.
+"""

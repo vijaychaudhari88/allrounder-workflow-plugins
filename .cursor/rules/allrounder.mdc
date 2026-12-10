@@ -1,0 +1,7 @@
+---
+description: Apply the Allrounder AI Agentic Coding Workflow and Karpathy behavioral guardrails (Think Before Coding, Simplicity First, Surgical Changes, Goal-Driven Execution)
+alwaysApply: true
+---
+
+Follow `skills/allrounder-workflow/SKILL.md` and modular phase skills `skills/allrounder-p1-substrate` through `skills/allrounder-p9-release`.
+Enforce surgical, minimal diffs: surface assumptions before coding, avoid speculative abstractions, make zero drive-by edits to unrelated code/comments, and verify every change against concrete test/runtime goals.

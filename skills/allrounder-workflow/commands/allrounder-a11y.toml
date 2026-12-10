@@ -1,0 +1,14 @@
+description = "Accessibility Audit (from addyosmani/agent-skills): Audit UI accessibility (WCAG/A11y tree, contrast, keyboard navigation, ARIA)"
+
+prompt = """
+Invoke the allrounder-workflow skill using a11y / accessibility-auditor (from addyosmani/agent-skills, Phases 6-7).
+
+Plain-English Purpose: Verify UI accessibility (keyboard navigation, screen-reader semantics, ARIA, contrast).
+
+Steps:
+1. Inspect semantic roles, labels, focus order, and contrast in the rendered UI/A11y tree.
+2. Report concrete defects with exact file:line or selector evidence.
+3. Fix and re-verify A11y checks.
+
+User Narration: Explain Phase 6 (Web Accessibility Audit) findings cleanly, recommend relevant follow-up commands, and state Next -> Fix any WCAG violations and proceed to Phase 7 (`/allrounder-p7`) or Phase 8 (`/allrounder-p8`).
+"""

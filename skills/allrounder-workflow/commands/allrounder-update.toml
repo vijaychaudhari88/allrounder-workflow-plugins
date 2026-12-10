@@ -1,0 +1,15 @@
+description = "Update System: Check & delta-update installed self-contained plugins from allrounder-workflow-plugins (no repo clone), or run optional maintainer upstream watch"
+
+prompt = """
+Run the self-contained Allrounder update system (zero external repositories required):
+
+1. Plugin Users (Default - Delta-Update from allrounder-workflow-plugins):
+   - Preview pending changes: python3 skills/allrounder-setup/scripts/install-allrounder.py --check --target auto --prune
+   - Apply SHA-256 verified update: python3 skills/allrounder-setup/scripts/install-allrounder.py --update --target auto --prune
+
+2. Plugin Maintainers (Optional - Zero-Clone Upstream Watch across 40 reference entries):
+   - python3 skills/allrounder-workflow/bin/allrounder.py check-upstream --root . --force
+   - After integrating changes: python3 skills/allrounder-workflow/bin/allrounder.py check-upstream --root . --force --sync-seen && python3 skills/allrounder-setup/scripts/install-allrounder.py --build-manifest
+
+User Narration: Report version/delta summary and files updated/pruned, and state Next -> run /allrounder-p1 or /allrounder to verify your workspace with the updated plugins.
+"""

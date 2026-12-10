@@ -1,0 +1,15 @@
+description = "UI Unslop (from heydamir/unslop): 9-pass senior-designer redline audit to turn generic AI/vibecoded UI into a disciplined interface"
+
+prompt = """
+Invoke the allrounder-p7-review skill (design_critic / ui-unslop pattern from heydamir/unslop, Phase 7).
+
+Plain-English Purpose: Audit a frontend screen, dashboard, or landing page like a senior designer doing a redline pass—stripping AI visual cliches across 9 ordered passes without inventing fake features or swapping trends.
+
+Steps:
+1. Read skills/allrounder-p7-review/references/ui-redline-passes.md (and rtl-checklist.md if RTL is supported).
+2. Enforce safety constraints first: flag/remove unverifiable claims; never rename the product, invent placeholder data, or swap one trend (glassmorphism/neon/bento) for another.
+3. Run the 9 ordered passes: (1) Spacing (4px grid), (2) Color (1 neutral ramp, 3 text roles, 1 sparing accent; no glows/hue-to-hue gradients), (3) Icons (unified line icons, no UI emojis), (4) Copy (direct labels, no hype/exclamation marks), (5) Typography (400/500/600, sentence case, tabular-nums), (6) Layout (single primary action, real proportions), (7) Details (nested radii, keycaps, minimal stat cards), (8) Visuals (strip blobs/orbs, show real UI), (9) Motion (no loops or transition-all).
+4. Re-run build/lint/UI verification after edits to confirm zero regressions.
+
+User Narration: Explain Phase 6–7 (9-Pass UI Redline + RTL) findings cleanly, recommend relevant follow-up commands, and state Next -> Re-verify browser layout/accessibility (`/allrounder-p6` / `/allrounder-a11y`), then Phase 8 (`/allrounder-p8`).
+"""

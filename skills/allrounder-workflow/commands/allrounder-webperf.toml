@@ -1,0 +1,14 @@
+description = "Web Performance Audit (from addyosmani/agent-skills): Audit bundle size, Core Web Vitals, render blocking, and runtime bottlenecks"
+
+prompt = """
+Invoke the allrounder-workflow skill using webperf / web-performance-auditor (from addyosmani/agent-skills, Phases 6-7).
+
+Plain-English Purpose: Identify and fix slow loads, large bundles, layout shifts, and runtime bottlenecks.
+
+Steps:
+1. Measure bundle sizes, network waterfalls, and Core Web Vitals (LCP/CLS/INP).
+2. Target high-impact bottlenecks backed by measurements.
+3. Re-measure after optimization to confirm improvement.
+
+User Narration: Explain Phase 6 (Core Web Vitals & Performance) findings cleanly, recommend relevant follow-up commands, and state Next -> Confirm perf targets hold and proceed to Phase 7 (`/allrounder-p7`) or Phase 8 (`/allrounder-p8`).
+"""

@@ -1,0 +1,15 @@
+description = "Phase 9 (Verified Release Receipt & Lessons Learned): Bind verification to git HEAD, update state ledger, and turn mistakes into permanent checks (Lanes 0-3)"
+
+prompt = """
+Invoke the allrounder-workflow skill at Phase 9: Release, Telemetry, SRE Replay & Compound Learning (runs on all tasks, Lanes 0-3).
+
+Plain-English Purpose: Finish cleanly with verifiable proof tied to the final code, update project memory for future sessions, and turn lessons learned into permanent automated checks.
+
+Steps:
+1. Record a HEAD-bound verification receipt (exact commands run after the last edit + observed pass counts + git HEAD hash). If on a feature branch, complete branch wrap-up (clean worktrees, merge/PR readiness).
+2. Update CONTEXT_LEDGER.md with current files, modules, and remaining tasks, plus any `shortcut: <ceiling>, <trigger>` debt notes or /handoff summary.
+3. Run a quick /retro (reflect): convert any recurring friction or bugs into permanent lints, tests, hooks, or skill rules.
+
+Exit Gate: Verification receipt recorded, CONTEXT_LEDGER.md updated, and /retro lessons codified.
+User Narration: Explain Step 9 (HEAD-bound receipt + updated ledger), recommend /allrounder-show-me-your-work (proof trail), /allrounder-retro (turn catches into lints/hooks), /allrounder-finishing-a-development-branch (PR wrap-up), and /allrounder-ponytail-debt (shortcut list), and state Next -> ready to commit/PR or start next task.
+"""

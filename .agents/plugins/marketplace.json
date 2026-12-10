@@ -1,0 +1,12 @@
+{
+  "name": "allrounder-workflow-plugins",
+  "plugins": [
+    {
+      "name": "allrounder-workflow",
+      "version": "2.0.0",
+      "skills": "./skills/",
+      "commands": "./skills/allrounder-workflow/commands/",
+      "license": "MIT"
+    }
+  ]
+}

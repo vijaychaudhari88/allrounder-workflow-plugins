@@ -1,0 +1,15 @@
+description = "Systematic Debugging (from obra/superpowers): 4-phase root-cause debugging before proposing any fix"
+
+prompt = """
+Invoke the allrounder-workflow skill using systematic-debugging (from obra/superpowers, Phase 5).
+
+Plain-English Purpose: Disciplined 4-phase root-cause debugging before proposing any code change.
+
+Steps:
+1. Investigate root cause (full errors, reliable repro, trace origin).
+2. Compare working vs broken cases.
+3. Test one hypothesis at a time (Two-Strike Reset after 2 failed repairs).
+4. Write a failing test first, fix root cause, and verify green.
+
+User Narration: Explain Phase 5 (4-Phase Root-Cause Debugging) findings cleanly, recommend relevant follow-up commands, and state Next -> Fix cleanly within 2 attempts (`Two-Strike Reset`), then run Phase 6 (`/allrounder-p6`).
+"""

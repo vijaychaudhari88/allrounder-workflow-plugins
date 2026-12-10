@@ -1,0 +1,14 @@
+description = "Show Me Your Work (from pstack): Produce a verifiable execution trail of files read, commands run, and observed outputs"
+
+prompt = """
+Invoke the allrounder-workflow skill using the show-me-your-work pattern (from plugins/pstack, Phases 6-9).
+
+Plain-English Purpose: Replace unverified claims with an auditable trail of actual files inspected and commands executed after the final edit.
+
+Steps:
+1. Cite exact file paths/line ranges inspected or edited.
+2. List exact commands run after the last edit with observed exit codes and pass/fail/skip counts.
+3. State any scope limits or mocks explicitly, and never claim `"should"`/`"Done!"` without fresh `prove-run` / `check-gate --lane <N>` output (see ../references/verification-gate.md).
+
+User Narration: Explain Phase 9 (HEAD-Bound Proof Trail) findings cleanly, recommend relevant follow-up commands, and state Next -> Include receipt in final summary (`/allrounder-p9`) and commit/push when ready.
+"""

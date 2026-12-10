@@ -1,0 +1,14 @@
+description = "Statechart (from pstack): Model complex state machines, transitions, and invariants formally before coding"
+
+prompt = """
+Invoke the allrounder-workflow skill using the statechart pattern (from plugins/pstack, Phases 3-4).
+
+Plain-English Purpose: Prevent stuck states and illegal transitions in stateful systems before coding.
+
+Steps:
+1. List all States, Events, Guards, and Transitions (including error/timeout/rollback paths).
+2. Verify no deadlocks, unreachable states, or missing failure paths.
+3. Implement using explicit transition tables/enums instead of ad-hoc boolean flags.
+
+User Narration: Explain Phase 4 (State Machine & Invariants) findings cleanly, recommend relevant follow-up commands, and state Next -> Encode transitions as tests in Phase 5 (`/allrounder-p5` / `/allrounder-prove-it`).
+"""

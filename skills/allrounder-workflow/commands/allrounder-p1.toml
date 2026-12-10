@@ -1,0 +1,16 @@
+description = "Phase 1 (Project & Environment Health Check): Verify workspace rules, ignore files, temp dirs, and tooling before touching any code"
+
+prompt = """
+Invoke the allrounder-workflow skill at Phase 1: Substrate Readiness & Governance (runs on all tasks, Lanes 0-3).
+
+Plain-English Purpose: Make sure the workspace is healthy, safe, and protected against token waste or accidental git leaks before reading code or making edits.
+
+Steps:
+1. Run `python3 skills/allrounder-workflow/bin/allrounder.py doctor --root .` (or your global `~/.config/opencode/skills/allrounder-workflow/bin/allrounder.py` / `~/.gemini/skills/...` in external repos; use `scaffold --dest <dir> --target <profile>` for brand-new projects).
+2. Confirm AGENTS.md is static and under 200 lines (preserving prompt cache) and CONTEXT_LEDGER.md has all 6 required state sections.
+3. Confirm .gitignore, .ignore, and .agentignore block large/reference dirs (**/graphify-out/, lockfiles, binaries, and secrets.
+4. Confirm non-interactive shell settings (PAGER=cat, $TMPDIR instead of /tmp) and skip heavy SessionStart hooks in child subagents via session.parentID.
+
+Exit Gate: Report the doctor output and confirm all workspace hygiene checks pass before moving to Phase 2.
+User Narration: Explain Step 1 (why health check ran), recommend useful commands (/allrounder-init setup & tool scan, /allrounder-restructure tidy folders), and state Next -> Phase 2 (/allrounder-p2).
+"""

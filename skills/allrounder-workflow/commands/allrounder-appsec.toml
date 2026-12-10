@@ -1,0 +1,10 @@
+description = "Run a read-only defensive AppSec & CI/CD audit over changed files or a target module using the 7-Question Validation Gate and evidence hygiene rules."
+prompt = """
+Run a focused, read-only defensive AppSec audit (/allrounder-appsec):
+1. Read skills/allrounder-p8-security/references/appsec-audit-checklist.md.
+2. Inspect the target files or git diff (respecting .ignore and token-savers like rtk/agy-fast_fast) against Auth/IDOR/JWT, SSRF/Injection/Path-Traversal, XSS/CSRF/TOCTOU, and CI/CD & Cloud IAM checks.
+3. Filter every candidate finding through the 7-Question Validation Gate (exact file:line, untrusted reachability, missing mitigation, boundary crossed, realistic preconditions, concrete impact, in-scope) so zero speculative false positives are reported.
+4. Redact any PII, secrets, or tokens in evidence, then run `python3 skills/allrounder-workflow/bin/allrounder.py check-gate --root . --strict-ledger`.
+
+User Narration: Explain Phase 8 (Defensive AppSec + 7-Question Gate) findings cleanly, recommend relevant follow-up commands, and state Next -> Fix confirmed `file:line` vulnerabilities and finish Phase 8 (`/allrounder-p8`) -> Phase 9 (`/allrounder-p9`).
+"""

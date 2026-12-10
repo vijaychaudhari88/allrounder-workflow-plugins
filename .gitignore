@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+workflows/allrounder/UPSTREAM_DIGEST.md

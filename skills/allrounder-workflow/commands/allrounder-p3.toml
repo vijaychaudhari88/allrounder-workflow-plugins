@@ -1,0 +1,19 @@
+description = "Phase 3 (Requirements Clarification & Spec Lock): Clarify ambiguities and lock a 1-page spec or >=20-case AI eval baseline before coding (Lanes 2-3)"
+
+prompt = """
+Invoke the allrounder-workflow skill at Phase 3: Alignment, Adaptive Spec & Output Contracts (for Lanes 2-3; skip for clear Lanes 0-1).
+
+Plain-English Purpose: Align on exact requirements, boundaries, and measurable success criteria before writing complex or AI code.
+
+Steps:
+1. If requirements are ambiguous, ask at most 2 concise rounds of clarifying questions (to-questionnaire / grill-with-docs).
+2. Lane 2 (Complex/Greenfield): Lock a 1-page SPEC.md (or delta SPEC-<change>.md) with:
+   - Testable When/If -> Shall acceptance criteria (EARS / Given-When-Then)
+   - Explicit Non-Goals (what NOT to build)
+   - Output/API contracts
+   Do not start coding until approved (<HARD-GATE>).
+3. Lane 3 (AI/RAG/MCP): Lock a >=20-case offline evaluation baseline before tuning prompts, models, or retrievers.
+
+Exit Gate: Approved SPEC.md / delta spec (Lane 2) or pinned >=20-case offline eval baseline (Lane 3). Stop your turn after writing SPEC.md so approval precedes planning.
+User Narration: Explain Step 3 (assumptions + criteria + Non-Goals), recommend /allrounder-interview-me (clarify ambiguities), /allrounder-to-spec (draft SPEC.md), and /allrounder-plan-review (4-verb STRIKE/REPLACE/COMMENT/APPROVE review), and state Next -> wait for user approval, then Phase 4 (/allrounder-p4).
+"""

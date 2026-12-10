@@ -1,0 +1,14 @@
+{
+  "name": "allrounder-marketplace",
+  "owner": {
+    "name": "Allrounder Workflow"
+  },
+  "plugins": [
+    {
+      "name": "allrounder-workflow",
+      "version": "2.0.0",
+      "source": "./",
+      "description": "Universal 9-phase modular agentic coding skill pack and slash commands."
+    }
+  ]
+}

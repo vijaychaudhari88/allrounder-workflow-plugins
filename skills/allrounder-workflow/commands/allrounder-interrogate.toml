@@ -1,0 +1,14 @@
+description = "Interrogate (from pstack): Filter review/debug findings so only reproduction-proven, file:line-verified issues are reported"
+
+prompt = """
+Invoke the allrounder-workflow skill using the interrogate pattern (from plugins/pstack, Phase 7).
+
+Plain-English Purpose: Eliminate false alarms by requiring file:line proof or a reproduction for every reported issue.
+
+Steps:
+1. Check every suspected bug against actual code paths and guards.
+2. Reproduce or trace the exact failure condition.
+3. Drop speculative findings; report only proven issues with exact file:line or command evidence.
+
+User Narration: Explain Phase 7 (Evidence-Only Findings Filter) findings cleanly, recommend relevant follow-up commands, and state Next -> Fix verified `file:line` issues and proceed to Phase 8 (`/allrounder-p8`).
+"""

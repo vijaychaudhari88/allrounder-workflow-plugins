@@ -22,6 +22,7 @@ from typing import Any, Callable
 
 DEFAULT_REGISTRY_REL = "skills/allrounder-workflow/upstream-sources.json"
 DEFAULT_DIGEST_REL = "UPSTREAM_DIGEST.md"
+DEFAULT_VENDOR_MANIFEST_REL = "vendor/upstream/vendor-manifest.json"
 
 
 def _github_headers(etag: str = "") -> dict[str, str]:
@@ -77,16 +78,35 @@ def fetch_compare_files(source: dict[str, Any], old_sha: str, new_sha: str, time
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             data = json.loads(resp.read().decode("utf-8"))
+            files = [f["filename"] for f in data.get("files", []) if "filename" in f]
             return {
                 "status": "ok",
-                "files": [f["filename"] for f in data.get("files", []) if "filename" in f],
+                "files": files,
+                # GitHub caps the compare files list at 300; never trust a full-length list as complete.
+                "truncated": len(files) >= 300,
                 "commits": [
                     (c.get("commit", {}).get("message") or "").splitlines()[0]
                     for c in data.get("commits", [])[:10]
                 ],
             }
     except Exception as exc:  # noqa: BLE001
-        return {"status": f"error:{exc}", "files": [], "commits": []}
+        return {"status": f"error:{exc}", "files": [], "commits": [], "truncated": False}
+
+
+def load_vendor_manifest(root_path: Path, rel: str = DEFAULT_VENDOR_MANIFEST_REL) -> dict[str, dict[str, Any]]:
+    """Index the pinned vendor snapshot by repo name; empty when no snapshot exists."""
+    path = root_path / rel
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    index: dict[str, dict[str, Any]] = {}
+    for entry in data.get("sources", []):
+        if entry.get("status") == "vendored" and entry.get("sha"):
+            index[str(entry.get("repo", "")).lower()] = entry
+    return index
 
 
 def _pattern_matches(filepath: str, pattern: str) -> bool:
@@ -143,6 +163,7 @@ def format_digest_markdown(report: dict[str, Any]) -> str:
         f"- **Cadence Window:** `>= {report['since_days']} days` (`force={report['force']}`)",
         f"- **Sources Evaluated:** `{report['summary']['evaluated']}` / `{report['summary']['total_sources']}`",
         f"- **Worthwhile Adopted Updates:** `{report['summary']['worthwhile']}`",
+        f"- **Vendored Snapshot Updates:** `{report['summary'].get('vendored_updates', 0)}`",
         f"- **Skipped Unrelated Upstream Churn:** `{report['summary']['skipped_unrelated']}`",
         "",
         "## Worthwhile Updates (Adopted Mechanisms Touched)",
@@ -161,6 +182,16 @@ def format_digest_markdown(report: dict[str, Any]) -> str:
                 lines.append(f"- **Adopted Mechanism ({phases}):** {hit['mechanism']}")
                 lines.append("  - **Changed upstream paths:** " + ", ".join(f"`{p}`" for p in hit["matched_upstream_files"][:8]))
                 lines.append("  - **Local Allrounder files to review:** " + ", ".join(f"`{lp}`" for lp in hit["local_files"]))
+            lines.append("")
+
+    vendored_updates = [r for r in report["results"] if r["verdict"] == "VENDORED_UPDATE"]
+    if vendored_updates:
+        lines.extend(["## Vendored Snapshot Updates", ""])
+        for r in vendored_updates:
+            suffix = " (compare truncated, inspect manually)" if r.get("truncated") else ""
+            lines.append(f"### #{r['id']} `{r['repo']}` (`{r['vendored_sha'][:8]}..{r['new_sha'][:8]}`){suffix}")
+            for path, local_path in zip(r.get("matched", [])[:8], r.get("local_paths", [])[:8]):
+                lines.append(f"- `{path}` → `{local_path}`")
             lines.append("")
 
     baseline = [r for r in report["results"] if r["verdict"] in {"BASELINE_ANCHORED", "BASELINE_NEEDED"}]
@@ -194,6 +225,7 @@ def run_upstream_check(
     today: dt.date | None = None,
     probe_fn: Callable[[dict[str, Any]], dict[str, str]] = probe_remote_head,
     compare_fn: Callable[[dict[str, Any], str, str], dict[str, Any]] = fetch_compare_files,
+    vendor_manifest_rel: str = DEFAULT_VENDOR_MANIFEST_REL,
 ) -> dict[str, Any]:
     """Check upstream repos without cloning, matching only adopted mechanisms."""
     root_path = root.resolve()
@@ -217,6 +249,7 @@ def run_upstream_check(
         )
         raise SystemExit(1)
     data = json.loads(registry_path.read_text(encoding="utf-8"))
+    vendor_index = load_vendor_manifest(root_path, vendor_manifest_rel)
     cadence = since_days if since_days is not None else int(data.get("cadence_days", 30))
     now_date = today or dt.date.today()
     today_iso = now_date.isoformat()
@@ -247,6 +280,26 @@ def run_upstream_check(
         if not new_sha:
             results.append({"id": src["id"], "repo": src["repo"], "verdict": "PROBE_FAILED", "status": probe.get("status", "unknown")})
             continue
+
+        vendored = vendor_index.get(str(src.get("repo", "")).lower())
+        if vendored and vendored.get("sha") and vendored["sha"] != new_sha:
+            vcmp = compare_fn(src, vendored["sha"], new_sha)
+            if vcmp.get("status") == "ok":
+                local_by_path = {f.get("upstream_path"): f.get("local_path") for f in vendored.get("files", [])}
+                vhits = [f for f in vcmp.get("files", []) if f in local_by_path]
+                if vhits or vcmp.get("truncated"):
+                    results.append(
+                        {
+                            "id": src["id"],
+                            "repo": src["repo"],
+                            "verdict": "VENDORED_UPDATE",
+                            "vendored_sha": vendored["sha"],
+                            "new_sha": new_sha,
+                            "matched": vhits[:25],
+                            "local_paths": [local_by_path.get(p, "") for p in vhits[:25]],
+                            "truncated": bool(vcmp.get("truncated")),
+                        }
+                    )
 
         if not old_sha:
             verdict = "BASELINE_ANCHORED" if sync_seen else "BASELINE_NEEDED"
@@ -311,6 +364,7 @@ def run_upstream_check(
         "total_sources": len(data.get("sources", [])),
         "evaluated": len(results),
         "worthwhile": sum(1 for r in results if r["verdict"] == "UPDATE_WORTHWHILE"),
+        "vendored_updates": sum(1 for r in results if r["verdict"] == "VENDORED_UPDATE"),
         "skipped_unrelated": sum(1 for r in results if r["verdict"] == "SKIP_UNRELATED"),
         "unchanged": sum(1 for r in results if r["verdict"] == "SKIP_UNCHANGED"),
         "cooldown": sum(1 for r in results if r["verdict"] == "SKIP_COOLDOWN"),

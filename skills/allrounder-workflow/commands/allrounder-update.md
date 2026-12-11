@@ -22,6 +22,11 @@ Run only when maintaining the plugin pack itself to probe the 40 reference repos
 python3 skills/allrounder-workflow/bin/allrounder.py check-upstream --root . --force
 # After applying changes, run tests and sync hashes:
 python3 skills/allrounder-workflow/bin/allrounder.py check-upstream --root . --force --sync-seen
+```
+Refresh the pinned snapshot of adopted sources (license-gated, never clones repos):
+```bash
+python3 scripts/vendor_upstream.py --dry-run
+python3 scripts/vendor_upstream.py
 python3 skills/allrounder-setup/scripts/install-allrounder.py --build-manifest
 ```
 

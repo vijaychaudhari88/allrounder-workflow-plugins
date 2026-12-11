@@ -707,5 +707,221 @@ class TestInstallerDefects(unittest.TestCase):
             self.assertFalse((outside / "SKILL.md").exists())
 
 
+MIT_LICENSE_TEXT = "MIT License\n\nCopyright (c) 2026 Example\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\n"
+VENDOR_SCRIPT = ROOT / "scripts" / "vendor_upstream.py"
+
+
+def vendor_upstream_module():
+    spec = importlib.util.spec_from_file_location("vendor_upstream", VENDOR_SCRIPT)
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+@unittest.skipUnless(VENDOR_SCRIPT.is_file(), "vendor_upstream.py is not part of this distribution")
+class TestVendorUpstreamSnapshot(unittest.TestCase):
+
+    def _workspace(self, root: Path, *, license_text: str | None = MIT_LICENSE_TEXT) -> Path:
+        registry = {
+            "schema_version": "1.0.0",
+            "cadence_days": 30,
+            "sources": [
+                {
+                    "id": 1,
+                    "name": "fake",
+                    "repo": "acme/fake-repo",
+                    "url": "https://github.com/acme/fake-repo",
+                    "tier": "tier-1-skills",
+                    "last_seen_sha": "aaaa1111",
+                    "last_checked": "2026-12-01",
+                    "etag": "",
+                    "adopted": [
+                        {
+                            "mechanism": "fake mechanism",
+                            "target_phases": ["P3"],
+                            "upstream_paths": ["skills/**", "*.md"],
+                            "local_files": ["skills/allrounder-p3-spec/SKILL.md"],
+                        }
+                    ],
+                },
+                {
+                    "id": 2,
+                    "name": "external",
+                    "repo": "acme/external",
+                    "url": "https://github.com/acme/external",
+                    "tier": "tier-2-tooling",
+                    "last_seen_sha": "bbbb2222",
+                    "last_checked": "2026-12-01",
+                    "etag": "",
+                    "adopted": [{"mechanism": "ext", "target_phases": ["P5"], "upstream_paths": ["src/**"], "local_files": []}],
+                },
+            ],
+        }
+        wf = root / "workflows" / "allrounder"
+        wf.mkdir(parents=True)
+        (wf / "upstream-sources.json").write_text(json.dumps(registry, indent=2) + "\n", encoding="utf-8")
+
+        clone = root / "temp_repos" / "fake-repo"
+        (clone / "skills" / "foo").mkdir(parents=True)
+        (clone / "skills" / "foo" / "SKILL.md").write_text("---\nname: foo\n---\n", encoding="utf-8")
+        (clone / "skills" / "foo" / "asset.png").write_bytes(b"\x89PNG")
+        (clone / "package-lock.json").write_text("{}", encoding="utf-8")
+        (clone / "tests").mkdir()
+        (clone / "tests" / "test_x.py").write_text("x = 1\n", encoding="utf-8")
+        (clone / "big.md").write_text("x" * (vendor_upstream_module().MAX_FILE_BYTES + 1), encoding="utf-8")
+        (clone / "unrelated.txt").write_text("nope\n", encoding="utf-8")
+        if license_text is not None:
+            (clone / "LICENSE").write_text(license_text, encoding="utf-8")
+        return clone
+
+    def _run(self, root: Path, **kwargs: object) -> int:
+        mod = vendor_upstream_module()
+        defaults = {"dry_run": False, "repo_filter": "all", "offline": True, "budget_files": 100, "budget_bytes": 10_000_000}
+        defaults.update(kwargs)
+        with mock.patch.object(mod, "clone_head", return_value="aaaa1111"):
+            return mod.run(root, **defaults)  # type: ignore[arg-type]
+
+    def test_license_gate_skips_unlicensed_repo(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            clone = self._workspace(root, license_text=None)
+            self._run(root)
+            manifest = json.loads((root / "vendor" / "upstream" / "vendor-manifest.json").read_text(encoding="utf-8"))
+            fake = next(e for e in manifest["sources"] if e["repo"] == "acme/fake-repo")
+            self.assertEqual(fake["status"], "skipped")
+            self.assertIn("license not allowed", fake["skip_reason"])
+            self.assertFalse((root / "vendor" / "upstream" / "acme__fake-repo").exists())
+
+            mod = vendor_upstream_module()
+            (clone / "LICENSE").write_text(
+                "Copyright (c) 2026 X\n\nPortions are under a Commercial License. Content outside is MIT Expat.\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(mod.detect_license((clone / "LICENSE").read_text(encoding="utf-8")), "Mixed")
+            self.assertNotIn("Mixed", mod.ALLOWED_LICENSES)
+
+    def test_selection_excludes_binaries_lockfiles_tests_and_oversize(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._workspace(root)
+            self._run(root)
+            manifest = json.loads((root / "vendor" / "upstream" / "vendor-manifest.json").read_text(encoding="utf-8"))
+            fake = next(e for e in manifest["sources"] if e["repo"] == "acme/fake-repo")
+            self.assertEqual(fake["status"], "vendored")
+            self.assertEqual([f["upstream_path"] for f in fake["files"]], ["skills/foo/SKILL.md"])
+            self.assertTrue((root / fake["files"][0]["local_path"]).is_file())
+            external = next(e for e in manifest["sources"] if e["repo"] == "acme/external")
+            self.assertEqual(external["status"], "skipped")
+            self.assertIn("network disabled", external["skip_reason"])
+
+    def test_pattern_parity_with_watch(self) -> None:
+        mod = vendor_upstream_module()
+        cases = [
+            ("skills/a/b.md", "skills/**"),
+            ("SKILL.md", "**/SKILL.md"),
+            ("a/b/c.py", "*.md"),
+            ("src/x/y.py", "src/**"),
+            ("docs/x.md", "*.md"),
+        ]
+        for path, pattern in cases:
+            self.assertEqual(mod._pattern_matches(path, pattern), upstream_watch._pattern_matches(path, pattern))
+
+    def test_dry_run_writes_nothing(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._workspace(root)
+            self._run(root, dry_run=True)
+            self.assertFalse((root / "vendor").exists())
+
+    def test_idempotent_and_prunes_deleted_files(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            clone = self._workspace(root)
+            self._run(root)
+            manifest_path = root / "vendor" / "upstream" / "vendor-manifest.json"
+            first = manifest_path.read_bytes()
+            self._run(root)
+            self.assertEqual(first, manifest_path.read_bytes())
+
+            (clone / "skills" / "foo" / "SKILL.md").unlink()
+            (clone / "skills" / "foo" / "extra.md").write_text("extra\n", encoding="utf-8")
+            self._run(root)
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            fake = next(e for e in manifest["sources"] if e["repo"] == "acme/fake-repo")
+            self.assertEqual([f["upstream_path"] for f in fake["files"]], ["skills/foo/extra.md"])
+            self.assertFalse((root / "vendor" / "upstream" / "acme__fake-repo" / "skills" / "foo" / "SKILL.md").exists())
+
+    def test_registry_bytes_untouched(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._workspace(root)
+            registry = root / "workflows" / "allrounder" / "upstream-sources.json"
+            before = registry.read_bytes()
+            self._run(root)
+            self.assertEqual(before, registry.read_bytes())
+
+    def test_repo_dirname_is_path_safe(self) -> None:
+        name = vendor_upstream_module()._owner_repo_dirname("../../evil/x")
+        self.assertNotIn("/", name)
+        self.assertNotIn(name, {".", ".."})
+
+    def test_watch_reports_vendored_update_and_truncation(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            registry = {
+                "schema_version": "1.0.0",
+                "cadence_days": 0,
+                "sources": [
+                    {
+                        "id": 1,
+                        "name": "fake",
+                        "repo": "acme/fake-repo",
+                        "url": "https://github.com/acme/fake-repo",
+                        "last_seen_sha": "aaaa1111",
+                        "last_checked": "",
+                        "adopted": [],
+                    }
+                ],
+            }
+            wf = root / "workflows" / "allrounder"
+            wf.mkdir(parents=True)
+            (wf / "upstream-sources.json").write_text(json.dumps(registry), encoding="utf-8")
+            manifest = {
+                "schema_version": "1.0.0",
+                "generated_at": "2026-12-01T00:00:00+00:00",
+                "sources": [
+                    {
+                        "id": 1,
+                        "repo": "acme/fake-repo",
+                        "sha": "snap0001",
+                        "status": "vendored",
+                        "files": [{"upstream_path": "skills/foo/SKILL.md", "local_path": "vendor/upstream/acme__fake-repo/skills/foo/SKILL.md", "blob_sha1": "x"}],
+                    }
+                ],
+            }
+            (root / "vendor" / "upstream").mkdir(parents=True)
+            (root / "vendor" / "upstream" / "vendor-manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+            seen_bases: list[str] = []
+
+            def fake_probe(_src: dict) -> dict[str, str]:
+                return {"sha": "head0002", "status": "ok"}
+
+            def fake_compare(_src: dict, old: str, _new: str) -> dict:
+                seen_bases.append(old)
+                return {"status": "ok", "files": ["skills/foo/SKILL.md", "unrelated.py"], "commits": [], "truncated": True}
+
+            report = upstream_watch.run_upstream_check(root, force=True, probe_fn=fake_probe, compare_fn=fake_compare, today=dt.date(2026, 12, 10))
+            self.assertEqual(seen_bases[0], "snap0001")
+            self.assertEqual(report["summary"]["vendored_updates"], 1)
+            hit = next(r for r in report["results"] if r["verdict"] == "VENDORED_UPDATE")
+            self.assertEqual(hit["matched"], ["skills/foo/SKILL.md"])
+            self.assertTrue(hit["truncated"])
+            digest = (wf / "UPSTREAM_DIGEST.md").read_text(encoding="utf-8")
+            self.assertIn("Vendored Snapshot Updates", digest)
+            self.assertIn("vendor/upstream/acme__fake-repo/skills/foo/SKILL.md", digest)
+
+
 if __name__ == "__main__":
     unittest.main()

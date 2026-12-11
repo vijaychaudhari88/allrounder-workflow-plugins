@@ -52,23 +52,8 @@ All workflow code, templates, references, and attribution live directly inside `
 
 See [skills/README.md](./skills/README.md) and [skills/allrounder-workflow/commands/README.md](./skills/allrounder-workflow/commands/README.md) for the full catalog.
 
-## Verification Commands
-
-```bash
-# Run workflow quality gate (syntax, stubs, secrets, floor guard, skill scanner)
-python3 workflows/allrounder/bin/allrounder.py check-gate --root .
-
-# Run 96 unit tests
-python3 -m unittest discover -s workflows/allrounder/tests -p 'test_*.py' -v
-
-# Run skill eval suite
-python3 skills/allrounder-workflow/evals/run_evals.py
-
-# Verify against a target project (e.g., Recall app)
-python3 workflows/allrounder/bin/allrounder.py doctor --root /path/to/target-project
-python3 workflows/allrounder/bin/allrounder.py prove-run --root /path/to/target-project -- <test-command>
-python3 workflows/allrounder/bin/allrounder.py check-gate --root /path/to/target-project --artifact --legacy-ledger
-```
+## Vendored Upstream Sources (`vendor/upstream/`)
+An audit snapshot of the license-clean upstream sources adopted by the workflow, pinned by SHA with per-file blob hashes in `vendor/upstream/vendor-manifest.json` and attribution in `vendor/upstream/NOTICE.md`. It is reference material only: the installer does not copy it into user workspaces.
 
 ## Source & Maintenance
 Automatically synced from [`vijaychaudhari88/agentic-coding-workflow`](https://github.com/vijaychaudhari88/agentic-coding-workflow).

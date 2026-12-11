@@ -46,6 +46,7 @@ SKIP_DIRS = {
     "dist",
     "build",
     ".pnpm-store",
+    "vendor",
 }
 
 SYNTAX_EXTS = {".py", ".sh"}

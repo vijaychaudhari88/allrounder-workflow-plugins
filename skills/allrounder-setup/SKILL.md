@@ -51,6 +51,7 @@ python3 skills/allrounder-setup/scripts/init-project.py --project-dir <path> [--
 - **Maintainer Mode (Optional — Zero-Clone Upstream Watch):** Probe `skills/allrounder-workflow/upstream-sources.json` via `git ls-remote` / compare API; flag **only** changes touching adopted mechanisms:
   ```bash
   python3 skills/allrounder-workflow/bin/allrounder.py check-upstream --root . --force
+  python3 scripts/vendor_upstream.py  # refresh the pinned adopted-source snapshot
   ```
 
 ## 5. Post-Install Verification

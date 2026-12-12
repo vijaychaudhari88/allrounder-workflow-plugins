@@ -6,36 +6,36 @@
   "file_count": 157,
   "files": {
     "skills/allrounder-p1-substrate/SKILL.md": {
-      "sha256": "c83a636f4cccecbf852ae08e66698f7e3d330c402266d95aff874d3e4e466109",
-      "size": 2380
+      "sha256": "b0cb5b76bf1abac2d626ae55c9da620daa07747ff4f14c25b6b352ee6b7b3653",
+      "size": 2696
     },
     "skills/allrounder-p2-triage/SKILL.md": {
-      "sha256": "e3ec75867e5462fbf09cb6b80447a1eb12b6e92b3d613fc633f89dfde3057782",
-      "size": 2420
+      "sha256": "f4f67dc971b255fc06f5107adbce2638f9f2f6ce3c613b62c70a8cba31b76ab4",
+      "size": 2559
     },
     "skills/allrounder-p3-spec/SKILL.md": {
-      "sha256": "cb0cbcba33035a44bf54bfec9f5e8d9742c46488799b10b126e39097cb4eafea",
-      "size": 2883
+      "sha256": "091768ca1b6b7106d3cdc61b2bc7d1bf4c4eb4a7b5fe2e3f9b4bfb6b426d47e9",
+      "size": 3307
     },
     "skills/allrounder-p3-spec/references/spec-driven-gates.md": {
       "sha256": "44c16e01245af09a5c81c3f0a67f0b08094dc692198d35929f11d202bcc51fab",
       "size": 3323
     },
     "skills/allrounder-p4-architect/SKILL.md": {
-      "sha256": "0ee0fe77e1a26f45f1e257500ef7f7c33fcef855a09ffbb5ab948e59f082d529",
-      "size": 1932
+      "sha256": "de19800be681923676ee38ae3733665f976a6f9360c63457e11d2dec0a023164",
+      "size": 2357
     },
     "skills/allrounder-p5-execute/SKILL.md": {
-      "sha256": "e35c3459832bed68721c64b7b7703b7e57b856a4b2301ff6fdcd0e153528681d",
-      "size": 2283
+      "sha256": "de7e2454758007938290f1ca2a07547ed6b6f58703b69be20661c017e096cd29",
+      "size": 2746
     },
     "skills/allrounder-p6-verify/SKILL.md": {
-      "sha256": "b17069811893fd22a5e2df0583ee05a3a0c779c323fb00704be1c1dbfe5ecdb9",
-      "size": 2558
+      "sha256": "3df59a3840fd78e5c78476475ab2eb13367653a72d7147b10190540c45edbbab",
+      "size": 2803
     },
     "skills/allrounder-p7-review/SKILL.md": {
-      "sha256": "333f8b8f50e379dff9945e484be13deb2e18e67c1915413941db41851f003be1",
-      "size": 2511
+      "sha256": "5cb8c2c8c894a38efbe895bba2e4a994e53bd52a1bf4fe901c233a3c226bc1e8",
+      "size": 2974
     },
     "skills/allrounder-p7-review/references/rtl-checklist.md": {
       "sha256": "da392540eaca35da5baca7a22074a86868a1b5ce99267d9cf015b57e819651a5",
@@ -46,20 +46,20 @@
       "size": 2468
     },
     "skills/allrounder-p8-security/SKILL.md": {
-      "sha256": "0fa92e4bd7932839053523f7290764de8ce3b1cedca8c7d6b7f868d49fa8dede",
-      "size": 2447
+      "sha256": "580150584f10c11168dd70233aecd492a684bbdecb0fe5a731e2bd74bd59eae2",
+      "size": 2726
     },
     "skills/allrounder-p8-security/references/appsec-audit-checklist.md": {
       "sha256": "518b787c4baa31003636da605ac7dac71decb96b82191c6e4c75310e31a95c25",
       "size": 3972
     },
     "skills/allrounder-p9-release/SKILL.md": {
-      "sha256": "a761fb9a7ad533f25aabcf955ebb4fbb5d2074943930fbd0ba6ecc95e9f26a2d",
-      "size": 1934
+      "sha256": "a0e5694a00bd207bf1796a69127ec2e066795fc3ef76e14b9339d687a244c2b3",
+      "size": 2308
     },
     "skills/allrounder-setup/SKILL.md": {
-      "sha256": "b35a02cae530694161c920ab4d9afc7af1f15276869a0ee2b8fc45ac51c1b822",
-      "size": 5789
+      "sha256": "ac5011616aaea91378cfd67f0ae5e36c4620ad740922da4b651580e2e6a0609e",
+      "size": 6050
     },
     "skills/allrounder-setup/scripts/hooks/check_careful.py": {
       "sha256": "6791c315be2c79f7143071f2d2ed65fd5721915117acf06bc80d76da5f588473",
@@ -90,8 +90,8 @@
       "size": 13381
     },
     "skills/allrounder-workflow/bin/allrounder.py": {
-      "sha256": "3aef8ffd895e7fbcc75a0a4edb8476a80791d62b6605b19d3ef80b1ac38e8f2e",
-      "size": 91725
+      "sha256": "0fcbd01889c154be28454a8c407dc992be24043965fa8d211eacd7ff6ec835ab",
+      "size": 102448
     },
     "skills/allrounder-workflow/bin/upstream_watch.py": {
       "sha256": "181e4f16a029b48f976156df66a51364051bcbb6c654ef73366610a6804f5f65",
@@ -626,12 +626,12 @@
       "size": 1243
     },
     "skills/allrounder-workflow/upstream-sources.json": {
-      "sha256": "da3e40a0b17fdede7cf8787cc99bc86b6e5195557721f80c9e7aa22d1e927ed0",
-      "size": 36591
+      "sha256": "89c0ff04719a68e60a377f66bb81c01124d10f9b94f800a5457d159f0cd58bbd",
+      "size": 37414
     },
     "skills/token-economy/SKILL.md": {
-      "sha256": "0325569da8801ecc8c0da7a6b25ab889ef6af6a1d9b6b9f32aba7b306a3dd9a9",
-      "size": 3285
+      "sha256": "8dfa5d496bd6689cec14488be95be8ec7411536f2759806a6664aaaa54bae389",
+      "size": 4528
     }
   }
 }

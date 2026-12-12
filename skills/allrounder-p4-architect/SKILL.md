@@ -19,5 +19,11 @@ Use this modular skill for **Lanes `2–3`** (`architect`, `arena`, `domain-mode
 ## Exit Gate
 Acyclic DAG ready, disjoint write globs/worktrees isolated, ledger anchored, and clean context prepared for `allrounder-p5-execute`.
 
+## Sources and References (Vendor Provenance)
+- `domain-modeling` — `vendor/upstream/mattpocock__skills/skills/engineering/domain-modeling/SKILL.md`
+- `to-tickets` — `vendor/upstream/mattpocock__skills/skills/engineering/to-tickets/SKILL.md`
+- `using-git-worktrees` — `vendor/upstream/obra__superpowers/skills/using-git-worktrees/SKILL.md`
+- ICM layout / architect — `vendor/upstream/RinDig__icm-architect/SKILL.md`
+
 ## User Narration & Commands
 Explain chosen structural shape, task split, and worktree isolation, list useful commands (`/allrounder-architect` compare 2 shapes, `/allrounder-to-tickets` break down tasks, `/allrounder-using-git-worktrees` isolate branches, `/allrounder-handoff` save clean reset state), and state **`Next ->`** `/clear` (if heavy context) and Phase 5 (`/allrounder-p5`).

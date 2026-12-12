@@ -97,3 +97,7 @@ Vendored upstream sources under `vendor/upstream/` (audit snapshot, not distribu
 ## elementalsouls/Claude-BugHunter (MIT)
 - Source: https://github.com/elementalsouls/Claude-BugHunter
 - Snapshot: `d4a12c91b4b9dc0026747212e355a226a00500db`
+
+## JayPokale/Chisle (MIT)
+- Source: https://github.com/JayPokale/Chisle
+- Snapshot: `904811c85e1a34b466af3daf7dc97e536fbb41b1`

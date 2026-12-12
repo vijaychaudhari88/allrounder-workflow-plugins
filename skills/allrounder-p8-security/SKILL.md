@@ -29,5 +29,9 @@ Use this modular skill before finalizing or committing any task (`check-careful`
 ## Exit Gate
 `check-gate` and any repo check script if present pass with zero errors. Proceed to `allrounder-p9-release`.
 
+## Sources and References (Vendor Provenance)
+- `security-and-hardening` — `vendor/upstream/addyosmani__agent-skills/skills/security-and-hardening/SKILL.md`
+- `accessibility-engineering` — `vendor/upstream/addyosmani__agent-skills/skills/accessibility-engineering/SKILL.md`
+
 ## User Narration & Commands
 Report security/secret/ignore/gate status cleanly (with redacted evidence), list useful commands (`/allrounder-appsec` defensive AppSec + 7-Question Gate audit, `/allrounder-constraints` validate boundary rules, `/allrounder-p8` re-run security & workspace gates), and state **`Next ->`** Phase 9 (`/allrounder-p9`).

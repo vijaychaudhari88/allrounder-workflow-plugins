@@ -18,5 +18,10 @@ Use this modular skill to close every task cleanly (`show-me-your-work`, `finish
 ## Exit Gate
 Verification receipt is bound to current code state, `CONTEXT_LEDGER.md` is updated, and `/retro` improvements are codified.
 
+## Sources and References (Vendor Provenance)
+- `finishing-a-development-branch` — `vendor/upstream/obra__superpowers/skills/finishing-a-development-branch/SKILL.md`
+- `retro` — `vendor/upstream/mattpocock__skills/skills/engineering/retro/SKILL.md`
+- `ponytail-debt` — `vendor/upstream/DietrichGebert__ponytail/` (see `scripts/` and `skills/`; no `SKILL.md` at root)
+
 ## User Narration & Commands
 Present the `HEAD`-bound verification receipt and updated ledger summary, list useful closing commands (`/allrounder-show-me-your-work` full proof trail, `/allrounder-retro` turn recurring catches into hooks/lints, `/allrounder-finishing-a-development-branch` merge/PR cleanup, `/allrounder-ponytail-debt` list tracked shortcuts), and state **`Next ->`** ready to commit/PR (or start next task).

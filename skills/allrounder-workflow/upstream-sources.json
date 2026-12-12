@@ -1201,6 +1201,33 @@
           ]
         }
       ]
+    },
+    {
+      "id": 41,
+      "name": "Chisle",
+      "repo": "JayPokale/Chisle",
+      "url": "https://github.com/JayPokale/Chisle",
+      "tier": "tier-2-tooling",
+      "last_seen_sha": "904811c85e1a34b466af3daf7dc97e536fbb41b1",
+      "last_checked": "2026-12-12",
+      "etag": "",
+      "adopted": [
+        {
+          "mechanism": "command-aware tool-output filters, size-tiered scrub/elide with error-line salvage, duplicate-output dedup, spill-to-disk recovery copy, MCP stdio compression proxy",
+          "target_phases": [
+            "P5"
+          ],
+          "upstream_paths": [
+            "hooks/**",
+            "docs/usage.md",
+            "docs/benchmarks.md",
+            "NOTICE"
+          ],
+          "local_files": [
+            "skills/token-economy/SKILL.md"
+          ]
+        }
+      ]
     }
   ]
 }

@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -649,6 +650,201 @@ class TestAllrounderScaffoldAndGate(unittest.TestCase):
             self.assertNotIn("secret_token_12345", red)
             self.assertNotIn("supersecret", red)
 
+
+class TestTranspilerFidelityVerification(unittest.TestCase):
+    """Tests for Build-Time Transpiler Fidelity Verification (check-gate --verify-transpiler-fidelity)."""
+
+    def setUp(self) -> None:
+        self.temp_dir = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp_dir.name)
+        # Create minimal vendor manifest
+        self.vendor_dir = self.root / "vendor" / "upstream"
+        self.vendor_dir.mkdir(parents=True)
+        self.manifest_path = self.root / "vendor" / "upstream" / "vendor-manifest.json"
+        self.manifest = {
+            "schema_version": "1.0.0",
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "sources": [
+                {
+                    "id": 1,
+                    "repo": "test/owner-repo",
+                    "sha": "a" * 40,
+                    "vendored_at": "2026-12-12",
+                    "license": "MIT",
+                    "status": "vendored",
+                    "skip_reason": None,
+                    "files": [
+                        {"upstream_path": "skills/TEST.md", "local_path": "vendor/upstream/test__owner-repo/skills/TEST.md", "blob_sha1": "b" * 40}
+                    ],
+                    "transpiler_output_hash": "",
+                    "last_verified_at": "",
+                    "source_files": [
+                        {"upstream_path": "skills/TEST.md", "vendor_path": "vendor/upstream/test__owner-repo/skills/TEST.md", "blob_sha1": "b" * 40}
+                    ]
+                }
+            ]
+        }
+        self.manifest_path = self.root / "vendor" / "upstream" / "vendor-manifest.json"
+        self.manifest_path.write_text(json.dumps(self.manifest, indent=2), encoding="utf-8")
+
+        # Create build/compiled/ artifact with correct semantic_hash
+        self.build_root = self.root / "build" / "compiled" / "test__owner-repo" / "01-test"
+        self.build_root.mkdir(parents=True)
+        self.component_md = self.build_root / "component.md"
+        self.component_md.write_text(
+            "---\n"
+            "name: test-owner-repo-01-test\n"
+            "kind: transpiled-upstream-component\n"
+            "origin_repo: test/owner-repo\n"
+            "origin_sha: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n"
+            "origin_source: vendor\n"
+            "license: MIT\n"
+            "mechanism: Test mechanism\n"
+            "target_phases: [P1, P2]\n"
+            "component: 01-test\n"
+            "source_sha: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n"
+            "source_path: vendor/upstream/test__owner-repo/skills/TEST.md\n"
+            "transpiled_at: 2026-12-12T10:00:00+00:00\n"
+            "semantic_hash: sha256:test_hash_123\n"
+            "contract_version: 1.0\n"
+            "source_files:\n"
+            "  - upstream_path: skills/TEST.md\n"
+            "    vendor_path: vendor/upstream/test__owner-repo/skills/TEST.md\n"
+            "    blob_sha1: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n"
+            "distilled_files:\n"
+            "  - local_path: skills/test/SKILL.md\n"
+            "    content_sha256: sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\n"
+            "---\n"
+            "# Test mechanism\n\nTranspiled from `test/owner-repo` at `aaaaaaaa` (vendor, MIT).\n\n## Intended product targets\n\n- `skills/test/SKILL.md`\n\n## Upstream components\n\n### `skills/TEST.md`\n\n```text\nTest content\n```\n\n## Source Locations (Reference Plane)\n\nThe original source files are available at the pinned SHA in the vendor snapshot:\n\n- `vendor/upstream/test__owner-repo/skills/TEST.md`\n",
+            encoding="utf-8",
+        )
+
+    def tearDown(self) -> None:
+        self.temp_dir.cleanup()
+
+    def test_semantic_hash_determinism(self) -> None:
+        """Test that semantic hash computation is deterministic."""
+        from scripts.build_skills import compute_semantic_hash
+        
+        extracted = {
+            "mechanism": "Test mechanism",
+            "target_phases": ["P1", "P2"],
+            "local_files": ["skills/test/SKILL.md"],
+            "excerpt_signatures": {
+                "vendor/upstream/test__owner-repo/skills/TEST.md": "sha256:abc123"
+            }
+        }
+        
+        hash1 = compute_semantic_hash(extracted)
+        hash2 = compute_semantic_hash(extracted)
+        self.assertEqual(hash1, hash2)
+        self.assertTrue(hash1.startswith("sha256:"))
+        self.assertEqual(len(hash1), 71)  # "sha256:" + 64 hex chars
+
+    def test_gate_pass_when_artifact_matches_manifest(self) -> None:
+        """Test gate PASS when artifact semantic_hash matches manifest."""
+        # Update manifest with matching hash
+        self.manifest["sources"][0]["transpiler_output_hash"] = "sha256:test_hash_123"
+        self.manifest_path.write_text(json.dumps(self.manifest, indent=2), encoding="utf-8")
+        
+        out = IMPL.run_check_gate(self.root, verify_transpiler_fidelity=True, strict=False)
+        self.assertTrue(out["passed"], msg=str(out))
+        self.assertNotIn("TRANSPILER_FIDELITY_FAILED", out["failure_codes"])
+
+    def test_gate_fail_on_semantic_hash_mismatch(self) -> None:
+        """Test gate FAIL with field-level diff on semantic hash mismatch."""
+        self.manifest["sources"][0]["transpiler_output_hash"] = "sha256:wrong_hash_456"
+        self.manifest_path.write_text(json.dumps(self.manifest, indent=2), encoding="utf-8")
+        
+        out = IMPL.run_check_gate(self.root, verify_transpiler_fidelity=True, strict=False)
+        self.assertFalse(out["passed"])
+        self.assertIn("TRANSPILER_FIDELITY_FAILED", out["failure_codes"])
+        # Check for field-level diff in errors
+        joined = "\n".join(out["errors"])
+        self.assertIn("semantic_hash mismatch", joined)
+
+    def test_gate_stale_transpiled_at(self) -> None:
+        """Test gate STALE when transpiled_at exceeds threshold."""
+        # Update component.md with old transpiled_at
+        old_date = "2020-01-01T10:00:00+00:00"
+        content = self.component_md.read_text(encoding="utf-8")
+        content = content.replace("2026-12-12T10:00:00+00:00", old_date)
+        self.component_md.write_text(content, encoding="utf-8")
+        
+        self.manifest["sources"][0]["transpiler_output_hash"] = "sha256:test_hash_123"
+        self.manifest_path.write_text(json.dumps(self.manifest, indent=2), encoding="utf-8")
+        
+        out = IMPL.run_check_gate(self.root, verify_transpiler_fidelity=True, strict=False, max_staleness_days=7)
+        self.assertFalse(out["passed"])
+        joined = "\n".join(out["warnings"])
+        self.assertIn("transpiled_at is", joined)
+
+    def test_gate_contract_version_mismatch(self) -> None:
+        """Test gate CONTRACT_VERSION_MISMATCH."""
+        self.manifest["sources"][0]["transpiler_output_hash"] = "sha256:test_hash_123"
+        self.manifest_path.write_text(json.dumps(self.manifest, indent=2), encoding="utf-8")
+        
+        out = IMPL.run_check_gate(self.root, verify_transpiler_fidelity=True, strict=False, contract_version="2.0")
+        self.assertFalse(out["passed"])
+        joined = "\n".join(out["errors"])
+        self.assertIn("contract_version mismatch", "\n".join(out["errors"]))
+
+    def test_migration_legacy_requires_source_tree(self) -> None:
+        """Test that migration requires source tree."""
+        # Create a legacy component.md without semantic_hash
+        legacy_build = self.root / "build" / "compiled" / "legacy__repo" / "01-test"
+        legacy_build.mkdir(parents=True)
+        (legacy_build / "component.md").write_text(
+            "---\nname: legacy-repo-01-test\nkind: transpiled-upstream-component\n"
+            "origin_repo: legacy/repo\norigin_sha: dddddddddddddddddddddddddddddddddddddddd\n"
+            "origin_source: vendor\nlicense: MIT\nmechanism: Legacy\n"
+            "target_phases: [P1]\ncomponent: 01-test\n---\n# Legacy\n",
+            encoding="utf-8"
+        )
+        
+        # Run migration dry-run
+        from scripts.build_skills import _migrate_legacy_component
+        result = IMPL._migrate_legacy_component(
+            self.root,
+            self.root / "build" / "compiled" / "legacy__repo" / "01-test" / "component.md",
+            {"sources": []},
+            {},
+            apply=False
+        )
+        self.assertEqual(result["status"], "needs_source_tree")
+
+    def test_backward_compat_legacy_artifacts(self) -> None:
+        """Test backward compat with legacy artifacts (no semantic_hash)."""
+        # Create component without semantic_hash
+        legacy_build = self.root / "build" / "compiled" / "legacy__repo" / "01-test"
+        legacy_build.mkdir(parents=True)
+        (legacy_build / "component.md").write_text(
+            "---\nname: legacy-repo-01-test\nkind: transpiled-upstream-component\n"
+            "origin_repo: legacy/repo\norigin_sha: dddddddddddddddddddddddddddddddddddddddd\n"
+            "origin_source: vendor\nlicense: MIT\nmechanism: Legacy\n"
+            "target_phases: [P1]\ncomponent: 01-test\n---\n# Legacy\n",
+            encoding="utf-8"
+        )
+        
+        # Without strict mode, should warn but not fail
+        out = IMPL.run_check_gate(self.root, verify_transpiler_fidelity=True, strict=False)
+        # Should have warnings about missing fields but not fail
+        self.assertTrue(any("missing required frontmatter field" in e for e in out["warnings"]))
+        
+        # With strict mode, should fail
+        out = IMPL.run_check_gate(self.root, verify_transpiler_fidelity=True, strict=True)
+        self.assertFalse(out["passed"])
+        self.assertIn("TRANSPILER_FIDELITY_FAILED", out["failure_codes"])
+
+    def test_allow_list_skips_verification(self) -> None:
+        """Test that allow_list skips verification for specific components."""
+        self.manifest["sources"][0]["transpiler_output_hash"] = "sha256:wrong_hash"
+        self.manifest_path.write_text(json.dumps(self.manifest, indent=2), encoding="utf-8")
+        
+        # Component ID is "01-test" (from component.md frontmatter)
+        out = IMPL.run_check_gate(self.root, verify_transpiler_fidelity=True, strict=False, allow_list=["01-test"])
+        self.assertTrue(out["passed"])
+        self.assertTrue(any("skipped via allow-list" in w for w in out["warnings"]))
 
 if __name__ == "__main__":
     unittest.main()

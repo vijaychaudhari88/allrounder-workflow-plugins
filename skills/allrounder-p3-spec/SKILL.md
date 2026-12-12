@@ -21,5 +21,11 @@ Use this modular skill for **Lanes `2–3`** before writing production code (`in
 ## Exit Gate
 User approves `SPEC.md` / delta spec (Lane 2) or `>=20`-case offline eval baseline is locked (Lane 3). Proceed to `allrounder-p4-architect`.
 
+## Sources and References (Vendor Provenance)
+- `grill-with-docs` — `vendor/upstream/mattpocock__skills/skills/engineering/grill-with-docs/SKILL.md`
+- `to-spec` — `vendor/upstream/mattpocock__skills/skills/engineering/to-spec/SKILL.md`
+- `egm-draft` — `vendor/upstream/google__elephant-goldfish-model/skills/egm-draft/SKILL.md`
+- `constraints` — `vendor/upstream/addyosmani__agent-skills/commands/constraints.toml`
+
 ## User Narration & Commands
 Summarize drafted spec/assumptions/open questions, list useful commands (`/allrounder-interview-me` clarify requirements, `/allrounder-to-spec` structure `SPEC.md`, `/allrounder-plan-review` 4-verb `STRIKE/REPLACE/COMMENT/APPROVE` review), and state **`Next ->`** wait for user approval, then Phase 4 (`/allrounder-p4`).

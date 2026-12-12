@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-10T23:55:21+00:00",
+  "generated_at": "2026-12-12T09:22:01+00:00",
   "sources": [
     {
       "id": 1,
@@ -766,7 +766,9 @@
           "local_path": "vendor/upstream/addyosmani__agent-skills/skills/using-agent-skills/references/shared/definition-of-done.md",
           "blob_sha1": "35e39f9e15f6dd0ff4725a6e5cbce7f2aa69064a"
         }
-      ]
+      ],
+      "transpiler_output_hash": "sha256:f78b5d2392d9351283bcba1e40af300c906298961ab30fbbf1dd6474639c9a20",
+      "last_verified_at": "2026-12-12T09:22:28+00:00"
     },
     {
       "id": 2,
@@ -987,7 +989,9 @@
           "local_path": "vendor/upstream/mattpocock__skills/skills/productivity/writing-for-agents/SKILL.md",
           "blob_sha1": "a37608daf6e835e767deecfb498facecaaba82ba"
         }
-      ]
+      ],
+      "transpiler_output_hash": "sha256:17a88803af9c66b85fabb1b968075bcfacd3a234b82469e9fb0f2fcb8a7addd0",
+      "last_verified_at": "2026-12-12T09:22:28+00:00"
     },
     {
       "id": 3,
@@ -1373,7 +1377,9 @@
           "local_path": "vendor/upstream/obra__superpowers/skills/writing-skills/render-graphs.js",
           "blob_sha1": "59e74b54e8538ff0a358d05c770479b3eb8484aa"
         }
-      ]
+      ],
+      "transpiler_output_hash": "sha256:3915d7e5388bcec7e7c16a2e2edc5bb109a53e6180a9ade0aa710f42f99be19c",
+      "last_verified_at": "2026-12-12T09:22:28+00:00"
     },
     {
       "id": 4,
@@ -2184,7 +2190,9 @@
           "local_path": "vendor/upstream/google__elephant-goldfish-model/skills/egm-review-loop/test_scenarios.yaml",
           "blob_sha1": "bba063af8eeb7f046661e0af1254b8491970995e"
         }
-      ]
+      ],
+      "transpiler_output_hash": "sha256:262cd72c6e627e77db14ef2f897f6554dfb6979c2b67f96aac64ec07081e4955",
+      "last_verified_at": "2026-12-12T09:22:28+00:00"
     },
     {
       "id": 5,
@@ -2365,7 +2373,9 @@
           "local_path": "vendor/upstream/DietrichGebert__ponytail/skills/ponytail-review/SKILL.md",
           "blob_sha1": "a50e3ac6ded6fccc9edae34ce37877bbce11e3fa"
         }
-      ]
+      ],
+      "transpiler_output_hash": "sha256:9b286e8ed4715b7c8a47567d2bda80262ac1de7058ccf4b5f8d639a42520c356",
+      "last_verified_at": "2026-12-12T09:22:28+00:00"
     },
     {
       "id": 7,
@@ -4326,7 +4336,9 @@
           "local_path": "vendor/upstream/garrytan__gstack/test/verify-gate.test.ts",
           "blob_sha1": "7f79cf0d761c41d8bf91c5109687cccb31347b86"
         }
-      ]
+      ],
+      "transpiler_output_hash": "sha256:f6b91467bf5fefddd9ff64ba81b709c074c1adb1617995c3604adf03eaebff5a",
+      "last_verified_at": "2026-12-12T09:22:28+00:00"
     },
     {
       "id": 8,
@@ -7187,7 +7199,9 @@
           "local_path": "vendor/upstream/Donchitos__Claude-Code-Game-Studios/.claude/statusline.sh",
           "blob_sha1": "8916ccb808ccdbab0b0952eca2fcfcda4fd6b4e8"
         }
-      ]
+      ],
+      "transpiler_output_hash": "sha256:e9287ac9d27f916e82d2a16c5083b61faacac9a076c69a3434d0f5c2d81cf25f",
+      "last_verified_at": "2026-12-12T09:22:28+00:00"
     },
     {
       "id": 10,
@@ -7213,7 +7227,9 @@
           "local_path": "vendor/upstream/paul-gauthier__aider/aider/repomap.py",
           "blob_sha1": "541bba6ef4a5385b8cf032201ec6e3f3e32a6ea6"
         }
-      ]
+      ],
+      "transpiler_output_hash": "sha256:815ef2bbc04e6d2c1754b30837cb76c3900c947f0bf59588f670b143e27f4589",
+      "last_verified_at": "2026-12-12T09:22:28+00:00"
     },
     {
       "id": 11,
@@ -7384,7 +7400,9 @@
           "local_path": "vendor/upstream/princeton-nlp__SWE-agent/sweagent/environment/swe_env.py",
           "blob_sha1": "cbe01952643decdf8c519b10a659e254e9a02384"
         }
-      ]
+      ],
+      "transpiler_output_hash": "sha256:5e91c2c7867c8d1d639958448a64b8fc48ffc1adf174f9a49ddef274a147d6fe",
+      "last_verified_at": "2026-12-12T09:22:28+00:00"
     },
     {
       "id": 12,
@@ -7925,7 +7943,9 @@
           "local_path": "vendor/upstream/tirth8205__code-review-graph/code_review_graph/workspace_resolver.py",
           "blob_sha1": "d43fa4511a012da119900775362ae7ed9af097a1"
         }
-      ]
+      ],
+      "transpiler_output_hash": "sha256:655bb55bb88e801c0fbc981cda6d35f32a0e20f7cf38a2678fba48af845d72a5",
+      "last_verified_at": "2026-12-12T09:22:28+00:00"
     },
     {
       "id": 15,
@@ -7956,7 +7976,9 @@
           "local_path": "vendor/upstream/browser-use__browser-use/browser_use/browser/local.py",
           "blob_sha1": "b8a605ec8448ca875fb950931cad3ce540bddb2d"
         }
-      ]
+      ],
+      "transpiler_output_hash": "sha256:9351fe9179807060ccb96bee07443be5342abec952f8004a22ce8b615096cc38",
+      "last_verified_at": "2026-12-12T09:22:28+00:00"
     },
     {
       "id": 16,
@@ -8207,7 +8229,9 @@
           "local_path": "vendor/upstream/assafelovic__gpt-researcher/multi_agents/task.json",
           "blob_sha1": "3b5d6069df6b0301ef220b7f399894eb0527ce9b"
         }
-      ]
+      ],
+      "transpiler_output_hash": "sha256:a4ff3e8c3cd275d61c95d651e4b8edfc82019a2189640e7398a899dd275202cc",
+      "last_verified_at": "2026-12-12T09:22:28+00:00"
     },
     {
       "id": 17,
@@ -8398,7 +8422,9 @@
           "local_path": "vendor/upstream/geekan__MetaGPT/metagpt/ext/sela/utils.py",
           "blob_sha1": "21b311e7f399cf53157dffe1e43810af1f066e81"
         }
-      ]
+      ],
+      "transpiler_output_hash": "sha256:c43c82cfa1d40e832e37ab4e9d83b6e703b41374bfbcc4cc5c8058cb1c1bdeab",
+      "last_verified_at": "2026-12-12T09:22:28+00:00"
     },
     {
       "id": 20,
@@ -8444,7 +8470,9 @@
           "local_path": "vendor/upstream/agno-agi__agno/libs/agno/agno/guardrails/prompt_injection.py",
           "blob_sha1": "d470bd8011b644bc3464866d15d1a2b9256b2ae5"
         }
-      ]
+      ],
+      "transpiler_output_hash": "sha256:21d92a1e4cebaebeda0ab9cc8283cbc1e509074d31f7fa0e8627a446148ca3cc",
+      "last_verified_at": "2026-12-12T09:22:28+00:00"
     },
     {
       "id": 21,
@@ -8890,7 +8918,9 @@
           "local_path": "vendor/upstream/OpenBMB__AgentVerse/agentverse/environments/tasksolving_env/rules/role_assigner/role_description.py",
           "blob_sha1": "b28b64408d2338982150a1af1e68fce186435af9"
         }
-      ]
+      ],
+      "transpiler_output_hash": "sha256:b79ff9855e32bb2cf56d8aa7edb7f44cb4dbdbf25ece0bb69bdb6060c3ac2f24",
+      "last_verified_at": "2026-12-12T09:22:28+00:00"
     },
     {
       "id": 22,
@@ -9286,7 +9316,9 @@
           "local_path": "vendor/upstream/guidance-ai__guidance/guidance/visual/_trace.py",
           "blob_sha1": "ce523cc98bf93a1ec74e07b0da5064b82c2d6456"
         }
-      ]
+      ],
+      "transpiler_output_hash": "sha256:972bf9a4413038d2bc8ffc8e1b16d07b88bd63a8da48d251d4abe7857d0e4637",
+      "last_verified_at": "2026-12-12T09:22:28+00:00"
     },
     {
       "id": 25,
@@ -9307,7 +9339,9 @@
           "local_path": "vendor/upstream/cpacker__MemGPT/README.md",
           "blob_sha1": "9a23cb4226d462b555ae75052e32370a7d82adee"
         }
-      ]
+      ],
+      "transpiler_output_hash": "sha256:4a8e5cf03ee1fee69b32cf4d2a35510ff04bdbdf5234078739a4e545bcdd65c2",
+      "last_verified_at": "2026-12-12T09:22:28+00:00"
     },
     {
       "id": 26,
@@ -9893,7 +9927,9 @@
           "local_path": "vendor/upstream/AgentOps-AI__agentops/agentops/instrumentation/utilities/concurrent_futures/instrumentation.py",
           "blob_sha1": "0cd99ce6b18ba79a204cc80fbd1fc97b2c664194"
         }
-      ]
+      ],
+      "transpiler_output_hash": "sha256:9e5a538f6c23e4ef4dccc5fa7e8fbd6d490e1857e647f061ce75d0163f369957",
+      "last_verified_at": "2026-12-12T09:22:28+00:00"
     },
     {
       "id": 30,
@@ -10024,7 +10060,9 @@
           "local_path": "vendor/upstream/ashishpatel26__500-AI-Agents-Projects/crewai_mcp_course/README.md",
           "blob_sha1": "1351dc94af93caa673f4f450072bc2330d15fcb5"
         }
-      ]
+      ],
+      "transpiler_output_hash": "sha256:23fa235800bbb73ee0439d1c20d844e621a2b5cf963a25c8fd3fc58ba51f532a",
+      "last_verified_at": "2026-12-12T09:22:28+00:00"
     },
     {
       "id": 31,
@@ -10060,7 +10098,9 @@
           "local_path": "vendor/upstream/caramaschiHG__awesome-ai-agents-2026/README.md",
           "blob_sha1": "c68262be87a577db2f020ccccc9e2883458d8a15"
         }
-      ]
+      ],
+      "transpiler_output_hash": "sha256:5a5e3ebaad32747622c42653a9ecaf284700a1906338a52163c45c9e5c8d369c",
+      "last_verified_at": "2026-12-12T09:22:28+00:00"
     },
     {
       "id": 34,
@@ -10391,7 +10431,9 @@
           "local_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/vendor/unslop-text/SKILL.md",
           "blob_sha1": "353a780784519117d3e102ff1be47b4369aeca2c"
         }
-      ]
+      ],
+      "transpiler_output_hash": "sha256:905a1d72d414ce98cfdfae463d3d2855ffb29ba0d56ede727ece6723e33a1178",
+      "last_verified_at": "2026-12-12T09:22:28+00:00"
     },
     {
       "id": 37,
@@ -10422,7 +10464,9 @@
           "local_path": "vendor/upstream/ayghri__i-have-adhd/skills/i-have-adhd/agents/openai.yaml",
           "blob_sha1": "0e8285b9bb854e7ee4c25f4c48f593a87e9eb85d"
         }
-      ]
+      ],
+      "transpiler_output_hash": "sha256:42ca9d87267bbdcf61b54136fbc08cb84b6611969da67234b0a42d81e58db2f9",
+      "last_verified_at": "2026-12-12T09:22:28+00:00"
     },
     {
       "id": 38,
@@ -10438,7 +10482,9 @@
           "local_path": "vendor/upstream/RinDig__icm-architect/SKILL.md",
           "blob_sha1": "32b876a5fa8da689bc86582ec1dbf022008f34c0"
         }
-      ]
+      ],
+      "transpiler_output_hash": "sha256:914f6561f2a21f2696a016161e0e7de7ae0398252bdfe3f68775cdecfacd502d",
+      "last_verified_at": "2026-12-12T09:22:28+00:00"
     },
     {
       "id": 39,
@@ -11439,7 +11485,9 @@
           "local_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/web3-audit/SKILL.md",
           "blob_sha1": "aafc5f968b3484fa93645e3f18cd0dc864d93d61"
         }
-      ]
+      ],
+      "transpiler_output_hash": "sha256:8870ae913d41bf9aa9f738a0689e4766301636e59d333e5bef2748d114786c99",
+      "last_verified_at": "2026-12-12T09:22:28+00:00"
     },
     {
       "id": 40,
@@ -11450,6 +11498,141 @@
       "status": "skipped",
       "skip_reason": "exceeds snapshot budget (7266 files)",
       "files": []
+    },
+    {
+      "id": 41,
+      "repo": "JayPokale/Chisle",
+      "sha": "904811c85e1a34b466af3daf7dc97e536fbb41b1",
+      "vendored_at": "2026-12-12",
+      "license": "MIT",
+      "status": "vendored",
+      "skip_reason": null,
+      "files": [
+        {
+          "upstream_path": "docs/benchmarks.md",
+          "local_path": "vendor/upstream/JayPokale__Chisle/docs/benchmarks.md",
+          "blob_sha1": "149c8d630f8f5eb2529988bd70aa730fae7d6bac"
+        },
+        {
+          "upstream_path": "docs/usage.md",
+          "local_path": "vendor/upstream/JayPokale__Chisle/docs/usage.md",
+          "blob_sha1": "3e097a4072052e4f937740b75ae34ea6d0748a21"
+        },
+        {
+          "upstream_path": "hooks/chisle-activate.js",
+          "local_path": "vendor/upstream/JayPokale__Chisle/hooks/chisle-activate.js",
+          "blob_sha1": "35f7ba942185587b00d66fdab7684bbea0ae620d"
+        },
+        {
+          "upstream_path": "hooks/chisle-command-filters.js",
+          "local_path": "vendor/upstream/JayPokale__Chisle/hooks/chisle-command-filters.js",
+          "blob_sha1": "c67be003b0ddcb29f41c7bc8807fcdbc329fbf8d"
+        },
+        {
+          "upstream_path": "hooks/chisle-compress-output.js",
+          "local_path": "vendor/upstream/JayPokale__Chisle/hooks/chisle-compress-output.js",
+          "blob_sha1": "2dc51e77e3b7501cd30000076964de89e5dd0363"
+        },
+        {
+          "upstream_path": "hooks/chisle-config.js",
+          "local_path": "vendor/upstream/JayPokale__Chisle/hooks/chisle-config.js",
+          "blob_sha1": "1ccb1890d970a665cf0a37014064a0f220fee244"
+        },
+        {
+          "upstream_path": "hooks/chisle-mcp-proxy.js",
+          "local_path": "vendor/upstream/JayPokale__Chisle/hooks/chisle-mcp-proxy.js",
+          "blob_sha1": "f1742840bb849fcac93adc6fe09bd83efa679878"
+        },
+        {
+          "upstream_path": "hooks/chisle-mode-tracker.js",
+          "local_path": "vendor/upstream/JayPokale__Chisle/hooks/chisle-mode-tracker.js",
+          "blob_sha1": "5e88a7b2ae176588070b706079c41e95f7e30dce"
+        },
+        {
+          "upstream_path": "hooks/chisle-mode.js",
+          "local_path": "vendor/upstream/JayPokale__Chisle/hooks/chisle-mode.js",
+          "blob_sha1": "14f50c04495a47b969c2873aa71c57bbfc25065a"
+        },
+        {
+          "upstream_path": "hooks/chisle-run.js",
+          "local_path": "vendor/upstream/JayPokale__Chisle/hooks/chisle-run.js",
+          "blob_sha1": "6a5275b648dde3ab9c55301f8384d7e173649487"
+        },
+        {
+          "upstream_path": "hooks/chisle-statusline.sh",
+          "local_path": "vendor/upstream/JayPokale__Chisle/hooks/chisle-statusline.sh",
+          "blob_sha1": "8c9f52c69622a2da2fb336f0cc16636b72470fc1"
+        },
+        {
+          "upstream_path": "hooks/package.json",
+          "local_path": "vendor/upstream/JayPokale__Chisle/hooks/package.json",
+          "blob_sha1": "b731bd61b9cefea28f38a00e57c8cb9a3866bd84"
+        }
+      ],
+      "transpiler_output_hash": "sha256:5f072aa7eaa50fa38e74428d2e808b91ec0fd3ae45cc60dd8aaa4d83738d2a95",
+      "last_verified_at": "2026-12-12T09:22:28+00:00",
+      "source_files": [
+        {
+          "upstream_path": "docs/benchmarks.md",
+          "vendor_path": "vendor/upstream/JayPokale__Chisle/docs/benchmarks.md",
+          "blob_sha1": "149c8d630f8f5eb2529988bd70aa730fae7d6bac"
+        },
+        {
+          "upstream_path": "docs/usage.md",
+          "vendor_path": "vendor/upstream/JayPokale__Chisle/docs/usage.md",
+          "blob_sha1": "3e097a4072052e4f937740b75ae34ea6d0748a21"
+        },
+        {
+          "upstream_path": "hooks/chisle-activate.js",
+          "vendor_path": "vendor/upstream/JayPokale__Chisle/hooks/chisle-activate.js",
+          "blob_sha1": "35f7ba942185587b00d66fdab7684bbea0ae620d"
+        },
+        {
+          "upstream_path": "hooks/chisle-command-filters.js",
+          "vendor_path": "vendor/upstream/JayPokale__Chisle/hooks/chisle-command-filters.js",
+          "blob_sha1": "c67be003b0ddcb29f41c7bc8807fcdbc329fbf8d"
+        },
+        {
+          "upstream_path": "hooks/chisle-compress-output.js",
+          "vendor_path": "vendor/upstream/JayPokale__Chisle/hooks/chisle-compress-output.js",
+          "blob_sha1": "2dc51e77e3b7501cd30000076964de89e5dd0363"
+        },
+        {
+          "upstream_path": "hooks/chisle-config.js",
+          "vendor_path": "vendor/upstream/JayPokale__Chisle/hooks/chisle-config.js",
+          "blob_sha1": "1ccb1890d970a665cf0a37014064a0f220fee244"
+        },
+        {
+          "upstream_path": "hooks/chisle-mcp-proxy.js",
+          "vendor_path": "vendor/upstream/JayPokale__Chisle/hooks/chisle-mcp-proxy.js",
+          "blob_sha1": "f1742840bb849fcac93adc6fe09bd83efa679878"
+        },
+        {
+          "upstream_path": "hooks/chisle-mode-tracker.js",
+          "vendor_path": "vendor/upstream/JayPokale__Chisle/hooks/chisle-mode-tracker.js",
+          "blob_sha1": "5e88a7b2ae176588070b706079c41e95f7e30dce"
+        },
+        {
+          "upstream_path": "hooks/chisle-mode.js",
+          "vendor_path": "vendor/upstream/JayPokale__Chisle/hooks/chisle-mode.js",
+          "blob_sha1": "14f50c04495a47b969c2873aa71c57bbfc25065a"
+        },
+        {
+          "upstream_path": "hooks/chisle-run.js",
+          "vendor_path": "vendor/upstream/JayPokale__Chisle/hooks/chisle-run.js",
+          "blob_sha1": "6a5275b648dde3ab9c55301f8384d7e173649487"
+        },
+        {
+          "upstream_path": "hooks/chisle-statusline.sh",
+          "vendor_path": "vendor/upstream/JayPokale__Chisle/hooks/chisle-statusline.sh",
+          "blob_sha1": "8c9f52c69622a2da2fb336f0cc16636b72470fc1"
+        },
+        {
+          "upstream_path": "hooks/package.json",
+          "vendor_path": "vendor/upstream/JayPokale__Chisle/hooks/package.json",
+          "blob_sha1": "b731bd61b9cefea28f38a00e57c8cb9a3866bd84"
+        }
+      ]
     }
   ]
 }

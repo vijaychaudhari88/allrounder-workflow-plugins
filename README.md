@@ -55,5 +55,8 @@ See [skills/README.md](./skills/README.md) and [skills/allrounder-workflow/comma
 ## Vendored Upstream Sources (`vendor/upstream/`)
 An audit snapshot of the license-clean upstream sources adopted by the workflow, pinned by SHA with per-file blob hashes in `vendor/upstream/vendor-manifest.json` and attribution in `vendor/upstream/NOTICE.md`. It is reference material only: the installer does not copy it into user workspaces.
 
+## Build-Time Transpiler Fidelity
+Distilled `skills/` files carry self-describing provenance metadata (`semantic_hash`, `source_sha`, `source_path`, `transpiled_at`, `contract_version`) propagated from the build pipeline. The upstream source material is verified at build time in the source repository — agents in user workspaces read only the distilled skills and do not need the reference sources. See the [design document](https://github.com/vijaychaudhari88/agentic-coding-workflow/blob/main/docs/designs/build-time-transpiler-fidelity-verification.md) for details.
+
 ## Source & Maintenance
 Automatically synced from [`vijaychaudhari88/agentic-coding-workflow`](https://github.com/vijaychaudhari88/agentic-coding-workflow).

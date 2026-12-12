@@ -73,3 +73,7 @@ After setup or init, summarize concisely:
   - `/allrounder-p1` .. `/allrounder-p9` — Run an individual phase step-by-step.
   - `/allrounder-update` — Zero-clone monthly upstream check and SHA-256 delta update.
 - **Next Step (`Next ->`):** Run `/allrounder-init` (if workspace isn't initialized yet) or `/allrounder-p1` / `/allrounder` on your first task.
+
+## Sources and References (Vendor Provenance)
+- `vendor_upstream.py` — local script: `scripts/vendor_upstream.py` (refreshes `vendor/upstream/` snapshot)
+- Zero-clone plugin updates — `vijaychaudhari88/allrounder-workflow-plugins` (external, not vendored)

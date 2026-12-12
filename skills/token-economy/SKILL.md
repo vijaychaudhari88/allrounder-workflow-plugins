@@ -20,6 +20,11 @@ Use this procedure on multi-turn coding or codebase-research tasks to cut total 
 
 ## 3. Bound Terminal & Tool Output (No Destructive Truncation)
 - Let CLI filters (`rtk`) strip progress bars, ANSI codes, and passing-test noise while keeping failing stack traces.
+- **Command-aware shaping:** for known commands (`git status/log`, `ls`, test runners, package installs) drop only hints, progress, and passing-test lines; never drop failures, warnings, summaries, or stack traces, and leave already-filtered output alone.
+- **Elide with error salvage:** keep head (command context) + tail (result), keep every error-looking line from the elided middle verbatim, and write the full original to a spill file before eliding.
+- **Dedup:** replace a tool output byte-identical to that tool's immediately previous output with a one-line marker.
+- **Safety:** never compress read/edit/write tool output (it feeds exact-match edits); skip segments piped into anything but `head`/`tail`; keep a filtered result only if it is shorter.
+- **MCP hosts that cannot rewrite tool results:** wrap stdio MCP servers in a proxy that compresses only `tools/call` text blocks and forwards everything else byte-identical.
 - For noisy unfiltered commands, keep output bounded (head + tail summary + full raw log saved in `$TMPDIR`) so root causes are never truncated away.
 - Prefer `git diff --stat` before inspecting targeted hunks.
 
@@ -36,3 +41,7 @@ When the user invokes `/allrounder-focus-mode` (or requests concise/action-first
 - Lead line 1 with the next action/answer; no preamble, recap, or polite closers.
 - Number multi-step tasks, cap lists at `<= 5` items, suppress tangents, and end with one concrete next step.
 - Restate current state briefly each turn, highlight passing checks, report errors matter-of-factly, and use concrete minute estimates instead of vague timing words.
+
+## Sources and References (Vendor Provenance)
+- Focus mode (`/allrounder-focus-mode`) — `vendor/upstream/ayghri__i-have-adhd/skills/` (focus/output-economy patterns)
+- Output compression (command-aware filters, scrub/elide, dedup, MCP proxy) — `vendor/upstream/JayPokale__Chisle/hooks/` (adopted for P5)

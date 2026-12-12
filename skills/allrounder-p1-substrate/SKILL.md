@@ -20,5 +20,10 @@ Run this modular skill at the start of any task or unfamiliar repo (`egm-bootstr
 ## Exit Gate
 `allrounder.py doctor` passes cleanly before moving to Phase 2 (`allrounder-p2-triage`).
 
+## Sources and References (Vendor Provenance)
+- `using-git-worktrees` — `vendor/upstream/obra__superpowers/skills/using-git-worktrees/SKILL.md`
+- `egm-lite` — `vendor/upstream/google__elephant-goldfish-model/skills/egm-lite/SKILL.md`
+- ICM layout primitives — `vendor/upstream/RinDig__icm-architect/SKILL.md`
+
 ## User Narration & Commands
 Briefly state workspace health (`AGENTS.md`, ignore rules, active `ECOSYSTEM_TOOLS.md` token-savers), useful commands (`/allrounder-init` setup/scan project, `/allrounder-restructure` tidy messy repos/vaults, `/allrounder-p1` re-run health check), and **`Next ->`** Phase 2 (`allrounder-p2-triage` / `/allrounder-p2`).

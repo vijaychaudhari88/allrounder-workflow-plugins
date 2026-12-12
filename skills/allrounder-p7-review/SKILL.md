@@ -21,5 +21,11 @@ Use this modular skill for **Lanes `1–3`** (`check-freeze`, `egm-review-loop`,
 ## Exit Gate
 Fresh-context review passes both `Spec` and `Standards` within `<=5` rounds. Proceed to `allrounder-p8-security`.
 
+## Sources and References (Vendor Provenance)
+- `egm-review-loop` — `vendor/upstream/google__elephant-goldfish-model/skills/egm-review-loop/SKILL.md`
+- `egm-resolve` — `vendor/upstream/google__elephant-goldfish-model/skills/egm-resolve/SKILL.md`
+- `egm-drift-report` — `vendor/upstream/google__elephant-goldfish-model/skills/egm-drift-report/SKILL.md`
+- `receiving-code-review` — `vendor/upstream/obra__superpowers/skills/receiving-code-review/SKILL.md`
+
 ## User Narration & Commands
 Summarize `Spec` vs `Standards` review findings (`path:line`) and fix rounds used, list useful commands (`/allrounder-check-freeze` lock edits during review, `/allrounder-ui-unslop` 9-pass UI + RTL polish audit, `/allrounder-unslop` prune code bloat, `/allrounder-egm-review-loop` fresh-context review cycle), and state **`Next ->`** Phase 8 (`/allrounder-p8`).

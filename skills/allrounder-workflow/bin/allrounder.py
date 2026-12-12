@@ -35,6 +35,12 @@ if str(BIN_DIR) not in sys.path:
     sys.path.insert(0, str(BIN_DIR))
 import upstream_watch
 
+# Import vendor utilities for repo dirname
+VENDOR_UPSTREAM_PATH = Path(__file__).resolve().parents[3] / "scripts" / "vendor_upstream.py"
+if str(VENDOR_UPSTREAM_PATH.parent) not in sys.path:
+    sys.path.insert(0, str(VENDOR_UPSTREAM_PATH.parent))
+import vendor_upstream
+
 SKIP_DIRS = {
     ".git",
     "node_modules",
@@ -707,6 +713,168 @@ def _audit_skill_pack_integrity(root: Path) -> list[str]:
     return errors
 
 
+def _verify_transpiler_fidelity(
+    root: Path,
+    strict: bool = False,
+    allow_list: list[str] | None = None,
+    contract_version: str | None = None,
+    max_staleness_days: int = 7,
+) -> dict[str, Any]:
+    """Verify transpiler semantic hash against vendor manifest (build-time fidelity gate)."""
+    root = root.resolve()
+    errors: list[str] = []
+    warnings: list[str] = []
+    passed = True
+
+    # Load vendor manifest
+    manifest_path = root / "vendor" / "upstream" / "vendor-manifest.json"
+    if not manifest_path.is_file():
+        return {
+            "passed": False,
+            "errors": ["vendor-manifest.json not found - run vendor_upstream.py first"],
+            "warnings": [],
+        }
+
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as e:
+        return {
+            "passed": False,
+            "errors": [f"Failed to parse vendor-manifest.json: {e}"],
+            "warnings": [],
+        }
+
+    # Check manifest has generated_at
+    manifest_generated_at = manifest.get("generated_at")
+    if not manifest_generated_at:
+        warnings.append("vendor-manifest.json missing generated_at timestamp")
+
+    # Load build/compiled/ artifacts
+    build_root = root / "build" / "compiled"
+    if not build_root.is_dir():
+        return {
+            "passed": False,
+            "errors": ["build/compiled/ directory not found - run build_skills.py --compile first"],
+            "warnings": [],
+        }
+
+    # Index manifest entries by component
+    manifest_by_component = {}
+    for entry in manifest.get("sources", []):
+        if entry.get("status") != "vendored":
+            continue
+        repo = entry.get("repo", "")
+        if not repo:
+            continue
+        # Component ID is derived from repo + adopted index
+        # For simplicity, we use the repo as key
+        manifest_by_component[repo] = entry
+
+    # Verify each component in build/compiled/
+    build_root = root / "build" / "compiled"
+    if not build_root.is_dir():
+        return {
+            "passed": False,
+            "errors": ["build/compiled/ directory not found"],
+            "warnings": [],
+        }
+
+    all_passed = True
+    component_errors = []
+    component_warnings = []
+
+    for vendor_dir in sorted(build_root.iterdir()):
+        if not vendor_dir.is_dir():
+            continue
+
+        # Find component.md files
+        for comp_md in sorted(vendor_dir.rglob("component.md")):
+            try:
+                content = comp_md.read_text(encoding="utf-8")
+            except OSError as e:
+                errors.append(f"Failed to read {comp_md}: {e}")
+                continue
+
+            if not content.startswith("---"):
+                warnings.append(f"{comp_md}: missing frontmatter")
+                continue
+
+            # Parse frontmatter
+            parts = content.split("---", 2)
+            if len(parts) < 3:
+                warnings.append(f"{comp_md}: malformed frontmatter")
+                continue
+
+            fm_text = parts[1].strip()
+            fm = {}
+            for line in fm_text.splitlines():
+                if ":" in line:
+                    key, val = line.split(":", 1)
+                    fm[key.strip()] = val.strip().strip('"')
+
+            # Allow-list check - use component ID from frontmatter (early exit)
+            component_id = fm.get("component", comp_md.stem)
+            if component_id in allow_list:
+                warnings.append(f"{comp_md}: skipped via allow-list")
+                continue
+
+            # Check required fields
+            required_fields = ["semantic_hash", "contract_version", "transpiled_at", "source_files", "distilled_files"]
+            for field in required_fields:
+                if field not in fm:
+                    if strict:
+                        errors.append(f"{comp_md}: missing required frontmatter field: {field}")
+                    else:
+                        warnings.append(f"{comp_md}: missing required frontmatter field: {field}")
+
+            # Check contract version
+            artifact_contract_version = fm.get("contract_version", "")
+            if contract_version and artifact_contract_version != contract_version:
+                errors.append(f"{comp_md}: contract_version mismatch (expected {contract_version}, got {artifact_contract_version})")
+
+            # Check staleness
+            transpiled_at = fm.get("transpiled_at", "")
+            if transpiled_at:
+                try:
+                    transpiled_dt = datetime.fromisoformat(transpiled_at.replace("Z", "+00:00"))
+                    age_days = (datetime.now(timezone.utc) - transpiled_dt).days
+                    if age_days > max_staleness_days:
+                        errors.append(f"{comp_md}: transpiled_at is {age_days} days old (max {max_staleness_days})")
+                        warnings.append(f"{comp_md}: transpiled_at is {age_days} days old (max {max_staleness_days})")
+                except Exception:
+                    warnings.append(f"{comp_md}: invalid transpiled_at format: {transpiled_at}")
+
+            # Verify semantic_hash against manifest
+            artifact_hash = fm.get("semantic_hash", "")
+            if not artifact_hash:
+                if strict:
+                    errors.append(f"{comp_md}: missing semantic_hash")
+                else:
+                    warnings.append(f"{comp_md}: missing semantic_hash")
+            else:
+                # Find matching manifest entry
+                # We need to match by repo - extract from vendor_dir name
+                vendor_dirname = comp_md.parent.parent.name  # build/compiled/<vendor_dirname>/<component_id>/component.md
+                # Find manifest entry with matching vendor_dirname
+                expected_hash = None
+                for entry in manifest_by_component.values():
+                    entry_vendor_dirname = vendor_upstream._owner_repo_dirname(str(entry.get("repo", "")))
+                    if entry_vendor_dirname == vendor_dirname:
+                        expected_hash = entry.get("transpiler_output_hash", "")
+                        break
+
+                if not expected_hash:
+                    warnings.append(f"{comp_md}: no matching manifest entry for vendor_dirname {vendor_dirname}")
+                elif artifact_hash != expected_hash:
+                    errors.append(f"{comp_md}: semantic_hash mismatch (expected {expected_hash}, got {artifact_hash})")
+
+    return {
+        "passed": len(errors) == 0,
+        "errors": errors,
+        "warnings": warnings,
+    }
+
+
 def run_check_gate(
     root: Path,
     strict_ledger: bool = False,
@@ -716,6 +884,11 @@ def run_check_gate(
     require_receipt: bool = False,
     artifact: bool = False,
     phase: str | None = None,
+    verify_transpiler_fidelity: bool = False,
+    strict: bool = False,
+    allow_list: list[str] | None = None,
+    contract_version: str | None = None,
+    max_staleness_days: int = 7,
 ) -> dict[str, Any]:
     """Run deterministic pre-completion hygiene, syntax, zero-stub, secret, and floor checks."""
     root = root.resolve()
@@ -738,6 +911,21 @@ def run_check_gate(
             "failure_codes": ["ROOT_INVALID"],
             "remediation_cmd": None,
         }
+
+    # Transpiler Fidelity Verification (Build-Time Gate)
+    if verify_transpiler_fidelity:
+        fidelity_result = _verify_transpiler_fidelity(
+            root,
+            strict=strict,
+            allow_list=allow_list or [],
+            contract_version=contract_version,
+            max_staleness_days=max_staleness_days,
+        )
+        if not fidelity_result["passed"]:
+            errors.extend(fidelity_result["errors"])
+            failure_codes.append("TRANSPILER_FIDELITY_FAILED")
+        for w in fidelity_result.get("warnings", []):
+            warnings.append(w)
 
     agents = root / "AGENTS.md"
     if agents.exists():
@@ -1506,6 +1694,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_gate.add_argument("--artifact", action="store_true", help="Validate phase artifact (PHASE-ARTIFACT.template.md schema)")
     p_gate.add_argument("--phase", help="Phase ID to validate (e.g., P3)")
     p_gate.add_argument("--json", action="store_true", help="Emit JSON output")
+    p_gate.add_argument("--verify-transpiler-fidelity", action="store_true", help="Verify transpiler semantic hash against vendor manifest (build-time fidelity gate)")
+    p_gate.add_argument("--strict", action="store_true", help="Fail if semantic_hash missing (use after migration)")
+    p_gate.add_argument("--allow-list", action="append", help="Component IDs to skip verification (repeatable)")
+    p_gate.add_argument("--contract-version", help="Expected contract version (e.g., 1.0)")
+    p_gate.add_argument("--max-staleness-days", type=int, default=7, help="Max days since transpiled_at")
 
     p_pr = sub.add_parser("prove-run", help="Execute a verification command directly and record a hash-bound proof receipt")
     p_pr.add_argument("--root", type=Path, default=Path("."), help="Workspace root")
@@ -1759,6 +1952,11 @@ def main(argv: list[str] | None = None) -> int:
             require_receipt=args.require_receipt,
             artifact=args.artifact,
             phase=args.phase,
+            verify_transpiler_fidelity=args.verify_transpiler_fidelity,
+            strict=args.strict,
+            allow_list=args.allow_list,
+            contract_version=args.contract_version,
+            max_staleness_days=args.max_staleness_days,
         )
         if args.json:
             print(json.dumps(out, indent=2))
@@ -1914,6 +2112,71 @@ def main(argv: list[str] | None = None) -> int:
         return rc
 
     return 2
+
+
+def _migrate_legacy_component(
+    root: Path,
+    component_path: Path,
+    manifest: dict[str, Any],
+    config: dict[str, Any],
+    apply: bool = False,
+) -> dict[str, Any] | None:
+    """Migrate a legacy component.md to add semantic_hash and contract fields."""
+    # Read existing component.md
+    content = component_path.read_text(encoding="utf-8")
+    if not content.startswith("---"):
+        return None
+
+    # Parse frontmatter
+    parts = content.split("---", 2)
+    if len(parts) < 3:
+        return None
+    fm_text = parts[1].strip()
+    body_text = parts[2].strip()
+
+    # Parse frontmatter (simple YAML parsing for known fields)
+    import re
+    fm = {}
+    for line in fm_text.splitlines():
+        if ":" in line:
+            key, val = line.split(":", 1)
+            fm[key.strip()] = val.strip().strip('"')
+
+    # Check if already migrated
+    if "semantic_hash" in fm and "contract_version" in fm:
+        return {"status": "already_migrated", "path": str(component_path)}
+
+    # Extract needed fields
+    origin_repo = fm.get("origin_repo", "")
+    origin_sha = fm.get("origin_sha", "")
+    mechanism = fm.get("mechanism", "General capability")
+    target_phases = []
+    # Parse target_phases from YAML array
+    # Simple approach: look for target_phases line
+    for line in fm_text.splitlines():
+        if line.strip().startswith("target_phases:"):
+            # Parse array
+            import ast
+            try:
+                arr_str = line.split(":", 1)[1].strip()
+                if arr_str.startswith("["):
+                    target_phases = ast.literal_eval(arr_str)
+            except Exception:
+                target_phases = ["P1"]
+
+    local_files = []
+    # local_files not in old frontmatter, try to infer from body
+    # For now, empty list
+    local_files = []
+
+    # We need to re-extract the upstream files to compute semantic hash
+    # This requires the source tree - we can't do it from just the artifact
+    # So for migration, we need the source tree available
+    return {
+        "status": "needs_source_tree",
+        "path": str(component_path),
+        "message": "Migration requires source tree to recompute semantic hash. Run full build with --migrate-legacy --apply."
+    }
 
 
 if __name__ == "__main__":

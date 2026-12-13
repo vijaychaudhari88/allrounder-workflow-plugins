@@ -35,6 +35,37 @@ class TestAllrounderDefectFixes(unittest.TestCase):
             self.assertIn("ROOT_INVALID", out["failure_codes"])
             self.assertIn("not a directory", "\n".join(out["errors"]))
 
+    def test_cli_reports_missing_sibling_module(self) -> None:
+        """A missing sibling module exits with actionable remediation (#6)."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            bin_dir = root / ".opencode" / "skills" / "allrounder-workflow" / "bin"
+            bin_dir.mkdir(parents=True)
+            shutil.copy2(Path(IMPL.__file__).resolve(), bin_dir / "allrounder.py")
+            res = subprocess.run(
+                [sys.executable, str(bin_dir / "allrounder.py"), "--help"],
+                cwd=root,
+                capture_output=True,
+                text=True,
+            )
+            self.assertNotEqual(res.returncode, 0)
+            self.assertIn("pack is incomplete", res.stderr)
+            self.assertIn("upstream_watch", res.stderr)
+
+    def test_scaffold_writes_gitignore_and_git_hint(self) -> None:
+        """Scaffold ships a real .gitignore and hints at git init for Lane 2 (#4)."""
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "proj"
+            out = allrounder.run_scaffold(dest, lane=0, target="script")
+            gitignore = (dest / ".gitignore").read_text(encoding="utf-8")
+            self.assertIn("workflow-run/", gitignore)
+            self.assertIn("node_modules/", gitignore)
+            self.assertIn(".env", gitignore)
+            self.assertTrue(any("git init" in w for w in out["warnings"]))
+            _git(dest, "init", "-q")
+            out2 = allrounder.run_scaffold(dest, lane=0, target="script", force=True)
+            self.assertEqual([w for w in out2["warnings"] if "git init" in w], [])
+
     def test_cli_help_works_in_installed_layout(self) -> None:
         """The CLI must not depend on scripts/vendor_upstream.py being present."""
         with tempfile.TemporaryDirectory() as tmp:

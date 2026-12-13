@@ -34,7 +34,14 @@ BIN_DIR = Path(__file__).resolve().parent
 INVOKED_SKILLS_DIR = Path(__file__).absolute().parents[2]
 if str(BIN_DIR) not in sys.path:
     sys.path.insert(0, str(BIN_DIR))
-import upstream_watch
+try:
+    import upstream_watch
+except ModuleNotFoundError as exc:
+    sys.exit(
+        f"allrounder.py: missing sibling module {exc.name!r} in {BIN_DIR}. "
+        "The Allrounder pack is incomplete: reinstall it "
+        "(`install-allrounder.py --target <harness> --force`) or run from the source checkout."
+    )
 
 
 def _owner_repo_dirname(repo: str) -> str:
@@ -560,6 +567,18 @@ def run_scaffold(dest: Path, lane: int, target: str, force: bool = False, dry_ru
         "*.min.js\n*.min.css\n*.map\n"
     )
     planned[".agentignore"] = planned[".ignore"] + "*.png\n*.jpg\n*.jpeg\n*.webp\n*.pdf\n*.mp4\n.env\n.env.*\n"
+    planned[".gitignore"] = (
+        "# Local workflow state & generated output\n"
+        "workflow-run/\n"
+        "node_modules/\n"
+        ".venv/\n"
+        "__pycache__/\n"
+        "dist/\n"
+        "build/\n"
+        ".env\n"
+        ".env.*\n"
+        "*.log\n"
+    )
     if lane >= 2:
         planned["SPEC.md"] = _render_template(
             "SPEC.template.md",
@@ -584,6 +603,14 @@ def run_scaffold(dest: Path, lane: int, target: str, force: bool = False, dry_ru
         if not dry_run:
             out_path.write_text(body, encoding="utf-8")
 
+    warnings: list[str] = []
+    if not dry_run and dest.is_dir() and shutil.which("git"):
+        probe = subprocess.run(
+            ["git", "rev-parse", "--is-inside-work-tree"], cwd=dest, capture_output=True, text=True
+        )
+        if probe.returncode != 0 or probe.stdout.strip() != "true":
+            warnings.append("not a git repository: run `git init` before Lane 2 worktree isolation")
+
     return {
         "dest": str(dest),
         "lane": lane,
@@ -591,6 +618,7 @@ def run_scaffold(dest: Path, lane: int, target: str, force: bool = False, dry_ru
         "dry_run": dry_run,
         "created": created,
         "skipped": skipped,
+        "warnings": warnings,
     }
 
 
@@ -2045,6 +2073,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[{mode}] Lane {out['lane']} ({out['target']}) -> {out['dest']}")
             print(f"  Created ({len(out['created'])}): {', '.join(out['created']) or 'none'}")
             print(f"  Skipped ({len(out['skipped'])}): {', '.join(out['skipped']) or 'none'}")
+            for warning in out.get("warnings", []):
+                print(f"  WARN: {warning}")
         return 0
 
     if args.cmd == "check-gate":

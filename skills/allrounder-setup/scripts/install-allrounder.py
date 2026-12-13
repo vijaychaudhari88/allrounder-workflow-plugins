@@ -615,7 +615,8 @@ def main(argv: list[str] | None = None) -> int:
                 if "note" in t:
                     print(f"  {t['note']}")
                 else:
-                    print(f"  Updated: {len(t['updated'])} file(s), Unchanged (skipped): {t['unchanged']}, Pruned: {len(t['pruned'])}")
+                    verb = "Would update" if (args.check or effective_dry_run) else "Updated"
+                    print(f"  {verb}: {len(t['updated'])} file(s), Unchanged (skipped): {t['unchanged']}, Pruned: {len(t['pruned'])}")
         if args.check:
             pending = any(t.get("updated") or t.get("pruned") for t in result["targets"])
             return 1 if pending else 0

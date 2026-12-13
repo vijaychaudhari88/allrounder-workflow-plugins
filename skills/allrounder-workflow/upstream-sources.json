@@ -1013,13 +1013,16 @@
             "SKILL.md",
             "CLAUDE.md",
             "README.md",
-            "skills/**"
+            "skills/**",
+            "EXAMPLES.md"
           ],
           "local_files": [
-            "skills/allrounder-p5-execute/SKILL.md",
-            "skills/allrounder-workflow/commands/allrounder-karpathy-guidelines.md",
             ".cursor/rules/allrounder.mdc",
-            ".windsurf/rules/allrounder.md"
+            ".windsurf/rules/allrounder.md",
+            "skills/allrounder-p5-execute/SKILL.md",
+            "skills/allrounder-p5-execute/references/behavioral-examples.md",
+            "skills/allrounder-p7-review/SKILL.md",
+            "skills/allrounder-workflow/commands/allrounder-karpathy-guidelines.md"
           ]
         }
       ]
@@ -1090,8 +1093,8 @@
       "repo": "ayghri/i-have-adhd",
       "url": "https://github.com/ayghri/i-have-adhd",
       "tier": "tier-1-skills",
-      "last_seen_sha": "a4335cffce3664fbbd2731f6f7f376972641a3d8",
-      "last_checked": "2026-12-08",
+      "last_seen_sha": "658a9d0ff51e087300d864d8fa3569426337f997",
+      "last_checked": "2026-12-13",
       "etag": "",
       "adopted": [
         {
@@ -1150,8 +1153,8 @@
       "repo": "elementalsouls/Claude-BugHunter",
       "url": "https://github.com/elementalsouls/Claude-BugHunter",
       "tier": "tier-1-skills",
-      "last_seen_sha": "5d1c9f319cc0a669ebc2066561b1a08aade72cba",
-      "last_checked": "2026-12-08",
+      "last_seen_sha": "d4a12c91b4b9dc0026747212e355a226a00500db",
+      "last_checked": "2026-12-13",
       "etag": "",
       "adopted": [
         {
@@ -1225,6 +1228,64 @@
           ],
           "local_files": [
             "skills/token-economy/SKILL.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "name": "Understand-Anything",
+      "repo": "Egonex-AI/Understand-Anything",
+      "url": "https://github.com/Egonex-AI/Understand-Anything",
+      "tier": "tier-1-skills",
+      "last_seen_sha": "0d4ee57b5a517e674684ed7a14e027924878b1c2",
+      "last_checked": "2026-12-13",
+      "etag": "",
+      "adopted": [
+        {
+          "mechanism": "knowledge-graph freshness preflight, diff impact analysis, Domain\u2192Flow\u2192Step hierarchy, deterministic context preprocessing, conservative incremental symbol-loss contract",
+          "target_phases": [
+            "P1",
+            "P4",
+            "P6",
+            "P7"
+          ],
+          "upstream_paths": [
+            "understand-anything-plugin/skills/**",
+            "understand-anything-plugin/agents/**",
+            "understand-anything-plugin/hooks/**",
+            "docs/incremental/**"
+          ],
+          "local_files": [
+            "skills/allrounder-p1-substrate/SKILL.md",
+            "skills/allrounder-p4-architect/SKILL.md",
+            "skills/allrounder-p6-verify/SKILL.md",
+            "skills/allrounder-p7-review/SKILL.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "name": "security-audit-skill",
+      "repo": "cloudflare/security-audit-skill",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "tier": "tier-1-skills",
+      "last_seen_sha": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6",
+      "last_checked": "2026-12-13",
+      "etag": "",
+      "adopted": [
+        {
+          "mechanism": "workflow-selection matrix, three-verdict finding contract with schema validation, coverage ledger, primitives/chains, sandbox execution safety, threat-model draft mode, baseline audits, attack-class taxonomy",
+          "target_phases": [
+            "P8"
+          ],
+          "upstream_paths": [
+            "skills/security-audit/**"
+          ],
+          "local_files": [
+            "skills/allrounder-p8-security/SKILL.md",
+            "skills/allrounder-p8-security/references/security-audit-workflows.md"
           ]
         }
       ]

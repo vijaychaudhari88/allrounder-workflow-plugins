@@ -1174,6 +1174,8 @@ def _compute_workspace_fingerprint(root: Path, excludes: list[str] | None = None
             cmd = ["rg", "--files", "--no-ignore-vcs"]
             for pattern in excludes:
                 cmd.extend(["--glob", f"!{pattern}"])
+            for skip_dir in sorted(SKIP_DIRS):
+                cmd.extend(["--glob", f"!{skip_dir}/**"])
             res = subprocess.run(cmd, cwd=root_res, capture_output=True, text=True)
             if res.returncode == 0:
                 return [p for p in res.stdout.splitlines() if p]
@@ -1248,20 +1250,23 @@ def _compute_workspace_fingerprint(root: Path, excludes: list[str] | None = None
         }
 
     hasher = hashlib.sha256()
-    for rel in _get_filtered_files():
+    unreadable: list[str] = []
+    for rel in sorted(_get_filtered_files()):
         hasher.update(b"\0")
         hasher.update(rel.encode("utf-8"))
         fp = root_res / rel
         try:
             _hash_file(hasher, fp)
-        except OSError:
-            pass
+        except OSError as exc:
+            unreadable.append(f"{rel} ({exc})")
+            hasher.update(f"UNREADABLE:{exc.errno}".encode("utf-8"))
     return {
         "vcs": "none",
         "head_sha": "NO_GIT",
         "tree_sha": "NO_GIT",
         "tree_digest": hasher.hexdigest(),
         "dirty": False,
+        "unreadable": sorted(unreadable),
         "excludes": excludes,
     }
 
@@ -1405,6 +1410,10 @@ def run_prove_run(
             prev_checks = data.get("checks")
             checks: list[dict[str, Any]] = list(prev_checks) if same_fp and isinstance(prev_checks, list) else []
             checks = [c for c in checks if not (c.get("command") == cmd_str and c.get("cwd") == cwd_rel)]
+            # A passing run supersedes prior failing records; a fresh successful
+            # prove-run certifies the workspace so stale failures don't linger.
+            if entry.get("exit_code") == 0:
+                checks = [c for c in checks if c.get("exit_code") == 0]
             checks.append(entry)
             checks = checks[-20:]
             

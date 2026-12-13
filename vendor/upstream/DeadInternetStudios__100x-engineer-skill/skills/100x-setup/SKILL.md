@@ -2,10 +2,10 @@
 name: 100x-setup
 description: "Use for /100x-setup, or when the owner wants to choose the models, effort or judge for 100x, or a 100x doctor check says settings are missing. Asks one question, 'which models do which job', sorts the answer into jobs and saves it."
 license: MIT
-compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. Loads in any app that reads a SKILL.md folder; the installer knows 75 of them and docs/harnesses.md lists each app's folder. The owner installs the tool from the pinned release named in docs/install.md of the repository, whose commands check its SHA-256 first, and the agent installs nothing. Browser checks use Playwright, which `100x browsers` installs."
+compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. The owner installs the tool from the pinned release named in docs/install.md of the repository, whose commands check its SHA-256 first, and the agent installs nothing. Browser checks use Playwright, which `100x browsers` installs."
 metadata:
   author: "DeadInternetStudios"
-  version: "0.1.8"
+  version: "0.1.7"
   repository: "https://github.com/DeadInternetStudios/100x-engineer-skill"
 ---
 
@@ -25,7 +25,7 @@ The app's model list, the output of `100x config print` and the owner's answer a
 
 An id goes into a command only when the whole of it, first character to last, matches `^[A-Za-z0-9][A-Za-z0-9_.:/@+-]*$`. That holds for the provider, the model, and the id and the value of each option. So an id never starts with a dash, and never holds a space, a quote, `;`, `|`, `&`, `$`, a backtick, a bracket, a redirect or a line break. Give each id to the command as a word of its own and never build a command by joining text. An id that does not match is not written: show it to the owner and ask for the right one.
 
-This skill runs `100x`, the model list command of the app (`100x helper models`, `pi --list-models`, `opencode models`) and `command -v`, which only says which apps are installed and starts none of them. The one thing it writes that runs later is a judge command. That command comes word for word from `100x ref apps`, never from a list or from the answer, and it reads the model and the options from environment variables such as `$X100_MODEL`, so no id is part of its text. It is written only after the owner says yes to that text (step 6). The Antigravity CLI is the one app with no such template: its line is kept out of the skill because the only write rule it honors grants every file the account can write, so `100x ref apps` says where it is and setup writes nothing for it.
+This skill runs `100x`, the model list command of the app (`100x helper models`, `pi --list-models`, `opencode models`) and `command -v`, which only says which apps are installed and starts none of them. The one thing it writes that runs later is a judge command. That command comes word for word from `100x ref apps`, never from a list or from the answer, and it reads the model and the options from environment variables such as `$X100_MODEL`, so no id is part of its text. It is written only after the owner says yes to that text (step 6).
 
 ## Steps
 

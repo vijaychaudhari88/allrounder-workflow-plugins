@@ -777,29 +777,43 @@ class TestVendorUpstreamSnapshot(unittest.TestCase):
 
     def _run(self, root: Path, **kwargs: object) -> int:
         mod = vendor_upstream_module()
+        license_gate = kwargs.pop("license_gate", None)
         defaults = {"dry_run": False, "repo_filter": "all", "offline": True, "budget_files": 100, "budget_bytes": 10_000_000}
         defaults.update(kwargs)
         with mock.patch.object(mod, "clone_head", return_value="aaaa1111"):
-            return mod.run(root, **defaults)  # type: ignore[arg-type]
+            if license_gate is None:
+                return mod.run(root, **defaults)  # type: ignore[arg-type]
+            with mock.patch.object(mod, "LICENSE_GATE_ENFORCED", license_gate):
+                return mod.run(root, **defaults)  # type: ignore[arg-type]
 
     def test_license_gate_skips_unlicensed_repo(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             clone = self._workspace(root, license_text=None)
-            self._run(root)
+            mod = vendor_upstream_module()
+            self._run(root, license_gate=True)
             manifest = json.loads((root / "vendor" / "upstream" / "vendor-manifest.json").read_text(encoding="utf-8"))
             fake = next(e for e in manifest["sources"] if e["repo"] == "acme/fake-repo")
             self.assertEqual(fake["status"], "skipped")
             self.assertIn("license not allowed", fake["skip_reason"])
             self.assertFalse((root / "vendor" / "upstream" / "acme__fake-repo").exists())
 
-            mod = vendor_upstream_module()
             (clone / "LICENSE").write_text(
                 "Copyright (c) 2026 X\n\nPortions are under a Commercial License. Content outside is MIT Expat.\n",
                 encoding="utf-8",
             )
             self.assertEqual(mod.detect_license((clone / "LICENSE").read_text(encoding="utf-8")), "Mixed")
             self.assertNotIn("Mixed", mod.ALLOWED_LICENSES)
+
+    def test_license_gate_disabled_vendors_unlicensed_repo(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._workspace(root, license_text=None)
+            self._run(root)
+            manifest = json.loads((root / "vendor" / "upstream" / "vendor-manifest.json").read_text(encoding="utf-8"))
+            fake = next(e for e in manifest["sources"] if e["repo"] == "acme/fake-repo")
+            self.assertEqual(fake["status"], "vendored")
+            self.assertEqual(fake["license"], "None")
 
     def test_selection_excludes_binaries_lockfiles_tests_and_oversize(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

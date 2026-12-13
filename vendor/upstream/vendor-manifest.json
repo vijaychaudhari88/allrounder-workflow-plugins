@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-12T09:22:01+00:00",
+  "generated_at": "2026-12-13T02:34:31+00:00",
   "sources": [
     {
       "id": 1,
@@ -768,7 +768,8 @@
         }
       ],
       "transpiler_output_hash": "sha256:f78b5d2392d9351283bcba1e40af300c906298961ab30fbbf1dd6474639c9a20",
-      "last_verified_at": "2026-12-12T09:22:28+00:00"
+      "last_verified_at": "2026-12-13T02:34:53+00:00",
+      "baseline_sha": "57d90c8b288b6d87787e6451f24af6e095ef4488"
     },
     {
       "id": 2,
@@ -991,7 +992,8 @@
         }
       ],
       "transpiler_output_hash": "sha256:17a88803af9c66b85fabb1b968075bcfacd3a234b82469e9fb0f2fcb8a7addd0",
-      "last_verified_at": "2026-12-12T09:22:28+00:00"
+      "last_verified_at": "2026-12-13T02:34:53+00:00",
+      "baseline_sha": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4"
     },
     {
       "id": 3,
@@ -1379,7 +1381,8 @@
         }
       ],
       "transpiler_output_hash": "sha256:3915d7e5388bcec7e7c16a2e2edc5bb109a53e6180a9ade0aa710f42f99be19c",
-      "last_verified_at": "2026-12-12T09:22:28+00:00"
+      "last_verified_at": "2026-12-13T02:34:53+00:00",
+      "baseline_sha": "22f0b463e7a5e579904dd6211a520321035526f7"
     },
     {
       "id": 4,
@@ -2192,7 +2195,8 @@
         }
       ],
       "transpiler_output_hash": "sha256:262cd72c6e627e77db14ef2f897f6554dfb6979c2b67f96aac64ec07081e4955",
-      "last_verified_at": "2026-12-12T09:22:28+00:00"
+      "last_verified_at": "2026-12-13T02:34:53+00:00",
+      "baseline_sha": "e295575105a0877cf5773d315001192d2993b775"
     },
     {
       "id": 5,
@@ -2375,7 +2379,8 @@
         }
       ],
       "transpiler_output_hash": "sha256:9b286e8ed4715b7c8a47567d2bda80262ac1de7058ccf4b5f8d639a42520c356",
-      "last_verified_at": "2026-12-12T09:22:28+00:00"
+      "last_verified_at": "2026-12-13T02:34:53+00:00",
+      "baseline_sha": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10"
     },
     {
       "id": 7,
@@ -4338,7 +4343,8 @@
         }
       ],
       "transpiler_output_hash": "sha256:f6b91467bf5fefddd9ff64ba81b709c074c1adb1617995c3604adf03eaebff5a",
-      "last_verified_at": "2026-12-12T09:22:28+00:00"
+      "last_verified_at": "2026-12-13T02:34:53+00:00",
+      "baseline_sha": "6c9ffa552768cf8963dda3253400e7a617bd1455"
     },
     {
       "id": 8,
@@ -7201,7 +7207,8 @@
         }
       ],
       "transpiler_output_hash": "sha256:e9287ac9d27f916e82d2a16c5083b61faacac9a076c69a3434d0f5c2d81cf25f",
-      "last_verified_at": "2026-12-12T09:22:28+00:00"
+      "last_verified_at": "2026-12-13T02:34:53+00:00",
+      "baseline_sha": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a"
     },
     {
       "id": 10,
@@ -7229,7 +7236,8 @@
         }
       ],
       "transpiler_output_hash": "sha256:815ef2bbc04e6d2c1754b30837cb76c3900c947f0bf59588f670b143e27f4589",
-      "last_verified_at": "2026-12-12T09:22:28+00:00"
+      "last_verified_at": "2026-12-13T02:34:53+00:00",
+      "baseline_sha": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c"
     },
     {
       "id": 11,
@@ -7402,7 +7410,8 @@
         }
       ],
       "transpiler_output_hash": "sha256:5e91c2c7867c8d1d639958448a64b8fc48ffc1adf174f9a49ddef274a147d6fe",
-      "last_verified_at": "2026-12-12T09:22:28+00:00"
+      "last_verified_at": "2026-12-13T02:34:53+00:00",
+      "baseline_sha": "3ea751c087f32b16e039a2233dd6eefecef325d5"
     },
     {
       "id": 12,
@@ -7945,7 +7954,8 @@
         }
       ],
       "transpiler_output_hash": "sha256:655bb55bb88e801c0fbc981cda6d35f32a0e20f7cf38a2678fba48af845d72a5",
-      "last_verified_at": "2026-12-12T09:22:28+00:00"
+      "last_verified_at": "2026-12-13T02:34:53+00:00",
+      "baseline_sha": "bbdda4b9e4b4818a9f04d7ef96ac0e50da13f208"
     },
     {
       "id": 15,
@@ -7978,7 +7988,8 @@
         }
       ],
       "transpiler_output_hash": "sha256:9351fe9179807060ccb96bee07443be5342abec952f8004a22ce8b615096cc38",
-      "last_verified_at": "2026-12-12T09:22:28+00:00"
+      "last_verified_at": "2026-12-13T02:34:53+00:00",
+      "baseline_sha": "51b3cf3062e88fb3aec5223ef8ec6e47bf58dac9"
     },
     {
       "id": 16,
@@ -8231,7 +8242,8 @@
         }
       ],
       "transpiler_output_hash": "sha256:a4ff3e8c3cd275d61c95d651e4b8edfc82019a2189640e7398a899dd275202cc",
-      "last_verified_at": "2026-12-12T09:22:28+00:00"
+      "last_verified_at": "2026-12-13T02:34:53+00:00",
+      "baseline_sha": "38bfe6814ef48dd9b8787b5f851a3c18236848ef"
     },
     {
       "id": 17,
@@ -8424,7 +8436,8 @@
         }
       ],
       "transpiler_output_hash": "sha256:c43c82cfa1d40e832e37ab4e9d83b6e703b41374bfbcc4cc5c8058cb1c1bdeab",
-      "last_verified_at": "2026-12-12T09:22:28+00:00"
+      "last_verified_at": "2026-12-13T02:34:53+00:00",
+      "baseline_sha": "11cdf466d042aece04fc6cfd13b28e1a70341b1f"
     },
     {
       "id": 20,
@@ -8472,7 +8485,8 @@
         }
       ],
       "transpiler_output_hash": "sha256:21d92a1e4cebaebeda0ab9cc8283cbc1e509074d31f7fa0e8627a446148ca3cc",
-      "last_verified_at": "2026-12-12T09:22:28+00:00"
+      "last_verified_at": "2026-12-13T02:34:53+00:00",
+      "baseline_sha": "0287046cc5e7d1ef2b2e2ce544a36201a9478572"
     },
     {
       "id": 21,
@@ -8920,7 +8934,8 @@
         }
       ],
       "transpiler_output_hash": "sha256:b79ff9855e32bb2cf56d8aa7edb7f44cb4dbdbf25ece0bb69bdb6060c3ac2f24",
-      "last_verified_at": "2026-12-12T09:22:28+00:00"
+      "last_verified_at": "2026-12-13T02:34:53+00:00",
+      "baseline_sha": "f90c4bd9680fdd3bcff8c52c9170911a59b23478"
     },
     {
       "id": 22,
@@ -9318,7 +9333,8 @@
         }
       ],
       "transpiler_output_hash": "sha256:972bf9a4413038d2bc8ffc8e1b16d07b88bd63a8da48d251d4abe7857d0e4637",
-      "last_verified_at": "2026-12-12T09:22:28+00:00"
+      "last_verified_at": "2026-12-13T02:34:53+00:00",
+      "baseline_sha": "21b1d90dfbebff4b141df70c714c8af15aa5f4af"
     },
     {
       "id": 25,
@@ -9341,7 +9357,8 @@
         }
       ],
       "transpiler_output_hash": "sha256:4a8e5cf03ee1fee69b32cf4d2a35510ff04bdbdf5234078739a4e545bcdd65c2",
-      "last_verified_at": "2026-12-12T09:22:28+00:00"
+      "last_verified_at": "2026-12-13T02:34:53+00:00",
+      "baseline_sha": "8816d3a8516893bfdc0fa14bfb1235226012e295"
     },
     {
       "id": 26,
@@ -9929,7 +9946,8 @@
         }
       ],
       "transpiler_output_hash": "sha256:9e5a538f6c23e4ef4dccc5fa7e8fbd6d490e1857e647f061ce75d0163f369957",
-      "last_verified_at": "2026-12-12T09:22:28+00:00"
+      "last_verified_at": "2026-12-13T02:34:53+00:00",
+      "baseline_sha": "f8e907b92dabe47232978023fdcb01e2a7d4b752"
     },
     {
       "id": 30,
@@ -10062,7 +10080,8 @@
         }
       ],
       "transpiler_output_hash": "sha256:23fa235800bbb73ee0439d1c20d844e621a2b5cf963a25c8fd3fc58ba51f532a",
-      "last_verified_at": "2026-12-12T09:22:28+00:00"
+      "last_verified_at": "2026-12-13T02:34:53+00:00",
+      "baseline_sha": "e48f78ccf182746d4f01e2093fe2ccd884269656"
     },
     {
       "id": 31,
@@ -10100,17 +10119,65 @@
         }
       ],
       "transpiler_output_hash": "sha256:5a5e3ebaad32747622c42653a9ecaf284700a1906338a52163c45c9e5c8d369c",
-      "last_verified_at": "2026-12-12T09:22:28+00:00"
+      "last_verified_at": "2026-12-13T02:34:53+00:00",
+      "baseline_sha": "781b695139b8dfa231c0db5fd9cba02ccd518e84"
     },
     {
       "id": 34,
       "repo": "multica-ai/andrej-karpathy-skills",
       "sha": "2c606141936f1eeef17fa3043a72095b4765b9c2",
-      "vendored_at": "",
+      "baseline_sha": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+      "vendored_at": "2026-12-13",
       "license": "Unknown",
-      "status": "skipped",
-      "skip_reason": "license not allowed: Unknown",
-      "files": []
+      "status": "vendored",
+      "skip_reason": null,
+      "files": [
+        {
+          "upstream_path": "CLAUDE.md",
+          "local_path": "vendor/upstream/multica-ai__andrej-karpathy-skills/CLAUDE.md",
+          "blob_sha1": "daced9bd64f25908ebedeb4701fb406985dc8366"
+        },
+        {
+          "upstream_path": "EXAMPLES.md",
+          "local_path": "vendor/upstream/multica-ai__andrej-karpathy-skills/EXAMPLES.md",
+          "blob_sha1": "6c4283595e031f158870cd38e4e39d281332d621"
+        },
+        {
+          "upstream_path": "README.md",
+          "local_path": "vendor/upstream/multica-ai__andrej-karpathy-skills/README.md",
+          "blob_sha1": "7cf07a786532bebe01c65179c8e2c3a98cc0a09b"
+        },
+        {
+          "upstream_path": "skills/karpathy-guidelines/SKILL.md",
+          "local_path": "vendor/upstream/multica-ai__andrej-karpathy-skills/skills/karpathy-guidelines/SKILL.md",
+          "blob_sha1": "6a62d0441753157ca6ca50479e490c2948033adb"
+        }
+      ],
+      "license_override": "user-approved 2026-12-13: no LICENSE file upstream; author declares MIT in SKILL.md/plugin.json",
+      "transpiler_output_hash": "",
+      "last_verified_at": "",
+      "source_files": [
+        {
+          "upstream_path": "CLAUDE.md",
+          "vendor_path": "vendor/upstream/multica-ai__andrej-karpathy-skills/CLAUDE.md",
+          "blob_sha1": "daced9bd64f25908ebedeb4701fb406985dc8366"
+        },
+        {
+          "upstream_path": "EXAMPLES.md",
+          "vendor_path": "vendor/upstream/multica-ai__andrej-karpathy-skills/EXAMPLES.md",
+          "blob_sha1": "6c4283595e031f158870cd38e4e39d281332d621"
+        },
+        {
+          "upstream_path": "README.md",
+          "vendor_path": "vendor/upstream/multica-ai__andrej-karpathy-skills/README.md",
+          "blob_sha1": "7cf07a786532bebe01c65179c8e2c3a98cc0a09b"
+        },
+        {
+          "upstream_path": "skills/karpathy-guidelines/SKILL.md",
+          "vendor_path": "vendor/upstream/multica-ai__andrej-karpathy-skills/skills/karpathy-guidelines/SKILL.md",
+          "blob_sha1": "6a62d0441753157ca6ca50479e490c2948033adb"
+        }
+      ]
     },
     {
       "id": 35,
@@ -10125,8 +10192,9 @@
     {
       "id": 36,
       "repo": "DeadInternetStudios/100x-engineer-skill",
-      "sha": "37253f20248752de446cf009d52378998713f2bf",
-      "vendored_at": "2026-12-11",
+      "sha": "db57003588b2dd3804b77534eeb21252738b9e93",
+      "baseline_sha": "db57003588b2dd3804b77534eeb21252738b9e93",
+      "vendored_at": "2026-12-13",
       "license": "MIT",
       "status": "vendored",
       "skip_reason": null,
@@ -10144,72 +10212,72 @@
         {
           "upstream_path": "plugins/100x/skills/100x/SKILL.md",
           "local_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/plugins/100x/skills/100x/SKILL.md",
-          "blob_sha1": "c0eced24143641fa5d7d361a3f80889ef9d98ce5"
+          "blob_sha1": "d1b82378402070dce4a3fc9fe0047b02aea29870"
         },
         {
           "upstream_path": "plugins/100x/skills/100x-adhd/SKILL.md",
           "local_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/plugins/100x/skills/100x-adhd/SKILL.md",
-          "blob_sha1": "25218f620a8af3358a9b8ef839a8a09f248077ae"
+          "blob_sha1": "8d8ecaf07680f1ff8a38561758265c501c5100ed"
         },
         {
           "upstream_path": "plugins/100x/skills/100x-bakeoff/SKILL.md",
           "local_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/plugins/100x/skills/100x-bakeoff/SKILL.md",
-          "blob_sha1": "9dc0a8dfec0d67f6ee4bd66efa8d68b76f05bb16"
+          "blob_sha1": "4f0fde0fbbf250d306930e1d4a7ce4fe22f54cd8"
         },
         {
           "upstream_path": "plugins/100x/skills/100x-continue/SKILL.md",
           "local_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/plugins/100x/skills/100x-continue/SKILL.md",
-          "blob_sha1": "b811eb5aad8071ede32ded2a3d107f3bae993751"
+          "blob_sha1": "c65ab43798c87dd24c2894f858d67bcd90d9290f"
         },
         {
           "upstream_path": "plugins/100x/skills/100x-grind/SKILL.md",
           "local_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/plugins/100x/skills/100x-grind/SKILL.md",
-          "blob_sha1": "f8178bd2b894d6a705550aa7ee94bf81983b2131"
+          "blob_sha1": "acd363af871471113f69445d515276700aa83d6e"
         },
         {
           "upstream_path": "plugins/100x/skills/100x-judge/SKILL.md",
           "local_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/plugins/100x/skills/100x-judge/SKILL.md",
-          "blob_sha1": "d245f6a025f388aff1a0c0cfa6e8d4d2fe37bc6d"
+          "blob_sha1": "9863e10d8132d785e22cbbdb18fd1c7243712958"
         },
         {
           "upstream_path": "plugins/100x/skills/100x-mockup/SKILL.md",
           "local_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/plugins/100x/skills/100x-mockup/SKILL.md",
-          "blob_sha1": "5b5f21fc8eec2356c90bad041f1a89e783f1d5ac"
+          "blob_sha1": "b00ba9171028624cfc3aaab57696d8e941cc425d"
         },
         {
           "upstream_path": "plugins/100x/skills/100x-overnight/SKILL.md",
           "local_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/plugins/100x/skills/100x-overnight/SKILL.md",
-          "blob_sha1": "399e4c27f8291e39407273c463342d11a266d3a0"
+          "blob_sha1": "640958e0f29d68755376afce6feed3e3d58812df"
         },
         {
           "upstream_path": "plugins/100x/skills/100x-report/SKILL.md",
           "local_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/plugins/100x/skills/100x-report/SKILL.md",
-          "blob_sha1": "b4bc233dab006aa774a871dacf9a706851fe373d"
+          "blob_sha1": "34b096cde62d398bde3021daad1c1bfbd03790f0"
         },
         {
           "upstream_path": "plugins/100x/skills/100x-setup/SKILL.md",
           "local_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/plugins/100x/skills/100x-setup/SKILL.md",
-          "blob_sha1": "135e5df9a9a816d2b9dd916aa0f9c547cfdf8eeb"
+          "blob_sha1": "05a66d8125321a2d0843526a08ab42cb3c688546"
         },
         {
           "upstream_path": "plugins/100x/skills/100x-solo/SKILL.md",
           "local_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/plugins/100x/skills/100x-solo/SKILL.md",
-          "blob_sha1": "afbe015dd5124c4594f94d6a978a9b67e602a7ac"
+          "blob_sha1": "49a1131cd9558f2a71bdd381b4e74c64494f9e78"
         },
         {
           "upstream_path": "plugins/100x/skills/100x-status/SKILL.md",
           "local_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/plugins/100x/skills/100x-status/SKILL.md",
-          "blob_sha1": "1691f058e080b8f2e89650a5c8a7b1cd01a49c48"
+          "blob_sha1": "c3d10d8cc48d5621aff7c9d67204dcdc6819a15f"
         },
         {
           "upstream_path": "plugins/100x/skills/100x-wrapup/SKILL.md",
           "local_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/plugins/100x/skills/100x-wrapup/SKILL.md",
-          "blob_sha1": "9163684331c559b926fb3f7272a0efb9c493187b"
+          "blob_sha1": "74b8bcf9d941ba1c7740fc4bfac2d9f22e2904ba"
         },
         {
           "upstream_path": "skills/100x/SKILL.md",
           "local_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/SKILL.md",
-          "blob_sha1": "165c779385ca34a3e3025b5969dc5cc45d5c0169"
+          "blob_sha1": "4fa564635612e0439865118e5b240522e138a33c"
         },
         {
           "upstream_path": "skills/100x/assets/seed-localstorage.js",
@@ -10219,7 +10287,7 @@
         {
           "upstream_path": "skills/100x/references/apps.md",
           "local_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/apps.md",
-          "blob_sha1": "11ffa77e20905da38cba590a7e5d2abafa173a5a"
+          "blob_sha1": "0a03b26d7fe4cb0e2b23e14d3a241e47a37b50c8"
         },
         {
           "upstream_path": "skills/100x/references/build.md",
@@ -10364,62 +10432,62 @@
         {
           "upstream_path": "skills/100x-adhd/SKILL.md",
           "local_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x-adhd/SKILL.md",
-          "blob_sha1": "25218f620a8af3358a9b8ef839a8a09f248077ae"
+          "blob_sha1": "8d8ecaf07680f1ff8a38561758265c501c5100ed"
         },
         {
           "upstream_path": "skills/100x-bakeoff/SKILL.md",
           "local_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x-bakeoff/SKILL.md",
-          "blob_sha1": "9dc0a8dfec0d67f6ee4bd66efa8d68b76f05bb16"
+          "blob_sha1": "4f0fde0fbbf250d306930e1d4a7ce4fe22f54cd8"
         },
         {
           "upstream_path": "skills/100x-continue/SKILL.md",
           "local_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x-continue/SKILL.md",
-          "blob_sha1": "b811eb5aad8071ede32ded2a3d107f3bae993751"
+          "blob_sha1": "c65ab43798c87dd24c2894f858d67bcd90d9290f"
         },
         {
           "upstream_path": "skills/100x-grind/SKILL.md",
           "local_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x-grind/SKILL.md",
-          "blob_sha1": "f8178bd2b894d6a705550aa7ee94bf81983b2131"
+          "blob_sha1": "acd363af871471113f69445d515276700aa83d6e"
         },
         {
           "upstream_path": "skills/100x-judge/SKILL.md",
           "local_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x-judge/SKILL.md",
-          "blob_sha1": "d245f6a025f388aff1a0c0cfa6e8d4d2fe37bc6d"
+          "blob_sha1": "9863e10d8132d785e22cbbdb18fd1c7243712958"
         },
         {
           "upstream_path": "skills/100x-mockup/SKILL.md",
           "local_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x-mockup/SKILL.md",
-          "blob_sha1": "5b5f21fc8eec2356c90bad041f1a89e783f1d5ac"
+          "blob_sha1": "b00ba9171028624cfc3aaab57696d8e941cc425d"
         },
         {
           "upstream_path": "skills/100x-overnight/SKILL.md",
           "local_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x-overnight/SKILL.md",
-          "blob_sha1": "399e4c27f8291e39407273c463342d11a266d3a0"
+          "blob_sha1": "640958e0f29d68755376afce6feed3e3d58812df"
         },
         {
           "upstream_path": "skills/100x-report/SKILL.md",
           "local_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x-report/SKILL.md",
-          "blob_sha1": "b4bc233dab006aa774a871dacf9a706851fe373d"
+          "blob_sha1": "34b096cde62d398bde3021daad1c1bfbd03790f0"
         },
         {
           "upstream_path": "skills/100x-setup/SKILL.md",
           "local_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x-setup/SKILL.md",
-          "blob_sha1": "135e5df9a9a816d2b9dd916aa0f9c547cfdf8eeb"
+          "blob_sha1": "05a66d8125321a2d0843526a08ab42cb3c688546"
         },
         {
           "upstream_path": "skills/100x-solo/SKILL.md",
           "local_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x-solo/SKILL.md",
-          "blob_sha1": "afbe015dd5124c4594f94d6a978a9b67e602a7ac"
+          "blob_sha1": "49a1131cd9558f2a71bdd381b4e74c64494f9e78"
         },
         {
           "upstream_path": "skills/100x-status/SKILL.md",
           "local_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x-status/SKILL.md",
-          "blob_sha1": "1691f058e080b8f2e89650a5c8a7b1cd01a49c48"
+          "blob_sha1": "c3d10d8cc48d5621aff7c9d67204dcdc6819a15f"
         },
         {
           "upstream_path": "skills/100x-wrapup/SKILL.md",
           "local_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x-wrapup/SKILL.md",
-          "blob_sha1": "9163684331c559b926fb3f7272a0efb9c493187b"
+          "blob_sha1": "74b8bcf9d941ba1c7740fc4bfac2d9f22e2904ba"
         },
         {
           "upstream_path": "standalone/prove-it/SKILL.md",
@@ -10432,14 +10500,317 @@
           "blob_sha1": "353a780784519117d3e102ff1be47b4369aeca2c"
         }
       ],
-      "transpiler_output_hash": "sha256:905a1d72d414ce98cfdfae463d3d2855ffb29ba0d56ede727ece6723e33a1178",
-      "last_verified_at": "2026-12-12T09:22:28+00:00"
+      "transpiler_output_hash": "sha256:3b4c5bec92ee301f513cffad3b11c39b99277d064810f2a74a78c0e32361d13a",
+      "last_verified_at": "2026-12-13T02:34:53+00:00",
+      "source_files": [
+        {
+          "upstream_path": "lib/config.defaults.json",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/lib/config.defaults.json",
+          "blob_sha1": "26561688160c17b11694dfe9581259e2dab0341f"
+        },
+        {
+          "upstream_path": "lib/upstream.json",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/lib/upstream.json",
+          "blob_sha1": "af1bdf9619c8200bb66d53b2e42313fc6ba4c76c"
+        },
+        {
+          "upstream_path": "plugins/100x/skills/100x/SKILL.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/plugins/100x/skills/100x/SKILL.md",
+          "blob_sha1": "d1b82378402070dce4a3fc9fe0047b02aea29870"
+        },
+        {
+          "upstream_path": "plugins/100x/skills/100x-adhd/SKILL.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/plugins/100x/skills/100x-adhd/SKILL.md",
+          "blob_sha1": "8d8ecaf07680f1ff8a38561758265c501c5100ed"
+        },
+        {
+          "upstream_path": "plugins/100x/skills/100x-bakeoff/SKILL.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/plugins/100x/skills/100x-bakeoff/SKILL.md",
+          "blob_sha1": "4f0fde0fbbf250d306930e1d4a7ce4fe22f54cd8"
+        },
+        {
+          "upstream_path": "plugins/100x/skills/100x-continue/SKILL.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/plugins/100x/skills/100x-continue/SKILL.md",
+          "blob_sha1": "c65ab43798c87dd24c2894f858d67bcd90d9290f"
+        },
+        {
+          "upstream_path": "plugins/100x/skills/100x-grind/SKILL.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/plugins/100x/skills/100x-grind/SKILL.md",
+          "blob_sha1": "acd363af871471113f69445d515276700aa83d6e"
+        },
+        {
+          "upstream_path": "plugins/100x/skills/100x-judge/SKILL.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/plugins/100x/skills/100x-judge/SKILL.md",
+          "blob_sha1": "9863e10d8132d785e22cbbdb18fd1c7243712958"
+        },
+        {
+          "upstream_path": "plugins/100x/skills/100x-mockup/SKILL.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/plugins/100x/skills/100x-mockup/SKILL.md",
+          "blob_sha1": "b00ba9171028624cfc3aaab57696d8e941cc425d"
+        },
+        {
+          "upstream_path": "plugins/100x/skills/100x-overnight/SKILL.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/plugins/100x/skills/100x-overnight/SKILL.md",
+          "blob_sha1": "640958e0f29d68755376afce6feed3e3d58812df"
+        },
+        {
+          "upstream_path": "plugins/100x/skills/100x-report/SKILL.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/plugins/100x/skills/100x-report/SKILL.md",
+          "blob_sha1": "34b096cde62d398bde3021daad1c1bfbd03790f0"
+        },
+        {
+          "upstream_path": "plugins/100x/skills/100x-setup/SKILL.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/plugins/100x/skills/100x-setup/SKILL.md",
+          "blob_sha1": "05a66d8125321a2d0843526a08ab42cb3c688546"
+        },
+        {
+          "upstream_path": "plugins/100x/skills/100x-solo/SKILL.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/plugins/100x/skills/100x-solo/SKILL.md",
+          "blob_sha1": "49a1131cd9558f2a71bdd381b4e74c64494f9e78"
+        },
+        {
+          "upstream_path": "plugins/100x/skills/100x-status/SKILL.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/plugins/100x/skills/100x-status/SKILL.md",
+          "blob_sha1": "c3d10d8cc48d5621aff7c9d67204dcdc6819a15f"
+        },
+        {
+          "upstream_path": "plugins/100x/skills/100x-wrapup/SKILL.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/plugins/100x/skills/100x-wrapup/SKILL.md",
+          "blob_sha1": "74b8bcf9d941ba1c7740fc4bfac2d9f22e2904ba"
+        },
+        {
+          "upstream_path": "skills/100x/SKILL.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/SKILL.md",
+          "blob_sha1": "4fa564635612e0439865118e5b240522e138a33c"
+        },
+        {
+          "upstream_path": "skills/100x/assets/seed-localstorage.js",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/assets/seed-localstorage.js",
+          "blob_sha1": "ac74455c0f93c6823553a6da821964f119e11d91"
+        },
+        {
+          "upstream_path": "skills/100x/references/apps.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/apps.md",
+          "blob_sha1": "0a03b26d7fe4cb0e2b23e14d3a241e47a37b50c8"
+        },
+        {
+          "upstream_path": "skills/100x/references/build.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/build.md",
+          "blob_sha1": "ce2a8238295b3e719f06e4bd3ea4ce1438958f9d"
+        },
+        {
+          "upstream_path": "skills/100x/references/core.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/core.md",
+          "blob_sha1": "a45dc674489b95d384f9ecde6cc4f7d9af135a6e"
+        },
+        {
+          "upstream_path": "skills/100x/references/decisions.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/decisions.md",
+          "blob_sha1": "f39362b966331b7a8a26c9187de1d8685c445667"
+        },
+        {
+          "upstream_path": "skills/100x/references/depth.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/depth.md",
+          "blob_sha1": "509e1de0ec2d183341e75c18915b524af7e13e80"
+        },
+        {
+          "upstream_path": "skills/100x/references/fill.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/fill.md",
+          "blob_sha1": "70f883eab941b042c12dc67d2ae5eec41b470649"
+        },
+        {
+          "upstream_path": "skills/100x/references/finish.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/finish.md",
+          "blob_sha1": "781a008af863a2514bcc771a69833369c06f78ff"
+        },
+        {
+          "upstream_path": "skills/100x/references/kinds.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/kinds.md",
+          "blob_sha1": "ee8824eaf3f2daebc725d5add25dfc912ec9d5cd"
+        },
+        {
+          "upstream_path": "skills/100x/references/looks.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/looks.md",
+          "blob_sha1": "d13e92dd29ce7df41643f2b7b6f7cf356337b37e"
+        },
+        {
+          "upstream_path": "skills/100x/references/mobile-web.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/mobile-web.md",
+          "blob_sha1": "95e09903d1c45637a6dd049771661ba13fccd758"
+        },
+        {
+          "upstream_path": "skills/100x/references/must-not-break.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/must-not-break.md",
+          "blob_sha1": "794b0c6045912256aba18b4a1e9b3748b2062773"
+        },
+        {
+          "upstream_path": "skills/100x/references/open.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/open.md",
+          "blob_sha1": "832d72333205024e1d468f3dc1ba806dd01b2938"
+        },
+        {
+          "upstream_path": "skills/100x/references/plans.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/plans.md",
+          "blob_sha1": "dd36d39eed426fad4605b2c994f638e064df8edd"
+        },
+        {
+          "upstream_path": "skills/100x/references/polish.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/polish.md",
+          "blob_sha1": "9366987f3b8b39c180888218489aef446ddbbbc6"
+        },
+        {
+          "upstream_path": "skills/100x/references/principles.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/principles.md",
+          "blob_sha1": "5db25643490622477538a26df7fad4cda5dcf00c"
+        },
+        {
+          "upstream_path": "skills/100x/references/profile.default.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/profile.default.md",
+          "blob_sha1": "056c23f35111ea1ba56cd74d56c8f5fcfb0fa95b"
+        },
+        {
+          "upstream_path": "skills/100x/references/prompt-example.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/prompt-example.md",
+          "blob_sha1": "6607aa69c7aebd2a605afdf4ce2b93f47d14a331"
+        },
+        {
+          "upstream_path": "skills/100x/references/prompt.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/prompt.md",
+          "blob_sha1": "58d1fbf24f5c604c3515bc348d6345bf9e455552"
+        },
+        {
+          "upstream_path": "skills/100x/references/properties.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/properties.md",
+          "blob_sha1": "71320afeeb2197c0965662038274176802316a6f"
+        },
+        {
+          "upstream_path": "skills/100x/references/rules.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/rules.md",
+          "blob_sha1": "5e76302b80483f33c9cab61a6a6532929e6cc18b"
+        },
+        {
+          "upstream_path": "skills/100x/references/ship.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/ship.md",
+          "blob_sha1": "c1885d04dbb68d2f304c069286873382b3df3986"
+        },
+        {
+          "upstream_path": "skills/100x/references/shots.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/shots.md",
+          "blob_sha1": "6955f6253cb1b3c023688391162afeca28a3582d"
+        },
+        {
+          "upstream_path": "skills/100x/references/solo.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/solo.md",
+          "blob_sha1": "8c37a0e50da75bc1c8f8dbc11bf1bc97c865143d"
+        },
+        {
+          "upstream_path": "skills/100x/references/trust.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/trust.md",
+          "blob_sha1": "a334c009b7faa21d3158be11f41ffaf0a319525c"
+        },
+        {
+          "upstream_path": "skills/100x/references/unattended.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/unattended.md",
+          "blob_sha1": "1ed61a03c4783ce21e9aa84486e8971e923ffb6d"
+        },
+        {
+          "upstream_path": "skills/100x/references/variants.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/variants.md",
+          "blob_sha1": "157cdc63eb3bf8317fcd8ae55bb33c29e7947b6f"
+        },
+        {
+          "upstream_path": "skills/100x/references/voice.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/voice.md",
+          "blob_sha1": "c3d57ef133ffc5ac886e9580f1f8cf6e73a18c6f"
+        },
+        {
+          "upstream_path": "skills/100x/references/watchdog.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/watchdog.md",
+          "blob_sha1": "8a8d69b6d78a47260d258074a3e2e56a0e307147"
+        },
+        {
+          "upstream_path": "skills/100x/references/words.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x/references/words.md",
+          "blob_sha1": "f7c0aecd548dc8a036106206ba7b1f2bedfd7aef"
+        },
+        {
+          "upstream_path": "skills/100x-adhd/SKILL.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x-adhd/SKILL.md",
+          "blob_sha1": "8d8ecaf07680f1ff8a38561758265c501c5100ed"
+        },
+        {
+          "upstream_path": "skills/100x-bakeoff/SKILL.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x-bakeoff/SKILL.md",
+          "blob_sha1": "4f0fde0fbbf250d306930e1d4a7ce4fe22f54cd8"
+        },
+        {
+          "upstream_path": "skills/100x-continue/SKILL.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x-continue/SKILL.md",
+          "blob_sha1": "c65ab43798c87dd24c2894f858d67bcd90d9290f"
+        },
+        {
+          "upstream_path": "skills/100x-grind/SKILL.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x-grind/SKILL.md",
+          "blob_sha1": "acd363af871471113f69445d515276700aa83d6e"
+        },
+        {
+          "upstream_path": "skills/100x-judge/SKILL.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x-judge/SKILL.md",
+          "blob_sha1": "9863e10d8132d785e22cbbdb18fd1c7243712958"
+        },
+        {
+          "upstream_path": "skills/100x-mockup/SKILL.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x-mockup/SKILL.md",
+          "blob_sha1": "b00ba9171028624cfc3aaab57696d8e941cc425d"
+        },
+        {
+          "upstream_path": "skills/100x-overnight/SKILL.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x-overnight/SKILL.md",
+          "blob_sha1": "640958e0f29d68755376afce6feed3e3d58812df"
+        },
+        {
+          "upstream_path": "skills/100x-report/SKILL.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x-report/SKILL.md",
+          "blob_sha1": "34b096cde62d398bde3021daad1c1bfbd03790f0"
+        },
+        {
+          "upstream_path": "skills/100x-setup/SKILL.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x-setup/SKILL.md",
+          "blob_sha1": "05a66d8125321a2d0843526a08ab42cb3c688546"
+        },
+        {
+          "upstream_path": "skills/100x-solo/SKILL.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x-solo/SKILL.md",
+          "blob_sha1": "49a1131cd9558f2a71bdd381b4e74c64494f9e78"
+        },
+        {
+          "upstream_path": "skills/100x-status/SKILL.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x-status/SKILL.md",
+          "blob_sha1": "c3d10d8cc48d5621aff7c9d67204dcdc6819a15f"
+        },
+        {
+          "upstream_path": "skills/100x-wrapup/SKILL.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/skills/100x-wrapup/SKILL.md",
+          "blob_sha1": "74b8bcf9d941ba1c7740fc4bfac2d9f22e2904ba"
+        },
+        {
+          "upstream_path": "standalone/prove-it/SKILL.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/standalone/prove-it/SKILL.md",
+          "blob_sha1": "b7b4fd722b9b692bca7512b1bdf5c4cc2859e7c0"
+        },
+        {
+          "upstream_path": "vendor/unslop-text/SKILL.md",
+          "vendor_path": "vendor/upstream/DeadInternetStudios__100x-engineer-skill/vendor/unslop-text/SKILL.md",
+          "blob_sha1": "353a780784519117d3e102ff1be47b4369aeca2c"
+        }
+      ]
     },
     {
       "id": 37,
       "repo": "ayghri/i-have-adhd",
       "sha": "658a9d0ff51e087300d864d8fa3569426337f997",
-      "vendored_at": "2026-12-11",
+      "baseline_sha": "658a9d0ff51e087300d864d8fa3569426337f997",
+      "vendored_at": "2026-12-13",
       "license": "MIT",
       "status": "vendored",
       "skip_reason": null,
@@ -10466,7 +10837,29 @@
         }
       ],
       "transpiler_output_hash": "sha256:42ca9d87267bbdcf61b54136fbc08cb84b6611969da67234b0a42d81e58db2f9",
-      "last_verified_at": "2026-12-12T09:22:28+00:00"
+      "last_verified_at": "2026-12-13T02:34:53+00:00",
+      "source_files": [
+        {
+          "upstream_path": ".cursor/skills/i-have-adhd/SKILL.md",
+          "vendor_path": "vendor/upstream/ayghri__i-have-adhd/.cursor/skills/i-have-adhd/SKILL.md",
+          "blob_sha1": "6c42757ffae37e442adfb52fbba2a8609f1cff00"
+        },
+        {
+          "upstream_path": "skills/i-have-adhd/SKILL.md",
+          "vendor_path": "vendor/upstream/ayghri__i-have-adhd/skills/i-have-adhd/SKILL.md",
+          "blob_sha1": "6c42757ffae37e442adfb52fbba2a8609f1cff00"
+        },
+        {
+          "upstream_path": "skills/i-have-adhd/agents/gemini.toml",
+          "vendor_path": "vendor/upstream/ayghri__i-have-adhd/skills/i-have-adhd/agents/gemini.toml",
+          "blob_sha1": "9c95f9f42283ac349aed446050ea37400e49877d"
+        },
+        {
+          "upstream_path": "skills/i-have-adhd/agents/openai.yaml",
+          "vendor_path": "vendor/upstream/ayghri__i-have-adhd/skills/i-have-adhd/agents/openai.yaml",
+          "blob_sha1": "0e8285b9bb854e7ee4c25f4c48f593a87e9eb85d"
+        }
+      ]
     },
     {
       "id": 38,
@@ -10484,13 +10877,15 @@
         }
       ],
       "transpiler_output_hash": "sha256:914f6561f2a21f2696a016161e0e7de7ae0398252bdfe3f68775cdecfacd502d",
-      "last_verified_at": "2026-12-12T09:22:28+00:00"
+      "last_verified_at": "2026-12-13T02:34:53+00:00",
+      "baseline_sha": "8bc2f5610d3843b3ffa31a142effe6b6337fef3c"
     },
     {
       "id": 39,
       "repo": "elementalsouls/Claude-BugHunter",
       "sha": "d4a12c91b4b9dc0026747212e355a226a00500db",
-      "vendored_at": "2026-12-11",
+      "baseline_sha": "d4a12c91b4b9dc0026747212e355a226a00500db",
+      "vendored_at": "2026-12-13",
       "license": "MIT",
       "status": "vendored",
       "skip_reason": null,
@@ -11487,7 +11882,999 @@
         }
       ],
       "transpiler_output_hash": "sha256:8870ae913d41bf9aa9f738a0689e4766301636e59d333e5bef2748d114786c99",
-      "last_verified_at": "2026-12-12T09:22:28+00:00"
+      "last_verified_at": "2026-12-13T02:34:53+00:00",
+      "source_files": [
+        {
+          "upstream_path": "README.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/README.md",
+          "blob_sha1": "7efb78c6e0b6aa5154e44d9713a13cf355fd5898"
+        },
+        {
+          "upstream_path": "docs/_config.yml",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/_config.yml",
+          "blob_sha1": "a641c5864134f4308d7c3ee071db4a634feb6631"
+        },
+        {
+          "upstream_path": "docs/architecture.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/architecture.md",
+          "blob_sha1": "aaa6eaff2db6c822807de847497b0bed968dffde"
+        },
+        {
+          "upstream_path": "docs/cbh-cli.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/cbh-cli.md",
+          "blob_sha1": "d6d05d4c2c804b146bdcfdf5b4c60c39726ecfc8"
+        },
+        {
+          "upstream_path": "docs/credits.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/credits.md",
+          "blob_sha1": "331c82978d703aa6f8378f2460867904ca9aabe0"
+        },
+        {
+          "upstream_path": "docs/cve-coverage.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/cve-coverage.md",
+          "blob_sha1": "2e28ca7aecf3751dfdca6ad3abdbb02d829aa86c"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/README.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/README.md",
+          "blob_sha1": "49c96923775aaf5d9736eb634b763f9f4c1b01cc"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-aspnet.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-aspnet.md",
+          "blob_sha1": "479975da43ba132d3ce8f6a38526290669a5f29a"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-ato.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-ato.md",
+          "blob_sha1": "a64f4f030d1550cb788bbaa0a9140abd318fcb1a"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-auth-bypass.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-auth-bypass.md",
+          "blob_sha1": "bc24c395be8edf50eabe965ddc3f1b8d3f213c1a"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-brute-force.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-brute-force.md",
+          "blob_sha1": "db68356a313150f222bc43a46407bf8679e0931f"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-business-logic.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-business-logic.md",
+          "blob_sha1": "2ad3f94bb10ebffdde02559cea2fa80a7d8732ca"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-cache-poison.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-cache-poison.md",
+          "blob_sha1": "26e807a69e1e575794007778b8acd99fee59e185"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-captcha-bypass.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-captcha-bypass.md",
+          "blob_sha1": "4514e27feb273a94516c928422198550a14cea9b"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-cicd.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-cicd.md",
+          "blob_sha1": "e2082d5f18e764d2d3c5d021df9db88c9c56ff05"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-clickjacking.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-clickjacking.md",
+          "blob_sha1": "dca529b13194295d655fe50a66e25083786a4082"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-cloud-misconfig.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-cloud-misconfig.md",
+          "blob_sha1": "60f8f7a9a900950bff39c4bcf9d5087bd86549c0"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-cors.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-cors.md",
+          "blob_sha1": "ad812c18937bc8167fb7652b63736713ba692f58"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-csrf.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-csrf.md",
+          "blob_sha1": "25fc808dc1d4242a276247fa8cee74c5f6cec398"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-deserialization.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-deserialization.md",
+          "blob_sha1": "03a5a40cdf42bc2e734a8c0666818fe94f450fa5"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-dom.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-dom.md",
+          "blob_sha1": "77d510c9c02bba1daad5163368b3c7a8a01d9fbf"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-file-upload.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-file-upload.md",
+          "blob_sha1": "ccdfd0cba1423ec3fa846cf8e4d450167cce79d8"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-forgot-password.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-forgot-password.md",
+          "blob_sha1": "6b011ea9b9f303680dbaa2c1769323a2ce270d33"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-graphql.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-graphql.md",
+          "blob_sha1": "2790320c463b5ae22104b5252d069a27fe24a7ba"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-grpc.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-grpc.md",
+          "blob_sha1": "30d36da4466308d14bf9b0a26ddf1cfd2cd9dabf"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-host-header.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-host-header.md",
+          "blob_sha1": "fc65193c30374359fc08f895bd08ea4535cee0a2"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-html-injection.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-html-injection.md",
+          "blob_sha1": "e5375e4c0491485d945e2216030c21fb22ab83e1"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-http-smuggling.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-http-smuggling.md",
+          "blob_sha1": "3c24196cc5b89c9eb64c8884d3b023a98c01abfb"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-idor.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-idor.md",
+          "blob_sha1": "0f27cbcc223269909ee1ab448b90b272b6c0f5b7"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-jwt-crypto.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-jwt-crypto.md",
+          "blob_sha1": "f8795fb3ee444de1935174f03521351786cdf50b"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-k8s.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-k8s.md",
+          "blob_sha1": "45a466ee3555c60715bd7af86fff3dbe9bb5e19e"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-laravel.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-laravel.md",
+          "blob_sha1": "a0e84ce6b2c774269d2d3855e9dbd469ac71f96d"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-ldap.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-ldap.md",
+          "blob_sha1": "386af21e4672ab057752caccaab17b666a7204ae"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-lfi.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-lfi.md",
+          "blob_sha1": "c83c10a6c132c439c5c6ec6a0200002548677fb4"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-llm-ai.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-llm-ai.md",
+          "blob_sha1": "96384d139a023f140722510c15146cec8ffc8b3a"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-mfa-bypass.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-mfa-bypass.md",
+          "blob_sha1": "dce18ca8f9bf204ab99a11c1f9169b3b2f551783"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-nodejs.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-nodejs.md",
+          "blob_sha1": "09eed298bc5c9466f161db34fd3f1b09d438933e"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-nosqli.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-nosqli.md",
+          "blob_sha1": "4f13e5510b91d51e6582aec3b7cc61cfd1b6afb1"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-oauth.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-oauth.md",
+          "blob_sha1": "a303be53a5bb5ce8ea2648b139a926d1a4ea4741"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-open-redirect.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-open-redirect.md",
+          "blob_sha1": "05819d105adef597b2291dcc1f261698d89d07db"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-race-condition.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-race-condition.md",
+          "blob_sha1": "13c4923bb24204fd77a5933b855ef49dd02bd440"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-rce.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-rce.md",
+          "blob_sha1": "fd9be6b9bb11f3de0978b4dbfa5d74b8e71bd16e"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-saml.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-saml.md",
+          "blob_sha1": "43ec997da16f6bf41d52d7d768d40d42a4c85d33"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-session.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-session.md",
+          "blob_sha1": "47470f4e88e69f5576fbfaa5f406184b8dddefc2"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-sharepoint.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-sharepoint.md",
+          "blob_sha1": "f20c8a267b752930cb02f5d6a11ea5c84db83868"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-source-leak.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-source-leak.md",
+          "blob_sha1": "9d31e324fa03b10881b141793e12057635e7c171"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-springboot.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-springboot.md",
+          "blob_sha1": "2768e0a7981f3264ea382220ed5e54781da38124"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-sqli.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-sqli.md",
+          "blob_sha1": "1bc4a08f02c173ac96fe220ca5a3769e70e0e675"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-ssrf.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-ssrf.md",
+          "blob_sha1": "5eb4ed3a6e590fbec4e62746f7bfdfdf69a0ff0a"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-ssti.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-ssti.md",
+          "blob_sha1": "d69558e1f04c596374496630644a643623ae2085"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-subdomain.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-subdomain.md",
+          "blob_sha1": "541086107e4caf7f5ab94362090592a7fadfcbd8"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-tls-network.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-tls-network.md",
+          "blob_sha1": "1ac9fa1f769c93a6b1224ed8ef1e357a8c3558e3"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-websocket.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-websocket.md",
+          "blob_sha1": "4772b608881a9f52624c916baf5ef190aa8c0499"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-xss.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-xss.md",
+          "blob_sha1": "5951ec86864eb94b041dedd5adfe2434adf87d6d"
+        },
+        {
+          "upstream_path": "docs/disclosed-reports/hunt-xxe.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/disclosed-reports/hunt-xxe.md",
+          "blob_sha1": "636aec8324493fe68c18833a7d919e17241ce2cf"
+        },
+        {
+          "upstream_path": "docs/index.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/index.md",
+          "blob_sha1": "a21cad179e32014dd84f01316073d26c4f394bd0"
+        },
+        {
+          "upstream_path": "docs/multi-harness.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/multi-harness.md",
+          "blob_sha1": "7e1448db0d805bfddc411a6c357f210885abb8bf"
+        },
+        {
+          "upstream_path": "docs/recon-manifest.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/recon-manifest.md",
+          "blob_sha1": "7ba5a5c09666acb10e7b96cb9973b027d39bc3c0"
+        },
+        {
+          "upstream_path": "docs/recon-manifest.schema.json",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/recon-manifest.schema.json",
+          "blob_sha1": "bb9e2be933f5b36b64cf76ca34b455c6fafeddb2"
+        },
+        {
+          "upstream_path": "docs/skills.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/skills.md",
+          "blob_sha1": "58f3ac6465f870f0ab513c6b1d9eeb4a47009326"
+        },
+        {
+          "upstream_path": "docs/superpowers/plans/2026-08-09-autopilot-ledger.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/superpowers/plans/2026-08-09-autopilot-ledger.md",
+          "blob_sha1": "cc1d39e103c1d3183198e40ad625742f9e6740f3"
+        },
+        {
+          "upstream_path": "docs/superpowers/plans/2026-11-20-h1-report-body-fetch.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/superpowers/plans/2026-11-20-h1-report-body-fetch.md",
+          "blob_sha1": "9acc6afc1bc2ff046e27ba1afb9da0a93f4f87f3"
+        },
+        {
+          "upstream_path": "docs/superpowers/plans/2026-11-22-scope-hardening.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/superpowers/plans/2026-11-22-scope-hardening.md",
+          "blob_sha1": "a19210c039a674528a914ef84545948d667fbba2"
+        },
+        {
+          "upstream_path": "docs/superpowers/specs/2026-08-09-engine-native-ledger-memory-design.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/superpowers/specs/2026-08-09-engine-native-ledger-memory-design.md",
+          "blob_sha1": "dfb2fa45e350b7a2b9f615a2510f8a0138fb563c"
+        },
+        {
+          "upstream_path": "docs/superpowers/specs/2026-11-19-h1-report-body-fetch-design.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/superpowers/specs/2026-11-19-h1-report-body-fetch-design.md",
+          "blob_sha1": "ea3f01ac81b699b75a8c01b9de8c9f33641ce9ff"
+        },
+        {
+          "upstream_path": "docs/superpowers/specs/2026-11-22-scope-hardening-design.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/superpowers/specs/2026-11-22-scope-hardening-design.md",
+          "blob_sha1": "b7c2a2af4644112b0af405b841461f0db78395b2"
+        },
+        {
+          "upstream_path": "docs/verification/apache-cve-2021-41773.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/verification/apache-cve-2021-41773.md",
+          "blob_sha1": "319bb8a00bd8f568a35fca49e61f74ca63d929ef"
+        },
+        {
+          "upstream_path": "docs/verification/hardened-lab/app.py",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/verification/hardened-lab/app.py",
+          "blob_sha1": "127d48cc2bc29baec4e4e88012435f6ca31cb346"
+        },
+        {
+          "upstream_path": "docs/verification/hardened-lab-discipline-rules.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/verification/hardened-lab-discipline-rules.md",
+          "blob_sha1": "a5f0dae72de79c5fd465bf0acd2028d6b9f613ee"
+        },
+        {
+          "upstream_path": "docs/verification/jenkins-cve-2024-23897.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/verification/jenkins-cve-2024-23897.md",
+          "blob_sha1": "196556f656e29b8110ef759d473aa2c7a61db66b"
+        },
+        {
+          "upstream_path": "docs/verification/juice-shop-2026-05-15.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/verification/juice-shop-2026-05-15.md",
+          "blob_sha1": "5e4b4f32379026c79a7fd01f2a45dd7100158068"
+        },
+        {
+          "upstream_path": "docs/verification/phase2e-jwt-graphql-race.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/verification/phase2e-jwt-graphql-race.md",
+          "blob_sha1": "54d22401a2cffb5718a33c6990658aa2ced97e84"
+        },
+        {
+          "upstream_path": "docs/verification/phase2e-lab/app.py",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/verification/phase2e-lab/app.py",
+          "blob_sha1": "94ee4af6d1163f6ac7f462205abea3b6199e9070"
+        },
+        {
+          "upstream_path": "docs/verification/phase2f-lab/app.py",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/verification/phase2f-lab/app.py",
+          "blob_sha1": "2e52e4b45df1cf1fae3402b673f5f998eff54a9e"
+        },
+        {
+          "upstream_path": "docs/verification/phase2f-ssti-oauth-fileupload.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/verification/phase2f-ssti-oauth-fileupload.md",
+          "blob_sha1": "324baf1d90b6efba92c47fd58221c8a211d66a8e"
+        },
+        {
+          "upstream_path": "docs/verification/phase2g-lab/app.py",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/verification/phase2g-lab/app.py",
+          "blob_sha1": "3c2b431fe9ce6726223e705db165970105845304"
+        },
+        {
+          "upstream_path": "docs/verification/phase2g-saml-mfa-xxe.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/verification/phase2g-saml-mfa-xxe.md",
+          "blob_sha1": "fcef815f164f33a5e4e7aa229628bb99bff1dac7"
+        },
+        {
+          "upstream_path": "docs/verification/phase2h-lab/docker-compose.yml",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/verification/phase2h-lab/docker-compose.yml",
+          "blob_sha1": "27c6986efeba75fccec677249fed5412128e7ca1"
+        },
+        {
+          "upstream_path": "docs/verification/phase2h-lab/origin/app.py",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/verification/phase2h-lab/origin/app.py",
+          "blob_sha1": "e7ef850bbf8625ccca0b2fc63137beb4fba31fab"
+        },
+        {
+          "upstream_path": "docs/verification/phase2h-smuggling-cachepoison.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/verification/phase2h-smuggling-cachepoison.md",
+          "blob_sha1": "49f0aa7cae125130dd7343710835a8da0890c1ca"
+        },
+        {
+          "upstream_path": "docs/verification/phase2i-lab/app.py",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/verification/phase2i-lab/app.py",
+          "blob_sha1": "916ed5cbb18ab23a5de3d6239b95f39399e9a1d5"
+        },
+        {
+          "upstream_path": "docs/verification/phase2i-llm-ato.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/verification/phase2i-llm-ato.md",
+          "blob_sha1": "26abad3d1b34fb9ad62fb2c43f231397833ce18b"
+        },
+        {
+          "upstream_path": "docs/verification/phase2j-cloud-localstack.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/verification/phase2j-cloud-localstack.md",
+          "blob_sha1": "678ba6372288e044d3573b7909442f7e78dae945"
+        },
+        {
+          "upstream_path": "docs/verification/phase3-playwright/harness.py",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/verification/phase3-playwright/harness.py",
+          "blob_sha1": "2f0d6e49d9a46befb30f06a892cb7755657b467e"
+        },
+        {
+          "upstream_path": "docs/verification/phase3-playwright/target_app.py",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/verification/phase3-playwright/target_app.py",
+          "blob_sha1": "d4b6c789959081823daf59b4371c8a0ac87d9c0f"
+        },
+        {
+          "upstream_path": "docs/verification/phase3-playwright-browser-execution.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/verification/phase3-playwright-browser-execution.md",
+          "blob_sha1": "4d4491b2c172c1dbe9553d473d6a2639ea96937a"
+        },
+        {
+          "upstream_path": "docs/verification/recon-hackerone-vdp.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/verification/recon-hackerone-vdp.md",
+          "blob_sha1": "d5c5c06029110f7c5d732182fde4340bdf7e5f6a"
+        },
+        {
+          "upstream_path": "docs/verification/spring-cve-2022-22963.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/docs/verification/spring-cve-2022-22963.md",
+          "blob_sha1": "a4ae6a70da3de84a9d19d1edb431587fba0a1fb6"
+        },
+        {
+          "upstream_path": "engine/README.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/engine/README.md",
+          "blob_sha1": "8fdd26c93b7ba393808f624ec8b7bccb09529106"
+        },
+        {
+          "upstream_path": "eval/README.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/eval/README.md",
+          "blob_sha1": "d3861f5e4f9a6443a0778d0e76350ad7fedb4951"
+        },
+        {
+          "upstream_path": "mcp/hackerone/README.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/mcp/hackerone/README.md",
+          "blob_sha1": "0c792fb760fec4d584179aae53ca108900791a99"
+        },
+        {
+          "upstream_path": "research/reports/README.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/research/reports/README.md",
+          "blob_sha1": "bb2fcd91f9490f0b8eb7e2f45e5f908fba8b4ab0"
+        },
+        {
+          "upstream_path": "skills/apk-redteam-pipeline/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/apk-redteam-pipeline/SKILL.md",
+          "blob_sha1": "6ea9dc7651e772e3b6ceb628401e95d901862654"
+        },
+        {
+          "upstream_path": "skills/bb-local-toolkit/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/bb-local-toolkit/SKILL.md",
+          "blob_sha1": "6ce3f562f8f8a07f95164745a2ac6844acffbeae"
+        },
+        {
+          "upstream_path": "skills/bb-methodology/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/bb-methodology/SKILL.md",
+          "blob_sha1": "9006bb32990ef4e1f59595f23f9a9b5c962f57a6"
+        },
+        {
+          "upstream_path": "skills/bug-bounty/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/bug-bounty/SKILL.md",
+          "blob_sha1": "7a0356bc3babbda2fc76d18a961b78e81fd72bdd"
+        },
+        {
+          "upstream_path": "skills/bugcrowd-reporting/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/bugcrowd-reporting/SKILL.md",
+          "blob_sha1": "18177fe14084f2a75f94764e1f63d5c2083f845e"
+        },
+        {
+          "upstream_path": "skills/cloud-iam-deep/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/cloud-iam-deep/SKILL.md",
+          "blob_sha1": "19aba18c86d8bff11010037fac84006926eeaa21"
+        },
+        {
+          "upstream_path": "skills/enterprise-vpn-attack/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/enterprise-vpn-attack/SKILL.md",
+          "blob_sha1": "b860662355d3afc5169284e2ca2c8fc4f01896f4"
+        },
+        {
+          "upstream_path": "skills/evidence-hygiene/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/evidence-hygiene/SKILL.md",
+          "blob_sha1": "99aec7c692358f4d6e3da05c59a5f8f4f9cfe300"
+        },
+        {
+          "upstream_path": "skills/exploit-completion/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/exploit-completion/SKILL.md",
+          "blob_sha1": "8edfe7bcd84b04e28a8b93fa16920943a86c497f"
+        },
+        {
+          "upstream_path": "skills/hunt-api-misconfig/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-api-misconfig/SKILL.md",
+          "blob_sha1": "ca6d677caca6cb4c3723dd55c691ee0cc22c0109"
+        },
+        {
+          "upstream_path": "skills/hunt-aspnet/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-aspnet/SKILL.md",
+          "blob_sha1": "d281d613d447ed0f5316509640a8f0040c1122a5"
+        },
+        {
+          "upstream_path": "skills/hunt-ato/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-ato/SKILL.md",
+          "blob_sha1": "a1ffc0b90ca17fa198bdd29ac4ed66368d7020f6"
+        },
+        {
+          "upstream_path": "skills/hunt-auth-bypass/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-auth-bypass/SKILL.md",
+          "blob_sha1": "5ced1b77bd4e6c3e32e9beb22e108272c54f2262"
+        },
+        {
+          "upstream_path": "skills/hunt-brute-force/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-brute-force/SKILL.md",
+          "blob_sha1": "9b182738de4100f8a92c77e936e01484f653beea"
+        },
+        {
+          "upstream_path": "skills/hunt-business-logic/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-business-logic/SKILL.md",
+          "blob_sha1": "6563824a9250fc6ddf1e1b0acb3aac7f6114081a"
+        },
+        {
+          "upstream_path": "skills/hunt-cache-poison/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-cache-poison/SKILL.md",
+          "blob_sha1": "b810249ee03a5c50fb9283e2e84b3b9443ec335b"
+        },
+        {
+          "upstream_path": "skills/hunt-captcha-bypass/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-captcha-bypass/SKILL.md",
+          "blob_sha1": "034e7745916c992927bf12d2048019f2acf7dfce"
+        },
+        {
+          "upstream_path": "skills/hunt-cicd/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-cicd/SKILL.md",
+          "blob_sha1": "1a012d6c8f46416326ef94ed7fee032b31620ec1"
+        },
+        {
+          "upstream_path": "skills/hunt-clickjacking/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-clickjacking/SKILL.md",
+          "blob_sha1": "2b7d6d7226ae4b3228740e437ee3c7803c2e4107"
+        },
+        {
+          "upstream_path": "skills/hunt-cloud-misconfig/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-cloud-misconfig/SKILL.md",
+          "blob_sha1": "9c9b67bc94e66f551169c8c7e24f4a1e626af8df"
+        },
+        {
+          "upstream_path": "skills/hunt-cors/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-cors/SKILL.md",
+          "blob_sha1": "03b0313378598f1c04e680e65937aad4555c4778"
+        },
+        {
+          "upstream_path": "skills/hunt-csrf/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-csrf/SKILL.md",
+          "blob_sha1": "8976649b6cfaba3593e20f8a240be2af7081c4a8"
+        },
+        {
+          "upstream_path": "skills/hunt-deserialization/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-deserialization/SKILL.md",
+          "blob_sha1": "43d4041cbe2caf55755b48332c570652d1e14d0d"
+        },
+        {
+          "upstream_path": "skills/hunt-dispatch/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-dispatch/SKILL.md",
+          "blob_sha1": "660d2369e310251fc92da924f73f6fc139b9366d"
+        },
+        {
+          "upstream_path": "skills/hunt-dom/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-dom/SKILL.md",
+          "blob_sha1": "9c4360478495dfa266be6388b9abec8bb787cf51"
+        },
+        {
+          "upstream_path": "skills/hunt-exceptional-conditions/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-exceptional-conditions/SKILL.md",
+          "blob_sha1": "bc9ca4f5697b749f7a227106e54150feae5b987b"
+        },
+        {
+          "upstream_path": "skills/hunt-file-upload/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-file-upload/SKILL.md",
+          "blob_sha1": "a4aefa6aa2600e1482db2708bc3f6f0a62761ada"
+        },
+        {
+          "upstream_path": "skills/hunt-fintech-graphql/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-fintech-graphql/SKILL.md",
+          "blob_sha1": "23a1cbc634317f24a19bbf4c517757b593eaaadc"
+        },
+        {
+          "upstream_path": "skills/hunt-forgot-password/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-forgot-password/SKILL.md",
+          "blob_sha1": "928da0550a1d76d59bbfaaf3078112f409f4e60c"
+        },
+        {
+          "upstream_path": "skills/hunt-graphql/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-graphql/SKILL.md",
+          "blob_sha1": "78cdf15f6432860c28bc76545e576ac11f0f3c99"
+        },
+        {
+          "upstream_path": "skills/hunt-grpc/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-grpc/SKILL.md",
+          "blob_sha1": "8fc368e2a638305c10082f072be28f8427c43a4e"
+        },
+        {
+          "upstream_path": "skills/hunt-host-header/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-host-header/SKILL.md",
+          "blob_sha1": "78fe34397c38ddbe890b4f6b6e5df69bb34e92f2"
+        },
+        {
+          "upstream_path": "skills/hunt-html-injection/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-html-injection/SKILL.md",
+          "blob_sha1": "7b751fd6e9d18d17068a147835ddc92e23d971b6"
+        },
+        {
+          "upstream_path": "skills/hunt-http-smuggling/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-http-smuggling/SKILL.md",
+          "blob_sha1": "33651b1dd2a705d02d4fb11627450adbcc78b070"
+        },
+        {
+          "upstream_path": "skills/hunt-idor/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-idor/SKILL.md",
+          "blob_sha1": "761ae3cfb4bfcae66e5a0a4597b99df031c9325a"
+        },
+        {
+          "upstream_path": "skills/hunt-jwt-crypto/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-jwt-crypto/SKILL.md",
+          "blob_sha1": "4d2f4bc483c346c56f48e420fde3101eec62ad79"
+        },
+        {
+          "upstream_path": "skills/hunt-k8s/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-k8s/SKILL.md",
+          "blob_sha1": "5abbed06a57b5a9b5d6db5df92b75f4a29b1ba6f"
+        },
+        {
+          "upstream_path": "skills/hunt-laravel/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-laravel/SKILL.md",
+          "blob_sha1": "e100a00e35423d51876e63535ccf57573830acd0"
+        },
+        {
+          "upstream_path": "skills/hunt-ldap/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-ldap/SKILL.md",
+          "blob_sha1": "2969ca1986eacdb8012b11f403739ae5eb772d3a"
+        },
+        {
+          "upstream_path": "skills/hunt-lfi/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-lfi/SKILL.md",
+          "blob_sha1": "9203a98b96b0a68dfcdd68924699cf617749e0c9"
+        },
+        {
+          "upstream_path": "skills/hunt-llm-ai/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-llm-ai/SKILL.md",
+          "blob_sha1": "1edaf9a7ef88f342f78be04c372ca7aa09e9f2c2"
+        },
+        {
+          "upstream_path": "skills/hunt-mfa-bypass/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-mfa-bypass/SKILL.md",
+          "blob_sha1": "584f3dc7df0a80814dc89a1d1e8122571cdaef74"
+        },
+        {
+          "upstream_path": "skills/hunt-misc/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-misc/SKILL.md",
+          "blob_sha1": "8b008e317d375884fa4ddb43947eb4958d0f543f"
+        },
+        {
+          "upstream_path": "skills/hunt-nextjs/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-nextjs/SKILL.md",
+          "blob_sha1": "64dc6144bf460ba2a4f2faf6190e85c50bd86e29"
+        },
+        {
+          "upstream_path": "skills/hunt-nodejs/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-nodejs/SKILL.md",
+          "blob_sha1": "e7283e3174137f036e40b472a5fc54fde12c4d88"
+        },
+        {
+          "upstream_path": "skills/hunt-nosqli/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-nosqli/SKILL.md",
+          "blob_sha1": "5124eaa0887270ebd60e240646af1f94bdb48b99"
+        },
+        {
+          "upstream_path": "skills/hunt-ntlm-info/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-ntlm-info/SKILL.md",
+          "blob_sha1": "a4b9f319d7c04d5eebd986a475124cf8df5e36de"
+        },
+        {
+          "upstream_path": "skills/hunt-oauth/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-oauth/SKILL.md",
+          "blob_sha1": "079833d6122f1804b8442079c28415d54e3865f8"
+        },
+        {
+          "upstream_path": "skills/hunt-open-redirect/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-open-redirect/SKILL.md",
+          "blob_sha1": "80a8d6fc1bcb558a00cabfd612d1a2c1839a2a9c"
+        },
+        {
+          "upstream_path": "skills/hunt-race-condition/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-race-condition/SKILL.md",
+          "blob_sha1": "0dabf74c5d0393f595c7218c425bb2f69b5300af"
+        },
+        {
+          "upstream_path": "skills/hunt-rag-vector/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-rag-vector/SKILL.md",
+          "blob_sha1": "b9dea66efca5a95c948c55e44ea55cbb0c95970c"
+        },
+        {
+          "upstream_path": "skills/hunt-rce/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-rce/SKILL.md",
+          "blob_sha1": "eb09715713b37bd3f96ff4057b407b829f537c91"
+        },
+        {
+          "upstream_path": "skills/hunt-saml/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-saml/SKILL.md",
+          "blob_sha1": "698fb8580ec0e618ce980eb1d1fd21b8b4040219"
+        },
+        {
+          "upstream_path": "skills/hunt-session/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-session/SKILL.md",
+          "blob_sha1": "2c0a7fdff607649b4239a3427058d3392abb5665"
+        },
+        {
+          "upstream_path": "skills/hunt-shadow-api/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-shadow-api/SKILL.md",
+          "blob_sha1": "1038df5de5ac7515889361fb13f5d7dfdbcdc8d6"
+        },
+        {
+          "upstream_path": "skills/hunt-sharepoint/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-sharepoint/SKILL.md",
+          "blob_sha1": "285b118c7b6b299f0e57db5d2932767015850136"
+        },
+        {
+          "upstream_path": "skills/hunt-source-leak/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-source-leak/SKILL.md",
+          "blob_sha1": "f6760a8acc67f21333b258ffd57eefad9684b40c"
+        },
+        {
+          "upstream_path": "skills/hunt-spa-api/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-spa-api/SKILL.md",
+          "blob_sha1": "f4fa4ec3789a7fe60c380ab44d61494ad340c8ad"
+        },
+        {
+          "upstream_path": "skills/hunt-springboot/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-springboot/SKILL.md",
+          "blob_sha1": "c68d8185ac2791f7eea25517b1920583c7c8452c"
+        },
+        {
+          "upstream_path": "skills/hunt-sqli/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-sqli/SKILL.md",
+          "blob_sha1": "437dcccb4f69293ec60f4fa7d82dd087c8e5a997"
+        },
+        {
+          "upstream_path": "skills/hunt-ssrf/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-ssrf/SKILL.md",
+          "blob_sha1": "7da3d6d0f0fca23358ecd96ef4558d0e6bdc048e"
+        },
+        {
+          "upstream_path": "skills/hunt-ssti/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-ssti/SKILL.md",
+          "blob_sha1": "306a063d3aacac411c3c257035a9259f4bf28c23"
+        },
+        {
+          "upstream_path": "skills/hunt-subdomain/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-subdomain/SKILL.md",
+          "blob_sha1": "2658944d09422342401ecd98f254d11429af46b6"
+        },
+        {
+          "upstream_path": "skills/hunt-tls-network/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-tls-network/SKILL.md",
+          "blob_sha1": "ddcda56e649e30a2428ca28764e2f6e58ed84925"
+        },
+        {
+          "upstream_path": "skills/hunt-websocket/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-websocket/SKILL.md",
+          "blob_sha1": "ad5c1d72e680384ade284cf7527574e353ae3e7b"
+        },
+        {
+          "upstream_path": "skills/hunt-xss/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-xss/SKILL.md",
+          "blob_sha1": "c91a4be2a24855924f3f2a37952b9f2bea19865c"
+        },
+        {
+          "upstream_path": "skills/hunt-xxe/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/hunt-xxe/SKILL.md",
+          "blob_sha1": "f48c6a78cf95a2f1610245c8358cb681a7ebb58c"
+        },
+        {
+          "upstream_path": "skills/ios-redteam-pipeline/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/ios-redteam-pipeline/SKILL.md",
+          "blob_sha1": "25926497ae70dfc2e277fd1509ed2bd889fbd3ed"
+        },
+        {
+          "upstream_path": "skills/m365-entra-attack/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/m365-entra-attack/SKILL.md",
+          "blob_sha1": "40f05bf093c0c7b0702f7051a53f0f860c6849c9"
+        },
+        {
+          "upstream_path": "skills/meme-coin-audit/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/meme-coin-audit/SKILL.md",
+          "blob_sha1": "152c022a98af505c65c7c8df5cf356947bb963dc"
+        },
+        {
+          "upstream_path": "skills/mid-engagement-ir-detection/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/mid-engagement-ir-detection/SKILL.md",
+          "blob_sha1": "07c0115c2602e8199459ddb9ef62cac69dc773b0"
+        },
+        {
+          "upstream_path": "skills/offensive-osint/README.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/offensive-osint/README.md",
+          "blob_sha1": "9480bfde8d9b9cd4c9ab89bee6c0a9b01bc9daf7"
+        },
+        {
+          "upstream_path": "skills/offensive-osint/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/offensive-osint/SKILL.md",
+          "blob_sha1": "fa80010abb5965bbb8b3bdf7484ac863495d375b"
+        },
+        {
+          "upstream_path": "skills/offensive-osint/references/breach-and-credentials.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/offensive-osint/references/breach-and-credentials.md",
+          "blob_sha1": "0aa8b8e90452a1f01c5f5491135920a9e02c0a07"
+        },
+        {
+          "upstream_path": "skills/offensive-osint/references/dork-corpus.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/offensive-osint/references/dork-corpus.md",
+          "blob_sha1": "427c177be27323e4ae9dbc8c171e5c56b86a6523"
+        },
+        {
+          "upstream_path": "skills/offensive-osint/references/helpers-and-automation.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/offensive-osint/references/helpers-and-automation.md",
+          "blob_sha1": "5f839b92bedb1888353f7519049bb3cd357df9f5"
+        },
+        {
+          "upstream_path": "skills/offensive-osint/references/identity-fabric.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/offensive-osint/references/identity-fabric.md",
+          "blob_sha1": "1253933e144b3035cbce607758301ee13203d7a7"
+        },
+        {
+          "upstream_path": "skills/offensive-osint/references/people-osint.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/offensive-osint/references/people-osint.md",
+          "blob_sha1": "1c3d46c3098ede6157c12447d8bc731ef1851d6c"
+        },
+        {
+          "upstream_path": "skills/offensive-osint/references/probes-and-wordlists.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/offensive-osint/references/probes-and-wordlists.md",
+          "blob_sha1": "7f1072db97a87edfe66219a120b2ddadf9f4c0c0"
+        },
+        {
+          "upstream_path": "skills/offensive-osint/references/recon-stack.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/offensive-osint/references/recon-stack.md",
+          "blob_sha1": "29dfefcedcbb77899ce5953a264be4900e1bbe86"
+        },
+        {
+          "upstream_path": "skills/offensive-osint/references/recon-techniques.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/offensive-osint/references/recon-techniques.md",
+          "blob_sha1": "f9e101ca18f105f64afda3369945878af315f4df"
+        },
+        {
+          "upstream_path": "skills/offensive-osint/references/saas-public-surfaces.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/offensive-osint/references/saas-public-surfaces.md",
+          "blob_sha1": "35ea64153d2bdb689c38276ffb545385b451f7a5"
+        },
+        {
+          "upstream_path": "skills/offensive-osint/references/secret-patterns.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/offensive-osint/references/secret-patterns.md",
+          "blob_sha1": "e1816017bc35bf07bce047ed1e828ca9b5522324"
+        },
+        {
+          "upstream_path": "skills/offensive-osint/references/secret-validators.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/offensive-osint/references/secret-validators.md",
+          "blob_sha1": "94eab9c38125b2afe05bed602ec41a36c12995cd"
+        },
+        {
+          "upstream_path": "skills/offensive-osint/references/sector-notes.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/offensive-osint/references/sector-notes.md",
+          "blob_sha1": "42c280bc2901228ee471b1bb6c96c322d19f4897"
+        },
+        {
+          "upstream_path": "skills/offensive-osint/references/severity-matrix.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/offensive-osint/references/severity-matrix.md",
+          "blob_sha1": "5896ede4ecafe82080a187fae00db3f43eca4baf"
+        },
+        {
+          "upstream_path": "skills/offensive-osint/references/specialized-osint.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/offensive-osint/references/specialized-osint.md",
+          "blob_sha1": "8b7a37efb36bd5d11ec6181a60de10ce4d1a9812"
+        },
+        {
+          "upstream_path": "skills/offensive-osint/references/tooling-install.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/offensive-osint/references/tooling-install.md",
+          "blob_sha1": "5d6ab6e6b3efbe1653f0abfb9c2ab87aee27e534"
+        },
+        {
+          "upstream_path": "skills/offensive-osint/scripts/assets/FONT-LICENSE.txt",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/offensive-osint/scripts/assets/FONT-LICENSE.txt",
+          "blob_sha1": "cffc602e8c43a51e281e276c1f135971c5aa82b1"
+        },
+        {
+          "upstream_path": "skills/offensive-osint/scripts/dashboard.py",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/offensive-osint/scripts/dashboard.py",
+          "blob_sha1": "72f896f1b2584133d80096baa3ad2cd32dfd4bc3"
+        },
+        {
+          "upstream_path": "skills/offensive-osint/scripts/h1_reference.py",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/offensive-osint/scripts/h1_reference.py",
+          "blob_sha1": "be8597ae9592b42890c07f4a6a30ddede49e7c28"
+        },
+        {
+          "upstream_path": "skills/offensive-osint/scripts/secret_scan.py",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/offensive-osint/scripts/secret_scan.py",
+          "blob_sha1": "a71984b0aac75c05a51fc3e092327cec55c586c8"
+        },
+        {
+          "upstream_path": "skills/okta-attack/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/okta-attack/SKILL.md",
+          "blob_sha1": "dac368d62c0290fea24ea0aa5e1c11520e969fef"
+        },
+        {
+          "upstream_path": "skills/osint-methodology/README.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/osint-methodology/README.md",
+          "blob_sha1": "6889298623997e8eebc112b32dc92ae594b335b8"
+        },
+        {
+          "upstream_path": "skills/osint-methodology/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/osint-methodology/SKILL.md",
+          "blob_sha1": "d82010bf88178cc32bd1e2bfa76816bea979e283"
+        },
+        {
+          "upstream_path": "skills/recon-scope-triage/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/recon-scope-triage/SKILL.md",
+          "blob_sha1": "324a69a34a74102277298cec7519d31bcdccd7ba"
+        },
+        {
+          "upstream_path": "skills/redteam-mindset/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/redteam-mindset/SKILL.md",
+          "blob_sha1": "e7c666320f82051d4a76b2f983978c85a6e2a7af"
+        },
+        {
+          "upstream_path": "skills/redteam-report-template/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/redteam-report-template/SKILL.md",
+          "blob_sha1": "7116a08a363d27a847c42332695d46b064b3195b"
+        },
+        {
+          "upstream_path": "skills/regression-hunting/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/regression-hunting/SKILL.md",
+          "blob_sha1": "63ab05b772ffb4837d4b8d39957d0f24563248bc"
+        },
+        {
+          "upstream_path": "skills/report-writing/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/report-writing/SKILL.md",
+          "blob_sha1": "56f67855e539a85f26a77a69698519de46ff9cdb"
+        },
+        {
+          "upstream_path": "skills/security-arsenal/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/security-arsenal/SKILL.md",
+          "blob_sha1": "805e05e60a4b145f09ef6429800c270198fe4c02"
+        },
+        {
+          "upstream_path": "skills/supply-chain-attack-recon/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/supply-chain-attack-recon/SKILL.md",
+          "blob_sha1": "d3cda33c9ce32bee7b63d3baaa56690ffe10fc59"
+        },
+        {
+          "upstream_path": "skills/triage-validation/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/triage-validation/SKILL.md",
+          "blob_sha1": "7ec650e141bf37c66d09404be6da91673b4bdc4c"
+        },
+        {
+          "upstream_path": "skills/vmware-vcenter-attack/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/vmware-vcenter-attack/SKILL.md",
+          "blob_sha1": "1f354ca12360870a9754356d76bbac2437765d87"
+        },
+        {
+          "upstream_path": "skills/web2-recon/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/web2-recon/SKILL.md",
+          "blob_sha1": "942917c4b08c22a51710bb0be9eb868e1403bf96"
+        },
+        {
+          "upstream_path": "skills/web3-audit/SKILL.md",
+          "vendor_path": "vendor/upstream/elementalsouls__Claude-BugHunter/skills/web3-audit/SKILL.md",
+          "blob_sha1": "aafc5f968b3484fa93645e3f18cd0dc864d93d61"
+        }
+      ]
     },
     {
       "id": 40,
@@ -11570,7 +12957,7 @@
         }
       ],
       "transpiler_output_hash": "sha256:5f072aa7eaa50fa38e74428d2e808b91ec0fd3ae45cc60dd8aaa4d83738d2a95",
-      "last_verified_at": "2026-12-12T09:22:28+00:00",
+      "last_verified_at": "2026-12-13T02:34:53+00:00",
       "source_files": [
         {
           "upstream_path": "docs/benchmarks.md",
@@ -11631,6 +13018,1199 @@
           "upstream_path": "hooks/package.json",
           "vendor_path": "vendor/upstream/JayPokale__Chisle/hooks/package.json",
           "blob_sha1": "b731bd61b9cefea28f38a00e57c8cb9a3866bd84"
+        }
+      ],
+      "baseline_sha": "904811c85e1a34b466af3daf7dc97e536fbb41b1"
+    },
+    {
+      "id": 42,
+      "repo": "Egonex-AI/Understand-Anything",
+      "sha": "0d4ee57b5a517e674684ed7a14e027924878b1c2",
+      "baseline_sha": "0d4ee57b5a517e674684ed7a14e027924878b1c2",
+      "vendored_at": "2026-12-13",
+      "license": "MIT",
+      "status": "vendored",
+      "skip_reason": null,
+      "files": [
+        {
+          "upstream_path": "docs/incremental/source-evidence-audit.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/docs/incremental/source-evidence-audit.md",
+          "blob_sha1": "11948226cded0803ce46ca2efa6418a274244b1e"
+        },
+        {
+          "upstream_path": "docs/incremental/symbol-loss-validation.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/docs/incremental/symbol-loss-validation.md",
+          "blob_sha1": "0cbfe959cac0633ffb6a8fc814833c9137efc321"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/agents/architecture-analyzer.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/agents/architecture-analyzer.md",
+          "blob_sha1": "d6201a10185779ca925ac4c286f9736a4126a2a2"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/agents/article-analyzer.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/agents/article-analyzer.md",
+          "blob_sha1": "6b928e3dabb51b6a4f969903dee2bb8eefa28475"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/agents/assemble-reviewer.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/agents/assemble-reviewer.md",
+          "blob_sha1": "8768d1c8e3744bc9a43bdf5460d6fa5b5e7b7229"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/agents/code-lesson-writer.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/agents/code-lesson-writer.md",
+          "blob_sha1": "2e17d252648d642accd3cc076c6f250795e3f844"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/agents/container-namer.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/agents/container-namer.md",
+          "blob_sha1": "36312a21b4a4c7dc44df6afa56af99d817047fef"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/agents/design-analyzer.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/agents/design-analyzer.md",
+          "blob_sha1": "7b0ac5474c2014221d5127127aad38e905208abd"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/agents/domain-analyzer.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/agents/domain-analyzer.md",
+          "blob_sha1": "c1e6934257d6b72ccf2baae7e92aa1c89f3a1943"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/agents/file-analyzer.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/agents/file-analyzer.md",
+          "blob_sha1": "be8d13766dd10954b75f0b452b8ec0a036d38573"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/agents/graph-reviewer.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/agents/graph-reviewer.md",
+          "blob_sha1": "ea57e3e44a5a31f3f8533be1657fb97d2b892716"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/agents/knowledge-graph-guide.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/agents/knowledge-graph-guide.md",
+          "blob_sha1": "8ed3927e2a2a6365c93c043cf5866ff9668bce93"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/agents/project-scanner.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/agents/project-scanner.md",
+          "blob_sha1": "69d6b62aefd9de9184c839ca9441ba37236de36b"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/agents/tour-builder.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/agents/tour-builder.md",
+          "blob_sha1": "c953ef0c667fcc8c7c5f5ab877c78b7535c94478"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/hooks/auto-update-prompt.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/hooks/auto-update-prompt.md",
+          "blob_sha1": "58d195f1c8d2fd8f38aaea589564bd4aa091e944"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/hooks/hooks.json",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/hooks/hooks.json",
+          "blob_sha1": "6ee8e8aafc31f4cfc20ae6806297a4704e4af63c"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/SKILL.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/SKILL.md",
+          "blob_sha1": "ed1a411db07fb864f4bb0cf69452b6f4a9362e4a"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/frameworks/django.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/frameworks/django.md",
+          "blob_sha1": "db4ea84197b13d5427ddff1866c7dd4f5ee1fd75"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/frameworks/express.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/frameworks/express.md",
+          "blob_sha1": "29703541f46554ab0f56e836f125b81d4ddf5481"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/frameworks/fastapi.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/frameworks/fastapi.md",
+          "blob_sha1": "79431a2668ff24796e88970a1e8f7ae4adc0f533"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/frameworks/flask.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/frameworks/flask.md",
+          "blob_sha1": "b1df89f0a641fc3e143f2ce96bc927dff1a6899e"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/frameworks/gin.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/frameworks/gin.md",
+          "blob_sha1": "494c27d041822be5d1cfb068862bcd8a920ad354"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/frameworks/nextjs.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/frameworks/nextjs.md",
+          "blob_sha1": "6b9a93ca94a1701e2403f662249bd67d003dd676"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/frameworks/rails.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/frameworks/rails.md",
+          "blob_sha1": "570ef10ca7ebc1256ac1334f00765f4952daa7cd"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/frameworks/react.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/frameworks/react.md",
+          "blob_sha1": "d36eb3968c151ec092806afb9b36115332edae6e"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/frameworks/spring.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/frameworks/spring.md",
+          "blob_sha1": "0c5bac4c91d9ac203031aab4d116502975ed24fb"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/frameworks/vue.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/frameworks/vue.md",
+          "blob_sha1": "fdd34191299444117d9df288692074aab995cdc8"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/cpp.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/cpp.md",
+          "blob_sha1": "7fae512b4831b14568e27c32a04047c21434ffff"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/csharp.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/csharp.md",
+          "blob_sha1": "f31f0ebe169b8abb7bc71c0b5f34deb2bb3753e3"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/css.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/css.md",
+          "blob_sha1": "7bdb8f90d65168217d03ccfefa11f2b8113b2137"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/dockerfile.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/dockerfile.md",
+          "blob_sha1": "1bca3a9f0642d6afa64d2ada329a487c2df1f646"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/go.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/go.md",
+          "blob_sha1": "82c043f6364f432e78b5cb358724fa37a5d0cb12"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/graphql.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/graphql.md",
+          "blob_sha1": "c32631c5beae6b4e53ce3126c42968173c389b3d"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/html.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/html.md",
+          "blob_sha1": "c87ff39771a8609b39209c05adb28a57c77ac43b"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/java.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/java.md",
+          "blob_sha1": "8912c6a048f1ab76afe27f5917c9f893b3af8bce"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/javascript.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/javascript.md",
+          "blob_sha1": "d522ebcaa84f5b9859f7480bed6176241a36f2eb"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/json.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/json.md",
+          "blob_sha1": "a2e9342858026d621d7382a6043ab82480059f64"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/kotlin.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/kotlin.md",
+          "blob_sha1": "a665c8c803a219bf42f0f482efd4c9a94b4f1570"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/markdown.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/markdown.md",
+          "blob_sha1": "0fbc2f62fa08d4685d7a7aefa5c9edac86d99f28"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/php.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/php.md",
+          "blob_sha1": "3db0262170c65906d7f5e707dde16ef6eb1b762a"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/protobuf.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/protobuf.md",
+          "blob_sha1": "2a89cb62c293563f6a57b680be7475985ab61e7c"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/python.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/python.md",
+          "blob_sha1": "c73f16f19ef2df6c784caea0bdc64ef142e8e1d3"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/ruby.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/ruby.md",
+          "blob_sha1": "e2ef43740eae0768f5522fbc2387fdc3d8558075"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/rust.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/rust.md",
+          "blob_sha1": "532b99cfebd5b157bf84ead88a488c8144612652"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/scala.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/scala.md",
+          "blob_sha1": "8b5ee23f30f9283ba2521e9c2dd4345aa09b4724"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/shell.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/shell.md",
+          "blob_sha1": "3829b60244887adebfab9cfafe1d736a7e5196ae"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/sql.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/sql.md",
+          "blob_sha1": "b012f1ac76a87e299b28e5e0c99ee6314cf6fa6d"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/swift.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/swift.md",
+          "blob_sha1": "0e2c97a787246c12e9da18d149aed918c5c0e9b8"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/terraform.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/terraform.md",
+          "blob_sha1": "f01fe5d9f928052640c5350431711a06b5ee76be"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/typescript.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/typescript.md",
+          "blob_sha1": "5d84c13333b60bc4e35aab624b033c93ca2ba572"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/yaml.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/yaml.md",
+          "blob_sha1": "27f9f564da5e5805f4a6246b5d88c9075f4473ac"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/locales/en.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/locales/en.md",
+          "blob_sha1": "f254e5a6dcc7048ff4165d5d53b9cb5a7fd7ce8a"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/locales/ja.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/locales/ja.md",
+          "blob_sha1": "30eac60129543d3aa51b32b47b23194b490a7267"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/locales/ko.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/locales/ko.md",
+          "blob_sha1": "34d1736d977d8e2ae5747fa278be834060e19a07"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/locales/ru.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/locales/ru.md",
+          "blob_sha1": "1e34b6d3c0763b9badc1a6469273161c331af516"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/locales/vi.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/locales/vi.md",
+          "blob_sha1": "a77f787497c58cac2b6262781fc8a0c9558eeecc"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/locales/zh-TW.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/locales/zh-TW.md",
+          "blob_sha1": "65e220a2eaf0f5e138837408056ce7f33791cabb"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/locales/zh.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/locales/zh.md",
+          "blob_sha1": "ef02b5b7a09e2510fd6b2717460774bdbfbbace2"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/merge-batch-graphs.py",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/merge-batch-graphs.py",
+          "blob_sha1": "2a65c96eeba77722f5bf34f38203a4f308d6d0e2"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/merge-subdomain-graphs.py",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/merge-subdomain-graphs.py",
+          "blob_sha1": "7e53c628cae20c9c5f551f4ee1d9d18809b72426"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand-chat/SKILL.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand-chat/SKILL.md",
+          "blob_sha1": "e12e917605ff1e78de5717acc6a9031a0e815ce3"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand-dashboard/SKILL.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand-dashboard/SKILL.md",
+          "blob_sha1": "3f6bf5da1faec4fcddbe80e3bb38e77c1956196a"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand-diff/SKILL.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand-diff/SKILL.md",
+          "blob_sha1": "13880f31b183f03cace421f0c6fb1d1a66f4be0e"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand-domain/SKILL.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand-domain/SKILL.md",
+          "blob_sha1": "0e07c14b2368aace24d98a1c6db1efa67cd45d4e"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand-domain/extract-domain-context.py",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand-domain/extract-domain-context.py",
+          "blob_sha1": "89a503e398bf31ddeca2d98b5c7e44ba226dd2c1"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand-explain/SKILL.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand-explain/SKILL.md",
+          "blob_sha1": "540481fa255fb83511cb634443ea5331ed80033b"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand-figma/SKILL.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand-figma/SKILL.md",
+          "blob_sha1": "4f375c71b43d91b4ab9c942a98fc63582501654b"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand-knowledge/SKILL.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand-knowledge/SKILL.md",
+          "blob_sha1": "6a667012490e4b06c40f9fe1335b2c4cdb2cbb37"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand-knowledge/merge-knowledge-graph.py",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand-knowledge/merge-knowledge-graph.py",
+          "blob_sha1": "6e3f142acc3ad4abce35222d7b45e1f505bc73b9"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand-knowledge/parse-knowledge-base.py",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand-knowledge/parse-knowledge-base.py",
+          "blob_sha1": "cd16868960a7f7353d216444eb81e7ce29e2e7b0"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand-onboard/SKILL.md",
+          "local_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand-onboard/SKILL.md",
+          "blob_sha1": "58c6e1e2341fa312df90193de316c6c5c12ad6a2"
+        }
+      ],
+      "transpiler_output_hash": "sha256:1912fabc836d9eb017826549ed7c36210d1f677b89a7091626b85a69940f2466",
+      "last_verified_at": "2026-12-13T02:34:53+00:00",
+      "source_files": [
+        {
+          "upstream_path": "docs/incremental/source-evidence-audit.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/docs/incremental/source-evidence-audit.md",
+          "blob_sha1": "11948226cded0803ce46ca2efa6418a274244b1e"
+        },
+        {
+          "upstream_path": "docs/incremental/symbol-loss-validation.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/docs/incremental/symbol-loss-validation.md",
+          "blob_sha1": "0cbfe959cac0633ffb6a8fc814833c9137efc321"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/agents/architecture-analyzer.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/agents/architecture-analyzer.md",
+          "blob_sha1": "d6201a10185779ca925ac4c286f9736a4126a2a2"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/agents/article-analyzer.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/agents/article-analyzer.md",
+          "blob_sha1": "6b928e3dabb51b6a4f969903dee2bb8eefa28475"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/agents/assemble-reviewer.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/agents/assemble-reviewer.md",
+          "blob_sha1": "8768d1c8e3744bc9a43bdf5460d6fa5b5e7b7229"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/agents/code-lesson-writer.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/agents/code-lesson-writer.md",
+          "blob_sha1": "2e17d252648d642accd3cc076c6f250795e3f844"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/agents/container-namer.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/agents/container-namer.md",
+          "blob_sha1": "36312a21b4a4c7dc44df6afa56af99d817047fef"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/agents/design-analyzer.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/agents/design-analyzer.md",
+          "blob_sha1": "7b0ac5474c2014221d5127127aad38e905208abd"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/agents/domain-analyzer.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/agents/domain-analyzer.md",
+          "blob_sha1": "c1e6934257d6b72ccf2baae7e92aa1c89f3a1943"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/agents/file-analyzer.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/agents/file-analyzer.md",
+          "blob_sha1": "be8d13766dd10954b75f0b452b8ec0a036d38573"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/agents/graph-reviewer.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/agents/graph-reviewer.md",
+          "blob_sha1": "ea57e3e44a5a31f3f8533be1657fb97d2b892716"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/agents/knowledge-graph-guide.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/agents/knowledge-graph-guide.md",
+          "blob_sha1": "8ed3927e2a2a6365c93c043cf5866ff9668bce93"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/agents/project-scanner.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/agents/project-scanner.md",
+          "blob_sha1": "69d6b62aefd9de9184c839ca9441ba37236de36b"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/agents/tour-builder.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/agents/tour-builder.md",
+          "blob_sha1": "c953ef0c667fcc8c7c5f5ab877c78b7535c94478"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/hooks/auto-update-prompt.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/hooks/auto-update-prompt.md",
+          "blob_sha1": "58d195f1c8d2fd8f38aaea589564bd4aa091e944"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/hooks/hooks.json",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/hooks/hooks.json",
+          "blob_sha1": "6ee8e8aafc31f4cfc20ae6806297a4704e4af63c"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/SKILL.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/SKILL.md",
+          "blob_sha1": "ed1a411db07fb864f4bb0cf69452b6f4a9362e4a"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/frameworks/django.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/frameworks/django.md",
+          "blob_sha1": "db4ea84197b13d5427ddff1866c7dd4f5ee1fd75"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/frameworks/express.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/frameworks/express.md",
+          "blob_sha1": "29703541f46554ab0f56e836f125b81d4ddf5481"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/frameworks/fastapi.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/frameworks/fastapi.md",
+          "blob_sha1": "79431a2668ff24796e88970a1e8f7ae4adc0f533"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/frameworks/flask.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/frameworks/flask.md",
+          "blob_sha1": "b1df89f0a641fc3e143f2ce96bc927dff1a6899e"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/frameworks/gin.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/frameworks/gin.md",
+          "blob_sha1": "494c27d041822be5d1cfb068862bcd8a920ad354"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/frameworks/nextjs.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/frameworks/nextjs.md",
+          "blob_sha1": "6b9a93ca94a1701e2403f662249bd67d003dd676"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/frameworks/rails.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/frameworks/rails.md",
+          "blob_sha1": "570ef10ca7ebc1256ac1334f00765f4952daa7cd"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/frameworks/react.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/frameworks/react.md",
+          "blob_sha1": "d36eb3968c151ec092806afb9b36115332edae6e"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/frameworks/spring.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/frameworks/spring.md",
+          "blob_sha1": "0c5bac4c91d9ac203031aab4d116502975ed24fb"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/frameworks/vue.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/frameworks/vue.md",
+          "blob_sha1": "fdd34191299444117d9df288692074aab995cdc8"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/cpp.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/cpp.md",
+          "blob_sha1": "7fae512b4831b14568e27c32a04047c21434ffff"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/csharp.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/csharp.md",
+          "blob_sha1": "f31f0ebe169b8abb7bc71c0b5f34deb2bb3753e3"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/css.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/css.md",
+          "blob_sha1": "7bdb8f90d65168217d03ccfefa11f2b8113b2137"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/dockerfile.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/dockerfile.md",
+          "blob_sha1": "1bca3a9f0642d6afa64d2ada329a487c2df1f646"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/go.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/go.md",
+          "blob_sha1": "82c043f6364f432e78b5cb358724fa37a5d0cb12"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/graphql.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/graphql.md",
+          "blob_sha1": "c32631c5beae6b4e53ce3126c42968173c389b3d"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/html.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/html.md",
+          "blob_sha1": "c87ff39771a8609b39209c05adb28a57c77ac43b"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/java.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/java.md",
+          "blob_sha1": "8912c6a048f1ab76afe27f5917c9f893b3af8bce"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/javascript.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/javascript.md",
+          "blob_sha1": "d522ebcaa84f5b9859f7480bed6176241a36f2eb"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/json.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/json.md",
+          "blob_sha1": "a2e9342858026d621d7382a6043ab82480059f64"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/kotlin.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/kotlin.md",
+          "blob_sha1": "a665c8c803a219bf42f0f482efd4c9a94b4f1570"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/markdown.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/markdown.md",
+          "blob_sha1": "0fbc2f62fa08d4685d7a7aefa5c9edac86d99f28"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/php.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/php.md",
+          "blob_sha1": "3db0262170c65906d7f5e707dde16ef6eb1b762a"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/protobuf.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/protobuf.md",
+          "blob_sha1": "2a89cb62c293563f6a57b680be7475985ab61e7c"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/python.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/python.md",
+          "blob_sha1": "c73f16f19ef2df6c784caea0bdc64ef142e8e1d3"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/ruby.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/ruby.md",
+          "blob_sha1": "e2ef43740eae0768f5522fbc2387fdc3d8558075"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/rust.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/rust.md",
+          "blob_sha1": "532b99cfebd5b157bf84ead88a488c8144612652"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/scala.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/scala.md",
+          "blob_sha1": "8b5ee23f30f9283ba2521e9c2dd4345aa09b4724"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/shell.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/shell.md",
+          "blob_sha1": "3829b60244887adebfab9cfafe1d736a7e5196ae"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/sql.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/sql.md",
+          "blob_sha1": "b012f1ac76a87e299b28e5e0c99ee6314cf6fa6d"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/swift.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/swift.md",
+          "blob_sha1": "0e2c97a787246c12e9da18d149aed918c5c0e9b8"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/terraform.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/terraform.md",
+          "blob_sha1": "f01fe5d9f928052640c5350431711a06b5ee76be"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/typescript.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/typescript.md",
+          "blob_sha1": "5d84c13333b60bc4e35aab624b033c93ca2ba572"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/languages/yaml.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/languages/yaml.md",
+          "blob_sha1": "27f9f564da5e5805f4a6246b5d88c9075f4473ac"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/locales/en.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/locales/en.md",
+          "blob_sha1": "f254e5a6dcc7048ff4165d5d53b9cb5a7fd7ce8a"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/locales/ja.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/locales/ja.md",
+          "blob_sha1": "30eac60129543d3aa51b32b47b23194b490a7267"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/locales/ko.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/locales/ko.md",
+          "blob_sha1": "34d1736d977d8e2ae5747fa278be834060e19a07"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/locales/ru.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/locales/ru.md",
+          "blob_sha1": "1e34b6d3c0763b9badc1a6469273161c331af516"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/locales/vi.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/locales/vi.md",
+          "blob_sha1": "a77f787497c58cac2b6262781fc8a0c9558eeecc"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/locales/zh-TW.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/locales/zh-TW.md",
+          "blob_sha1": "65e220a2eaf0f5e138837408056ce7f33791cabb"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/locales/zh.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/locales/zh.md",
+          "blob_sha1": "ef02b5b7a09e2510fd6b2717460774bdbfbbace2"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/merge-batch-graphs.py",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/merge-batch-graphs.py",
+          "blob_sha1": "2a65c96eeba77722f5bf34f38203a4f308d6d0e2"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand/merge-subdomain-graphs.py",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand/merge-subdomain-graphs.py",
+          "blob_sha1": "7e53c628cae20c9c5f551f4ee1d9d18809b72426"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand-chat/SKILL.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand-chat/SKILL.md",
+          "blob_sha1": "e12e917605ff1e78de5717acc6a9031a0e815ce3"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand-dashboard/SKILL.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand-dashboard/SKILL.md",
+          "blob_sha1": "3f6bf5da1faec4fcddbe80e3bb38e77c1956196a"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand-diff/SKILL.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand-diff/SKILL.md",
+          "blob_sha1": "13880f31b183f03cace421f0c6fb1d1a66f4be0e"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand-domain/SKILL.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand-domain/SKILL.md",
+          "blob_sha1": "0e07c14b2368aace24d98a1c6db1efa67cd45d4e"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand-domain/extract-domain-context.py",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand-domain/extract-domain-context.py",
+          "blob_sha1": "89a503e398bf31ddeca2d98b5c7e44ba226dd2c1"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand-explain/SKILL.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand-explain/SKILL.md",
+          "blob_sha1": "540481fa255fb83511cb634443ea5331ed80033b"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand-figma/SKILL.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand-figma/SKILL.md",
+          "blob_sha1": "4f375c71b43d91b4ab9c942a98fc63582501654b"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand-knowledge/SKILL.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand-knowledge/SKILL.md",
+          "blob_sha1": "6a667012490e4b06c40f9fe1335b2c4cdb2cbb37"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand-knowledge/merge-knowledge-graph.py",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand-knowledge/merge-knowledge-graph.py",
+          "blob_sha1": "6e3f142acc3ad4abce35222d7b45e1f505bc73b9"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand-knowledge/parse-knowledge-base.py",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand-knowledge/parse-knowledge-base.py",
+          "blob_sha1": "cd16868960a7f7353d216444eb81e7ce29e2e7b0"
+        },
+        {
+          "upstream_path": "understand-anything-plugin/skills/understand-onboard/SKILL.md",
+          "vendor_path": "vendor/upstream/Egonex-AI__Understand-Anything/understand-anything-plugin/skills/understand-onboard/SKILL.md",
+          "blob_sha1": "58c6e1e2341fa312df90193de316c6c5c12ad6a2"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "repo": "cloudflare/security-audit-skill",
+      "sha": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6",
+      "baseline_sha": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6",
+      "vendored_at": "2026-12-13",
+      "license": "MIT",
+      "status": "vendored",
+      "skip_reason": null,
+      "files": [
+        {
+          "upstream_path": "skills/security-audit/AI-AND-LLM.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/AI-AND-LLM.md",
+          "blob_sha1": "a2071c3d5e528454ad62490367a880aa56777aa1"
+        },
+        {
+          "upstream_path": "skills/security-audit/ATTACK-CLASSES.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/ATTACK-CLASSES.md",
+          "blob_sha1": "b8365cddcb3e85e38daed0310f86a4f3c428e708"
+        },
+        {
+          "upstream_path": "skills/security-audit/CLIENT-SIDE.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/CLIENT-SIDE.md",
+          "blob_sha1": "5c0a3db8e274bad9e4d05bee281969a4fd07c109"
+        },
+        {
+          "upstream_path": "skills/security-audit/CLOUD-AND-DEPLOYMENT.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/CLOUD-AND-DEPLOYMENT.md",
+          "blob_sha1": "5e58e68079a952b7d7bdf880263715ebbc6ff5fc"
+        },
+        {
+          "upstream_path": "skills/security-audit/DATA-ISOLATION-AND-LIFECYCLE.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/DATA-ISOLATION-AND-LIFECYCLE.md",
+          "blob_sha1": "acf89b2209c60f5151e51317752324dca4c35448"
+        },
+        {
+          "upstream_path": "skills/security-audit/DELEGATION.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/DELEGATION.md",
+          "blob_sha1": "8b311a8faed6c6d6fd304c9058594d0c3e4b0065"
+        },
+        {
+          "upstream_path": "skills/security-audit/DESKTOP-MOBILE-AND-LOCAL-IPC.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/DESKTOP-MOBILE-AND-LOCAL-IPC.md",
+          "blob_sha1": "da75ef881826ba4eb773d1b1e0b7a9ae0cc53a51"
+        },
+        {
+          "upstream_path": "skills/security-audit/DIFF-REVIEW.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/DIFF-REVIEW.md",
+          "blob_sha1": "54063fe6b53703f4a9c97ae6f1bf452929107c82"
+        },
+        {
+          "upstream_path": "skills/security-audit/FRAMEWORK-DEFAULTS.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/FRAMEWORK-DEFAULTS.md",
+          "blob_sha1": "710804694181627f90fd89abe32693cdb8e18f71"
+        },
+        {
+          "upstream_path": "skills/security-audit/HUNTING.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/HUNTING.md",
+          "blob_sha1": "ac5df6b2ce207f9f6cf782a0b6ee140ed51e3a7f"
+        },
+        {
+          "upstream_path": "skills/security-audit/MEMORY-SAFETY-AND-BINARY.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/MEMORY-SAFETY-AND-BINARY.md",
+          "blob_sha1": "ded747153a1dab0fadb269af4e1032dc584253c8"
+        },
+        {
+          "upstream_path": "skills/security-audit/ORG-CONTEXT-TEMPLATE.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/ORG-CONTEXT-TEMPLATE.md",
+          "blob_sha1": "76cb9806155fff46a3ef621dac458e0ce36d251d"
+        },
+        {
+          "upstream_path": "skills/security-audit/PROTOCOLS-RPC-AND-MESSAGING.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/PROTOCOLS-RPC-AND-MESSAGING.md",
+          "blob_sha1": "c635e466a5b942284638c1526feefdd640b70e37"
+        },
+        {
+          "upstream_path": "skills/security-audit/RECONNAISSANCE.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/RECONNAISSANCE.md",
+          "blob_sha1": "dd40b27d3c1a18185070ee8068724c88001ba971"
+        },
+        {
+          "upstream_path": "skills/security-audit/RESOURCE-EXHAUSTION-AND-AVAILABILITY.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/RESOURCE-EXHAUSTION-AND-AVAILABILITY.md",
+          "blob_sha1": "0e151553a7b014dde9e87a9daac17a2a60294a55"
+        },
+        {
+          "upstream_path": "skills/security-audit/SKILL.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/SKILL.md",
+          "blob_sha1": "89cb93dab31ea15a87e178056bfc1885b59272b6"
+        },
+        {
+          "upstream_path": "skills/security-audit/SUPPLY-CHAIN-AND-RELEASE.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/SUPPLY-CHAIN-AND-RELEASE.md",
+          "blob_sha1": "b58abcb65668809637029ef1a8ba35d3028dd8c8"
+        },
+        {
+          "upstream_path": "skills/security-audit/THREAT-MODEL.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/THREAT-MODEL.md",
+          "blob_sha1": "7fe18099e4c3c1210958973c26b0605f0033df57"
+        },
+        {
+          "upstream_path": "skills/security-audit/UNIT-REVIEW.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/UNIT-REVIEW.md",
+          "blob_sha1": "5fff948a96a65de7ff6e670a13af71afc48490a8"
+        },
+        {
+          "upstream_path": "skills/security-audit/VALIDATION-AND-REPORTING.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/VALIDATION-AND-REPORTING.md",
+          "blob_sha1": "b692059e179e2c25408d0904aea2b3a9227caa4b"
+        },
+        {
+          "upstream_path": "skills/security-audit/WEB-PROTOCOL-AND-AUTH.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/WEB-PROTOCOL-AND-AUTH.md",
+          "blob_sha1": "2353a21f056890d307534475a2279657c09895db"
+        },
+        {
+          "upstream_path": "skills/security-audit/delegate/omp-audit-reader.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/delegate/omp-audit-reader.md",
+          "blob_sha1": "f40e3f4a109ab887b33a6af233a7af3ecd0b5b13"
+        },
+        {
+          "upstream_path": "skills/security-audit/delegate/omp-source.py",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/delegate/omp-source.py",
+          "blob_sha1": "5622cd21b8a549e26293d8057dde9d86da07cde0"
+        },
+        {
+          "upstream_path": "skills/security-audit/delegate/omp-source.test.py",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/delegate/omp-source.test.py",
+          "blob_sha1": "3100455b9912968497b376cc8698225a30387710"
+        },
+        {
+          "upstream_path": "skills/security-audit/diff-review/examples/github-actions.yml",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/diff-review/examples/github-actions.yml",
+          "blob_sha1": "18cfdb8023410994ba46e33427618431e91be4b0"
+        },
+        {
+          "upstream_path": "skills/security-audit/diff-review/examples/gitlab-ci.yml",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/diff-review/examples/gitlab-ci.yml",
+          "blob_sha1": "7287e0db162e2de33238b24288862cd57e5dbf56"
+        },
+        {
+          "upstream_path": "skills/security-audit/diff-review/instructions.host.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/diff-review/instructions.host.md",
+          "blob_sha1": "a1e9fcae45e922f80fb04d90d3d69fa3f13bf79d"
+        },
+        {
+          "upstream_path": "skills/security-audit/diff-review/instructions.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/diff-review/instructions.md",
+          "blob_sha1": "93a283c490eb90b443e0502e7639a2c7e1c1493d"
+        },
+        {
+          "upstream_path": "skills/security-audit/diff-review/review-schema.json",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/diff-review/review-schema.json",
+          "blob_sha1": "dc87d01040046e85d4b0adfe54ed4106d3998ea2"
+        },
+        {
+          "upstream_path": "skills/security-audit/diff-review/verify.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/diff-review/verify.md",
+          "blob_sha1": "c37e6c0f69bfd394187b8978eac3d34fb5bf967e"
+        },
+        {
+          "upstream_path": "skills/security-audit/prompt-parts.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/prompt-parts.md",
+          "blob_sha1": "37cb02a919bc4dc65e16fa04b253e9dc81a2ebd9"
+        },
+        {
+          "upstream_path": "skills/security-audit/report-schema.json",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/report-schema.json",
+          "blob_sha1": "55815a3687a45fff63d8ebf20068611bd6ad6d9a"
+        },
+        {
+          "upstream_path": "skills/security-audit/unit-review/candidate-rules.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/unit-review/candidate-rules.md",
+          "blob_sha1": "72e1b8835d9a19a8f1f662e25159b90411a4f54e"
+        },
+        {
+          "upstream_path": "skills/security-audit/unit-review/chain.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/unit-review/chain.md",
+          "blob_sha1": "689bf4310cdbda003ac4ec6429cecac5ee487566"
+        },
+        {
+          "upstream_path": "skills/security-audit/unit-review/cross-unit.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/unit-review/cross-unit.md",
+          "blob_sha1": "c56833a76c97d7cf275dcef0fe6567457ce82a61"
+        },
+        {
+          "upstream_path": "skills/security-audit/unit-review/dep-parser.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/unit-review/dep-parser.md",
+          "blob_sha1": "e3277558afd6df1c7aafe4094d651911fede55e8"
+        },
+        {
+          "upstream_path": "skills/security-audit/unit-review/entry-group.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/unit-review/entry-group.md",
+          "blob_sha1": "c42683df239a17e26744601cb8f159160a7bcea8"
+        },
+        {
+          "upstream_path": "skills/security-audit/unit-review/entry-inventory.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/unit-review/entry-inventory.md",
+          "blob_sha1": "6d90e1536215be995f740d2f8b55e2fb6b95045d"
+        },
+        {
+          "upstream_path": "skills/security-audit/unit-review/examples/github-actions.yml",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/unit-review/examples/github-actions.yml",
+          "blob_sha1": "6c81fb5b572c00a82c1aff85b91f9d5244f6a8ce"
+        },
+        {
+          "upstream_path": "skills/security-audit/unit-review/examples/gitlab-ci.yml",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/unit-review/examples/gitlab-ci.yml",
+          "blob_sha1": "a19231f31d6b241772a19d2645555083111d8e23"
+        },
+        {
+          "upstream_path": "skills/security-audit/unit-review/instructions.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/unit-review/instructions.md",
+          "blob_sha1": "eb7de6cfd3b1148800d7d430ff46eb786f20879a"
+        },
+        {
+          "upstream_path": "skills/security-audit/unit-review/lifecycle-flow.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/unit-review/lifecycle-flow.md",
+          "blob_sha1": "07a198d2b91a3ad28e77cc34906d72a7fe09f7f7"
+        },
+        {
+          "upstream_path": "skills/security-audit/unit-review/lifecycle-inventory.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/unit-review/lifecycle-inventory.md",
+          "blob_sha1": "845588c157fc259b521bbef89e9213e133dd4a33"
+        },
+        {
+          "upstream_path": "skills/security-audit/unit-review/variant.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/unit-review/variant.md",
+          "blob_sha1": "559f9743ac78296ef6fa52b4d39377b9423c32b4"
+        },
+        {
+          "upstream_path": "skills/security-audit/unit-review/verify.md",
+          "local_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/unit-review/verify.md",
+          "blob_sha1": "46d3657fa4e5e2e7174362bb829a7fcd3dd77104"
+        }
+      ],
+      "transpiler_output_hash": "sha256:b6c9f749b08f1107efaf21db354dfe33c5054a335aeeb95dd2b8c122429c8757",
+      "last_verified_at": "2026-12-13T02:34:53+00:00",
+      "source_files": [
+        {
+          "upstream_path": "skills/security-audit/AI-AND-LLM.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/AI-AND-LLM.md",
+          "blob_sha1": "a2071c3d5e528454ad62490367a880aa56777aa1"
+        },
+        {
+          "upstream_path": "skills/security-audit/ATTACK-CLASSES.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/ATTACK-CLASSES.md",
+          "blob_sha1": "b8365cddcb3e85e38daed0310f86a4f3c428e708"
+        },
+        {
+          "upstream_path": "skills/security-audit/CLIENT-SIDE.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/CLIENT-SIDE.md",
+          "blob_sha1": "5c0a3db8e274bad9e4d05bee281969a4fd07c109"
+        },
+        {
+          "upstream_path": "skills/security-audit/CLOUD-AND-DEPLOYMENT.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/CLOUD-AND-DEPLOYMENT.md",
+          "blob_sha1": "5e58e68079a952b7d7bdf880263715ebbc6ff5fc"
+        },
+        {
+          "upstream_path": "skills/security-audit/DATA-ISOLATION-AND-LIFECYCLE.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/DATA-ISOLATION-AND-LIFECYCLE.md",
+          "blob_sha1": "acf89b2209c60f5151e51317752324dca4c35448"
+        },
+        {
+          "upstream_path": "skills/security-audit/DELEGATION.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/DELEGATION.md",
+          "blob_sha1": "8b311a8faed6c6d6fd304c9058594d0c3e4b0065"
+        },
+        {
+          "upstream_path": "skills/security-audit/DESKTOP-MOBILE-AND-LOCAL-IPC.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/DESKTOP-MOBILE-AND-LOCAL-IPC.md",
+          "blob_sha1": "da75ef881826ba4eb773d1b1e0b7a9ae0cc53a51"
+        },
+        {
+          "upstream_path": "skills/security-audit/DIFF-REVIEW.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/DIFF-REVIEW.md",
+          "blob_sha1": "54063fe6b53703f4a9c97ae6f1bf452929107c82"
+        },
+        {
+          "upstream_path": "skills/security-audit/FRAMEWORK-DEFAULTS.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/FRAMEWORK-DEFAULTS.md",
+          "blob_sha1": "710804694181627f90fd89abe32693cdb8e18f71"
+        },
+        {
+          "upstream_path": "skills/security-audit/HUNTING.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/HUNTING.md",
+          "blob_sha1": "ac5df6b2ce207f9f6cf782a0b6ee140ed51e3a7f"
+        },
+        {
+          "upstream_path": "skills/security-audit/MEMORY-SAFETY-AND-BINARY.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/MEMORY-SAFETY-AND-BINARY.md",
+          "blob_sha1": "ded747153a1dab0fadb269af4e1032dc584253c8"
+        },
+        {
+          "upstream_path": "skills/security-audit/ORG-CONTEXT-TEMPLATE.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/ORG-CONTEXT-TEMPLATE.md",
+          "blob_sha1": "76cb9806155fff46a3ef621dac458e0ce36d251d"
+        },
+        {
+          "upstream_path": "skills/security-audit/PROTOCOLS-RPC-AND-MESSAGING.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/PROTOCOLS-RPC-AND-MESSAGING.md",
+          "blob_sha1": "c635e466a5b942284638c1526feefdd640b70e37"
+        },
+        {
+          "upstream_path": "skills/security-audit/RECONNAISSANCE.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/RECONNAISSANCE.md",
+          "blob_sha1": "dd40b27d3c1a18185070ee8068724c88001ba971"
+        },
+        {
+          "upstream_path": "skills/security-audit/RESOURCE-EXHAUSTION-AND-AVAILABILITY.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/RESOURCE-EXHAUSTION-AND-AVAILABILITY.md",
+          "blob_sha1": "0e151553a7b014dde9e87a9daac17a2a60294a55"
+        },
+        {
+          "upstream_path": "skills/security-audit/SKILL.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/SKILL.md",
+          "blob_sha1": "89cb93dab31ea15a87e178056bfc1885b59272b6"
+        },
+        {
+          "upstream_path": "skills/security-audit/SUPPLY-CHAIN-AND-RELEASE.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/SUPPLY-CHAIN-AND-RELEASE.md",
+          "blob_sha1": "b58abcb65668809637029ef1a8ba35d3028dd8c8"
+        },
+        {
+          "upstream_path": "skills/security-audit/THREAT-MODEL.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/THREAT-MODEL.md",
+          "blob_sha1": "7fe18099e4c3c1210958973c26b0605f0033df57"
+        },
+        {
+          "upstream_path": "skills/security-audit/UNIT-REVIEW.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/UNIT-REVIEW.md",
+          "blob_sha1": "5fff948a96a65de7ff6e670a13af71afc48490a8"
+        },
+        {
+          "upstream_path": "skills/security-audit/VALIDATION-AND-REPORTING.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/VALIDATION-AND-REPORTING.md",
+          "blob_sha1": "b692059e179e2c25408d0904aea2b3a9227caa4b"
+        },
+        {
+          "upstream_path": "skills/security-audit/WEB-PROTOCOL-AND-AUTH.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/WEB-PROTOCOL-AND-AUTH.md",
+          "blob_sha1": "2353a21f056890d307534475a2279657c09895db"
+        },
+        {
+          "upstream_path": "skills/security-audit/delegate/omp-audit-reader.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/delegate/omp-audit-reader.md",
+          "blob_sha1": "f40e3f4a109ab887b33a6af233a7af3ecd0b5b13"
+        },
+        {
+          "upstream_path": "skills/security-audit/delegate/omp-source.py",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/delegate/omp-source.py",
+          "blob_sha1": "5622cd21b8a549e26293d8057dde9d86da07cde0"
+        },
+        {
+          "upstream_path": "skills/security-audit/delegate/omp-source.test.py",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/delegate/omp-source.test.py",
+          "blob_sha1": "3100455b9912968497b376cc8698225a30387710"
+        },
+        {
+          "upstream_path": "skills/security-audit/diff-review/examples/github-actions.yml",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/diff-review/examples/github-actions.yml",
+          "blob_sha1": "18cfdb8023410994ba46e33427618431e91be4b0"
+        },
+        {
+          "upstream_path": "skills/security-audit/diff-review/examples/gitlab-ci.yml",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/diff-review/examples/gitlab-ci.yml",
+          "blob_sha1": "7287e0db162e2de33238b24288862cd57e5dbf56"
+        },
+        {
+          "upstream_path": "skills/security-audit/diff-review/instructions.host.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/diff-review/instructions.host.md",
+          "blob_sha1": "a1e9fcae45e922f80fb04d90d3d69fa3f13bf79d"
+        },
+        {
+          "upstream_path": "skills/security-audit/diff-review/instructions.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/diff-review/instructions.md",
+          "blob_sha1": "93a283c490eb90b443e0502e7639a2c7e1c1493d"
+        },
+        {
+          "upstream_path": "skills/security-audit/diff-review/review-schema.json",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/diff-review/review-schema.json",
+          "blob_sha1": "dc87d01040046e85d4b0adfe54ed4106d3998ea2"
+        },
+        {
+          "upstream_path": "skills/security-audit/diff-review/verify.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/diff-review/verify.md",
+          "blob_sha1": "c37e6c0f69bfd394187b8978eac3d34fb5bf967e"
+        },
+        {
+          "upstream_path": "skills/security-audit/prompt-parts.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/prompt-parts.md",
+          "blob_sha1": "37cb02a919bc4dc65e16fa04b253e9dc81a2ebd9"
+        },
+        {
+          "upstream_path": "skills/security-audit/report-schema.json",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/report-schema.json",
+          "blob_sha1": "55815a3687a45fff63d8ebf20068611bd6ad6d9a"
+        },
+        {
+          "upstream_path": "skills/security-audit/unit-review/candidate-rules.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/unit-review/candidate-rules.md",
+          "blob_sha1": "72e1b8835d9a19a8f1f662e25159b90411a4f54e"
+        },
+        {
+          "upstream_path": "skills/security-audit/unit-review/chain.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/unit-review/chain.md",
+          "blob_sha1": "689bf4310cdbda003ac4ec6429cecac5ee487566"
+        },
+        {
+          "upstream_path": "skills/security-audit/unit-review/cross-unit.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/unit-review/cross-unit.md",
+          "blob_sha1": "c56833a76c97d7cf275dcef0fe6567457ce82a61"
+        },
+        {
+          "upstream_path": "skills/security-audit/unit-review/dep-parser.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/unit-review/dep-parser.md",
+          "blob_sha1": "e3277558afd6df1c7aafe4094d651911fede55e8"
+        },
+        {
+          "upstream_path": "skills/security-audit/unit-review/entry-group.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/unit-review/entry-group.md",
+          "blob_sha1": "c42683df239a17e26744601cb8f159160a7bcea8"
+        },
+        {
+          "upstream_path": "skills/security-audit/unit-review/entry-inventory.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/unit-review/entry-inventory.md",
+          "blob_sha1": "6d90e1536215be995f740d2f8b55e2fb6b95045d"
+        },
+        {
+          "upstream_path": "skills/security-audit/unit-review/examples/github-actions.yml",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/unit-review/examples/github-actions.yml",
+          "blob_sha1": "6c81fb5b572c00a82c1aff85b91f9d5244f6a8ce"
+        },
+        {
+          "upstream_path": "skills/security-audit/unit-review/examples/gitlab-ci.yml",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/unit-review/examples/gitlab-ci.yml",
+          "blob_sha1": "a19231f31d6b241772a19d2645555083111d8e23"
+        },
+        {
+          "upstream_path": "skills/security-audit/unit-review/instructions.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/unit-review/instructions.md",
+          "blob_sha1": "eb7de6cfd3b1148800d7d430ff46eb786f20879a"
+        },
+        {
+          "upstream_path": "skills/security-audit/unit-review/lifecycle-flow.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/unit-review/lifecycle-flow.md",
+          "blob_sha1": "07a198d2b91a3ad28e77cc34906d72a7fe09f7f7"
+        },
+        {
+          "upstream_path": "skills/security-audit/unit-review/lifecycle-inventory.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/unit-review/lifecycle-inventory.md",
+          "blob_sha1": "845588c157fc259b521bbef89e9213e133dd4a33"
+        },
+        {
+          "upstream_path": "skills/security-audit/unit-review/variant.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/unit-review/variant.md",
+          "blob_sha1": "559f9743ac78296ef6fa52b4d39377b9423c32b4"
+        },
+        {
+          "upstream_path": "skills/security-audit/unit-review/verify.md",
+          "vendor_path": "vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/unit-review/verify.md",
+          "blob_sha1": "46d3657fa4e5e2e7174362bb829a7fcd3dd77104"
         }
       ]
     }

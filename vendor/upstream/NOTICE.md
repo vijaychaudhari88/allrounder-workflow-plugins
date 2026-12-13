@@ -82,9 +82,14 @@ Vendored upstream sources under `vendor/upstream/` (audit snapshot, not distribu
 - Source: https://github.com/caramaschiHG/awesome-ai-agents-2026
 - Snapshot: `781b695139b8dfa231c0db5fd9cba02ccd518e84`
 
+## multica-ai/andrej-karpathy-skills (Unknown)
+- Source: https://github.com/multica-ai/andrej-karpathy-skills
+- Snapshot: `2c606141936f1eeef17fa3043a72095b4765b9c2`
+- License override: user-approved 2026-12-13: no LICENSE file upstream; author declares MIT in SKILL.md/plugin.json
+
 ## DeadInternetStudios/100x-engineer-skill (MIT)
 - Source: https://github.com/DeadInternetStudios/100x-engineer-skill
-- Snapshot: `37253f20248752de446cf009d52378998713f2bf`
+- Snapshot: `db57003588b2dd3804b77534eeb21252738b9e93`
 
 ## ayghri/i-have-adhd (MIT)
 - Source: https://github.com/ayghri/i-have-adhd
@@ -101,3 +106,11 @@ Vendored upstream sources under `vendor/upstream/` (audit snapshot, not distribu
 ## JayPokale/Chisle (MIT)
 - Source: https://github.com/JayPokale/Chisle
 - Snapshot: `904811c85e1a34b466af3daf7dc97e536fbb41b1`
+
+## Egonex-AI/Understand-Anything (MIT)
+- Source: https://github.com/Egonex-AI/Understand-Anything
+- Snapshot: `0d4ee57b5a517e674684ed7a14e027924878b1c2`
+
+## cloudflare/security-audit-skill (MIT)
+- Source: https://github.com/cloudflare/security-audit-skill
+- Snapshot: `b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6`

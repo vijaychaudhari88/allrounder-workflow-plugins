@@ -3,11 +3,11 @@
   "version": "2.0.0",
   "repository": "https://github.com/vijaychaudhari88/allrounder-workflow-plugins",
   "raw_base_url": "https://raw.githubusercontent.com/vijaychaudhari88/allrounder-workflow-plugins/main",
-  "file_count": 157,
+  "file_count": 159,
   "files": {
     "skills/allrounder-p1-substrate/SKILL.md": {
-      "sha256": "b0cb5b76bf1abac2d626ae55c9da620daa07747ff4f14c25b6b352ee6b7b3653",
-      "size": 2696
+      "sha256": "6e6b5233c6432d61e49bdcd4e1257b34929d5856ff038259b0913ac417deb72e",
+      "size": 3466
     },
     "skills/allrounder-p2-triage/SKILL.md": {
       "sha256": "f4f67dc971b255fc06f5107adbce2638f9f2f6ce3c613b62c70a8cba31b76ab4",
@@ -22,20 +22,24 @@
       "size": 3323
     },
     "skills/allrounder-p4-architect/SKILL.md": {
-      "sha256": "de19800be681923676ee38ae3733665f976a6f9360c63457e11d2dec0a023164",
-      "size": 2357
+      "sha256": "13dd8df36c6a1e566294b05d934110db8f26a70a5df4d637f558fe06815086a7",
+      "size": 2683
     },
     "skills/allrounder-p5-execute/SKILL.md": {
-      "sha256": "de7e2454758007938290f1ca2a07547ed6b6f58703b69be20661c017e096cd29",
-      "size": 2746
+      "sha256": "e1ce4757bc8aeea32022326f11f1a36432256752c72bfdc97236627e03ee3114",
+      "size": 2964
+    },
+    "skills/allrounder-p5-execute/references/behavioral-examples.md": {
+      "sha256": "d1f10b240cbb9f5fbec4e85936137c9096e69fa1b350f69e89363224bc86bc0a",
+      "size": 4488
     },
     "skills/allrounder-p6-verify/SKILL.md": {
-      "sha256": "3df59a3840fd78e5c78476475ab2eb13367653a72d7147b10190540c45edbbab",
-      "size": 2803
+      "sha256": "a8df8ca25d9a31925c098d78bb0a51d38b50de16d3dba495854eadc0321500f0",
+      "size": 3173
     },
     "skills/allrounder-p7-review/SKILL.md": {
-      "sha256": "5cb8c2c8c894a38efbe895bba2e4a994e53bd52a1bf4fe901c233a3c226bc1e8",
-      "size": 2974
+      "sha256": "f842344f185fc86e4510eceb8e945648ae6338603477ce6139e52ed715c214b9",
+      "size": 3490
     },
     "skills/allrounder-p7-review/references/rtl-checklist.md": {
       "sha256": "da392540eaca35da5baca7a22074a86868a1b5ce99267d9cf015b57e819651a5",
@@ -46,12 +50,16 @@
       "size": 2468
     },
     "skills/allrounder-p8-security/SKILL.md": {
-      "sha256": "580150584f10c11168dd70233aecd492a684bbdecb0fe5a731e2bd74bd59eae2",
-      "size": 2726
+      "sha256": "5db64e8a639feee1f3baf1c6be8f9dcb39ba6f4bf6b469a84ca7fe59de733675",
+      "size": 3244
     },
     "skills/allrounder-p8-security/references/appsec-audit-checklist.md": {
       "sha256": "518b787c4baa31003636da605ac7dac71decb96b82191c6e4c75310e31a95c25",
       "size": 3972
+    },
+    "skills/allrounder-p8-security/references/security-audit-workflows.md": {
+      "sha256": "a7c26975243fd917f59f77f50701e2699417326c71976d8766aa68c8f3694b35",
+      "size": 8272
     },
     "skills/allrounder-p9-release/SKILL.md": {
       "sha256": "a0e5694a00bd207bf1796a69127ec2e066795fc3ef76e14b9339d687a244c2b3",
@@ -90,8 +98,8 @@
       "size": 13381
     },
     "skills/allrounder-workflow/bin/allrounder.py": {
-      "sha256": "0fcbd01889c154be28454a8c407dc992be24043965fa8d211eacd7ff6ec835ab",
-      "size": 102448
+      "sha256": "01d66f4858e54fce9c62bb2499ba55ea93d2b5d2e75af36ac21a908f46371997",
+      "size": 103018
     },
     "skills/allrounder-workflow/bin/upstream_watch.py": {
       "sha256": "181e4f16a029b48f976156df66a51364051bcbb6c654ef73366610a6804f5f65",
@@ -626,8 +634,8 @@
       "size": 1243
     },
     "skills/allrounder-workflow/upstream-sources.json": {
-      "sha256": "89c0ff04719a68e60a377f66bb81c01124d10f9b94f800a5457d159f0cd58bbd",
-      "size": 37414
+      "sha256": "7b58562c18603bc5704cbeb17809bf85df6fa5352ca735963baaf51ae6aaf37a",
+      "size": 39684
     },
     "skills/token-economy/SKILL.md": {
       "sha256": "8dfa5d496bd6689cec14488be95be8ec7411536f2759806a6664aaaa54bae389",

@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[3]
 SCRIPT = ROOT / "scripts" / "adoption_check.py"
@@ -65,7 +66,7 @@ def build_fixture(root: Path) -> dict:
         "schema_version": "1.0.0",
         "sources": [
             {
-                "id": 1, "repo": "owner/repo", "sha": source_sha, "license": "MIT",
+                "id": 1, "repo": "owner/repo", "sha": source_sha, "baseline_sha": source_sha, "license": "MIT",
                 "status": "vendored", "skip_reason": None,
                 "files": [{"upstream_path": "SKILL.md", "local_path": SOURCE_FILE,
                            "blob_sha1": adoption_check.git_blob_sha1(payload)}],
@@ -129,12 +130,18 @@ class AdoptionCheckTests(unittest.TestCase):
         manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
         self.assertIn("SKIP_REASON_MISSING", self.codes())
 
-    def test_non_allowlisted_vendored_license_rejected(self) -> None:
+    def test_non_allowlisted_vendored_license_reported(self) -> None:
         manifest_path = self.root / adoption_check.MANIFEST
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         manifest["sources"][0]["license"] = "GPL-3.0"
         manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
-        self.assertIn("LICENSE_NOT_ALLOWED", self.codes())
+        # Gate disabled (default): visible NOTE, not an error
+        levels = {f["level"] for f in adoption_check.collect(self.root) if f["code"] == "LICENSE_NOT_ALLOWED"}
+        self.assertEqual(levels, {"NOTE"})
+        # Gate enforced: hard error
+        with mock.patch.object(adoption_check, "LICENSE_GATE_ENFORCED", True):
+            levels = {f["level"] for f in adoption_check.collect(self.root) if f["code"] == "LICENSE_NOT_ALLOWED"}
+        self.assertEqual(levels, {"ERROR"})
 
     def test_missing_local_file_detected(self) -> None:
         (self.root / "skills/allrounder-p3-spec/SKILL.md").unlink()
@@ -145,12 +152,63 @@ class AdoptionCheckTests(unittest.TestCase):
         path.write_text("# skill\n", encoding="utf-8")
         self.assertIn("ATTRIBUTION_MISSING", self.codes())
 
-    def test_strict_promotes_stale_snapshot_warning(self) -> None:
+    def test_state_matches_baseline_no_finding(self) -> None:
+        # R == S == B: consistent, nothing emitted
+        self.assertNotIn("SNAPSHOT_AHEAD_OF_BASELINE", self.codes())
+        self.assertNotIn("SNAPSHOT_BEHIND_BASELINE", self.codes())
+        self.assertNotIn("SNAPSHOT_MISMATCH", self.codes())
+
+    def test_state_behind_baseline_warn(self) -> None:
+        # S == B, R != B: registry advanced since snapshot -> WARN
+        manifest_path = self.root / adoption_check.MANIFEST
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["sources"][0]["sha"] = "a" * 40  # matches baseline
+        manifest["sources"][0]["baseline_sha"] = "a" * 40
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        registry_path = adoption_check.REGISTRIES[0]
+        registry = json.loads((self.root / registry_path).read_text(encoding="utf-8"))
+        registry["sources"][0]["last_seen_sha"] = "c" * 40  # advanced baseline
+        for rel in adoption_check.REGISTRIES:
+            (self.root / rel).write_text(json.dumps(registry), encoding="utf-8")
+        self.assertIn("SNAPSHOT_BEHIND_BASELINE", self.codes())
+
+    def test_state_ahead_of_baseline_error(self) -> None:
+        # R == B, S != B: snapshot newer than baseline -> ERROR
         manifest_path = self.root / adoption_check.MANIFEST
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         manifest["sources"][0]["sha"] = "d" * 40
+        manifest["sources"][0]["baseline_sha"] = "a" * 40
         manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
-        self.assertIn("SNAPSHOT_STALE", self.codes())
+        self.assertIn("SNAPSHOT_AHEAD_OF_BASELINE", self.codes())
+
+    def test_state_mismatch_error(self) -> None:
+        # all three differ -> ERROR
+        manifest_path = self.root / adoption_check.MANIFEST
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["sources"][0]["sha"] = "d" * 40
+        manifest["sources"][0]["baseline_sha"] = "c" * 40
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        self.assertIn("SNAPSHOT_MISMATCH", self.codes())
+
+    def test_strict_exits_one_on_error(self) -> None:
+        # An ERROR state fails both plain and strict runs; a WARN state fails
+        # only under --strict.
+        manifest_path = self.root / adoption_check.MANIFEST
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["sources"][0]["sha"] = "d" * 40
+        manifest["sources"][0]["baseline_sha"] = "a" * 40
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        self.assertEqual(adoption_check.main(["--root", str(self.root), "--strict"]), 1)
+
+        # WARN-only state: plain run passes, strict run fails.
+        manifest["sources"][0]["sha"] = "a" * 40
+        manifest["sources"][0]["baseline_sha"] = "a" * 40
+        registry_path = adoption_check.REGISTRIES[0]
+        registry = json.loads((self.root / registry_path).read_text(encoding="utf-8"))
+        registry["sources"][0]["last_seen_sha"] = "c" * 40
+        for rel in adoption_check.REGISTRIES:
+            (self.root / rel).write_text(json.dumps(registry), encoding="utf-8")
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
         self.assertEqual(adoption_check.main(["--root", str(self.root)]), 0)
         self.assertEqual(adoption_check.main(["--root", str(self.root), "--strict"]), 1)
 

@@ -24,6 +24,7 @@ Use this modular skill before finalizing or committing any task (`check-careful`
 3. **Defensive AppSec Audit & 7-Question Validation Gate (`/allrounder-appsec`):**
    - For changes touching auth, endpoints, parsers, file/URL handling, CI/CD workflows, or cloud IAM, load [references/appsec-audit-checklist.md](references/appsec-audit-checklist.md).
    - Validate every candidate finding through the **7-Question Validation Gate** (exact `file:line`, untrusted reachability, missing mitigation, boundary crossed, realistic preconditions, concrete impact, in-scope) and scrub PII/tokens from evidence before saving receipts.
+   - Choose audit depth with the workflow matrix (diff review → unit review → cross-unit/lifecycle/dependency passes), record findings under the three-verdict contract (`confirmed` / `needs_validation` / `rejected`), and apply the sandbox execution rules; threat-model draft and baseline modes: [references/security-audit-workflows.md](references/security-audit-workflows.md).
 4. **Ignore Boundaries:** Confirm large/reference dirs, `**/graphify-out/`, raw `graph.json`, and `_extract/` remain excluded by `.gitignore` and `.ignore`.
 
 ## Exit Gate
@@ -32,6 +33,7 @@ Use this modular skill before finalizing or committing any task (`check-careful`
 ## Sources and References (Vendor Provenance)
 - `security-and-hardening` — `vendor/upstream/addyosmani__agent-skills/skills/security-and-hardening/SKILL.md`
 - `accessibility-engineering` — `vendor/upstream/addyosmani__agent-skills/skills/accessibility-engineering/SKILL.md`
+- Security audit workflows & validation discipline — `vendor/upstream/cloudflare__security-audit-skill/skills/security-audit/SKILL.md`
 
 ## User Narration & Commands
 Report security/secret/ignore/gate status cleanly (with redacted evidence), list useful commands (`/allrounder-appsec` defensive AppSec + 7-Question Gate audit, `/allrounder-constraints` validate boundary rules, `/allrounder-p8` re-run security & workspace gates), and state **`Next ->`** Phase 9 (`/allrounder-p9`).

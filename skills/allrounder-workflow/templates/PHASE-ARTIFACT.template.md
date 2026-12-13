@@ -7,7 +7,7 @@
 | 1 | <criterion description> | PASS | real | <path or command output> |
 | 2 | <criterion description> | FAIL | real | <path or command output> |
 | 3 | <criterion description> | N/A | n/a | <reason> |
-(Result ∈ PASS | FAIL | N/A; Oracle ∈ real | dom-fallback | static | n/a)
+(Result ∈ PASS | PARTIAL | FAIL | N/A; Oracle ∈ real | dom-fallback | static | n/a)
 ## Evidence
 <links to logs, screenshots, test outputs, or command outputs that support the exit criteria>
 ## Findings

@@ -82,8 +82,8 @@
       "size": 2075
     },
     "skills/allrounder-setup/scripts/init-project.py": {
-      "sha256": "12e9fc517c74632c36b56afe21dadf7909c323d95ff6d51d5b1f1cfbadf4dae1",
-      "size": 27772
+      "sha256": "487365170e434f818284e95780fb89fd726dbd82dc457a130b5370ee770ef84f",
+      "size": 28393
     },
     "skills/allrounder-setup/scripts/install-allrounder.py": {
       "sha256": "0ab1b4783497ce0b992b367bd1a9c0269c1afa34623002012a14b7966a6c28c4",
@@ -94,12 +94,12 @@
       "size": 19975
     },
     "skills/allrounder-workflow/SKILL.md": {
-      "sha256": "68fede39015b4b21119f46fcf66deb5688c97b3b01d24b5cc927c6a94d899ff5",
-      "size": 13381
+      "sha256": "d862679f3dc5c042bc44b98d75a659765e60183811fcfc3ef0e0b43e8fae76e1",
+      "size": 13583
     },
     "skills/allrounder-workflow/bin/allrounder.py": {
-      "sha256": "01d66f4858e54fce9c62bb2499ba55ea93d2b5d2e75af36ac21a908f46371997",
-      "size": 103018
+      "sha256": "62e620be5ed4a50fa85f2046c357f22a4e5b45451b190cdaeff9fecc18400d17",
+      "size": 106475
     },
     "skills/allrounder-workflow/bin/upstream_watch.py": {
       "sha256": "181e4f16a029b48f976156df66a51364051bcbb6c654ef73366610a6804f5f65",
@@ -610,16 +610,16 @@
       "size": 2031
     },
     "skills/allrounder-workflow/templates/AGENTS.template.md": {
-      "sha256": "b1a9401f512026e7874e561ed7cbc3c1bfbdf2ced61748b5b3ff5e5fe6127771",
-      "size": 2584
+      "sha256": "577f44930ab1eefb2d41c6c8431cd7b1d39c3e14416602b6da4f211b61e86d06",
+      "size": 2521
     },
     "skills/allrounder-workflow/templates/CONTEXT_LEDGER.template.md": {
       "sha256": "6554d7ac793549d423f621966f5936bafe300881225f52c7361f5171a34198e1",
       "size": 1594
     },
     "skills/allrounder-workflow/templates/PHASE-ARTIFACT.template.md": {
-      "sha256": "e856a96b26e240067297298c3e02bb95e0aef1e8d34e7d29591ae7dca7e801cd",
-      "size": 2130
+      "sha256": "048525b7839cfdfb281ae6a40f814fec64b4aac58df5dfed94fad14f6b1d57c5",
+      "size": 2140
     },
     "skills/allrounder-workflow/templates/SPEC-DELTA.template.md": {
       "sha256": "7d7af2ed24226c154fbd4afa625b4603975a002c370668eaa22327ceb2afd90d",

@@ -815,6 +815,15 @@ class TestVendorUpstreamSnapshot(unittest.TestCase):
             self.assertEqual(fake["status"], "vendored")
             self.assertEqual(fake["license"], "None")
 
+    def test_owner_repo_dirname_matches_vendor_upstream(self) -> None:
+        if not VENDOR_SCRIPT.is_file():
+            self.skipTest("vendor_upstream.py is not part of this distribution")
+        mod = vendor_upstream_module()
+        import allrounder
+
+        for repo in ("owner/name", "name", "owner/re name!", "é", "owner/naïve", ""):
+            self.assertEqual(allrounder._owner_repo_dirname(repo), mod._owner_repo_dirname(repo), repo)
+
     def test_selection_excludes_binaries_lockfiles_tests_and_oversize(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

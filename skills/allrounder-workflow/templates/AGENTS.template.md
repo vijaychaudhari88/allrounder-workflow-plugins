@@ -19,10 +19,10 @@ Project summary in 1–2 sentences (stack, runtime, primary target profile).
 - Local personal overrides go in git-ignored `CLAUDE.local.md` or `AGENTS.local.md`.
 
 ## Contract References (Normative)
-- **Ledger Contract:** `skills/allrounder-workflow/SKILL.md` §7.1 — Orchestrator owns `CONTEXT_LEDGER.md`; phase agents emit `Ledger delta` in artifacts.
-- **Artifact Schema:** `skills/allrounder-workflow/templates/PHASE-ARTIFACT.template.md` — Status, Round, Exit criteria (with Oracle), Findings (Severity/Disposition), Accepted risks, Ledger delta, Next-phase inputs.
-- **Capability Probe:** `skills/allrounder-workflow/SKILL.md` §7.3 — P1 runs `allrounder.py doctor --json`, writes `workflow-run/P1-capabilities.md`. Phases use only available tools.
-- **Non-Interactive Contract:** `skills/allrounder-workflow/SKILL.md` §7.4 — Subagents emit `DECISIONS NEEDED` block, write `workflow-run/P<N>-state.json`, exit 3.
+- **Ledger Contract:** `{{ALLROUNDER_DOC}}` §7.1 — Orchestrator owns `CONTEXT_LEDGER.md`; phase agents emit `Ledger delta` in artifacts.
+- **Artifact Schema:** `{{ALLROUNDER_TEMPLATES}}/PHASE-ARTIFACT.template.md` — Status, Round, Exit criteria (with Oracle), Findings (Severity/Disposition), Accepted risks, Ledger delta, Next-phase inputs.
+- **Capability Probe:** `{{ALLROUNDER_DOC}}` §7.3 — P1 runs `allrounder.py doctor --json`, writes `workflow-run/P1-capabilities.md`. Phases use only available tools.
+- **Non-Interactive Contract:** `{{ALLROUNDER_DOC}}` §7.4 — Subagents emit `DECISIONS NEEDED` block, write `workflow-run/P<N>-state.json`, exit 3.
 
 ## Artifact Directory Convention
 - **Mandated:** `workflow-run/` (added to `.gitignore`, local-only).

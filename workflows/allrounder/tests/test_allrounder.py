@@ -35,23 +35,48 @@ class TestAllrounderDefectFixes(unittest.TestCase):
             self.assertIn("ROOT_INVALID", out["failure_codes"])
             self.assertIn("not a directory", "\n".join(out["errors"]))
 
+    def test_cli_help_works_in_installed_layout(self) -> None:
+        """The CLI must not depend on scripts/vendor_upstream.py being present."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            bin_dir = root / ".opencode" / "skills" / "allrounder-workflow" / "bin"
+            bin_dir.mkdir(parents=True)
+            src_bin = Path(IMPL.__file__).resolve().parent
+            for name in ("allrounder.py", "upstream_watch.py"):
+                shutil.copy2(src_bin / name, bin_dir / name)
+            res = subprocess.run(
+                [sys.executable, str(bin_dir / "allrounder.py"), "--help"],
+                cwd=root,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(res.returncode, 0, res.stderr[-800:])
+
     def test_scaffold_substitutes_agents_template_vars(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp) / "proj"
             allrounder.run_scaffold(dest, lane=0, target="script")
             text = (dest / "AGENTS.md").read_text(encoding="utf-8")
+            self.assertNotIn("{{SKILLS_ROOT}}", text)
             self.assertNotIn("{{ALLROUNDER_CLI}}", text)
             self.assertNotIn("{{ALLROUNDER_DOC}}", text)
-            self.assertIn("skills/allrounder-workflow/bin/allrounder.py", text)
-            self.assertIn("skills/allrounder-workflow/SKILL.md", text)
+            env_root = "${ALLROUNDER_SKILLS:?set to the installed skills dir}"
+            self.assertIn(f"{env_root}/allrounder-workflow/bin/allrounder.py", text)
+            self.assertIn(f"{env_root}/allrounder-workflow/SKILL.md", text)
 
             installed = Path(tmp) / "installed"
-            fake_wf = installed / ".opencode" / "skills" / "allrounder-workflow"
-            with mock.patch.object(IMPL, "WORKFLOW_ROOT", fake_wf):
+            fake_skills = installed / ".opencode" / "skills"
+            with mock.patch.object(IMPL, "INVOKED_SKILLS_DIR", fake_skills):
                 allrounder.run_scaffold(installed, lane=0, target="script")
             installed_text = (installed / "AGENTS.md").read_text(encoding="utf-8")
             self.assertIn(".opencode/skills/allrounder-workflow/bin/allrounder.py", installed_text)
             self.assertIn(".opencode/skills/allrounder-workflow/SKILL.md", installed_text)
+
+            with mock.patch.object(IMPL, "INVOKED_SKILLS_DIR", dest):
+                allrounder.run_scaffold(dest, lane=0, target="script", force=True)
+            dot_text = (dest / "AGENTS.md").read_text(encoding="utf-8")
+            self.assertIn("allrounder-workflow/bin/allrounder.py", dot_text)
+            self.assertNotIn("./allrounder-workflow", dot_text)
 
     def test_lane0_non_git_skips_overflow_with_warning(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -651,6 +676,201 @@ class TestAllrounderScaffoldAndGate(unittest.TestCase):
             self.assertNotIn("supersecret", red)
 
 
+class TestArtifactNaming(unittest.TestCase):
+    """Canonical artifact resolution for check-gate --artifact (#7)."""
+
+    FIXTURES = ROOT / "tests" / "fixtures"
+    REPO = ROOT.parent.parent
+
+    def _write(self, root: Path, name: str, content: str) -> None:
+        (root / "workflow-run").mkdir(exist_ok=True)
+        (root / "workflow-run" / name).write_text(content, encoding="utf-8")
+
+    def test_auxiliary_artifact_not_validated(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._write(root, "P1-substrate.md", (self.FIXTURES / "P1-substrate.md").read_text(encoding="utf-8"))
+            self._write(root, "P1-capabilities.md", "not a phase artifact")
+            out = allrounder.run_check_gate(root, artifact=True, phase="P1")
+            artifact_errors = [e for e in out["errors"] if "P1-" in e]
+            self.assertEqual(artifact_errors, [])
+
+    def test_auxiliary_only_reports_missing_canonical(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._write(root, "P1-capabilities.md", "not a phase artifact")
+            out = allrounder.run_check_gate(root, artifact=True, phase="P1")
+            joined = "\n".join(out["errors"])
+            self.assertIn("ARTIFACT_MISSING", out["failure_codes"])
+            self.assertIn("expected workflow-run/P1-substrate.md", joined)
+            self.assertIn("found auxiliary: P1-capabilities.md", joined)
+
+    def test_invalid_phase_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out = allrounder.run_check_gate(Path(tmp), artifact=True, phase="P10")
+            self.assertIn("ARTIFACT_INVALID", out["failure_codes"])
+
+    def test_all_phase_mode_accepts_subset(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ("P1-substrate.md", "P5-execute.md"):
+                self._write(root, name, (self.FIXTURES / name).read_text(encoding="utf-8"))
+            out = allrounder.run_check_gate(root, artifact=True)
+            self.assertNotIn("ARTIFACT_MISSING", out["failure_codes"])
+
+    def test_documented_artifact_names_are_canonical_or_auxiliary(self) -> None:
+        import re
+
+        skill_md = self.REPO / "skills" / "allrounder-workflow" / "SKILL.md"
+        templates = self.REPO / "skills" / "allrounder-workflow" / "templates"
+        if not skill_md.is_file():
+            self.skipTest("allrounder-workflow skill not present in this distribution")
+        slugs = {f"P{item['id']}": item["slug"] for item in allrounder.PHASES}
+        auxiliary = {"capabilities.md", "state.json", "tickets.json"}
+        pattern = re.compile(r"workflow-run/(P\d+)-([A-Za-z0-9_-]+)(\.md|\.json)")
+        offenders = []
+        for doc in [skill_md, *sorted(templates.glob("*.template.md"))]:
+            for i, line in enumerate(doc.read_text(encoding="utf-8").splitlines(), 1):
+                for match in pattern.finditer(line):
+                    phase, tail, ext = match.groups()
+                    name = f"{tail}{ext}"
+                    canonical = f"{slugs.get(phase)}.md"
+                    if ext == ".md" and name != canonical and name not in auxiliary:
+                        offenders.append(f"{doc.name}:{i}: {match.group(0)}")
+                    elif ext != ".md" and name not in auxiliary:
+                        offenders.append(f"{doc.name}:{i}: {match.group(0)}")
+        self.assertEqual(offenders, [])
+
+
+class TestPartialResultPolicy(unittest.TestCase):
+    """PARTIAL Result handling in check-gate --artifact (#12)."""
+
+    def _artifact(self, rows: list[str], *, status: str = "PASS", risk: bool = True) -> str:
+        risk_row = "| AR1 | fallback oracle | test | 2026-12-31 |" if risk else ""
+        return (
+            "# P6 · Verify\n"
+            f"- Status: {status}\n"
+            "- Round: 1/5\n"
+            "## Exit criteria\n"
+            "| # | Criterion | Result | Oracle | Evidence |\n"
+            "|---|---|---|---|---|\n"
+            + "\n".join(rows) + "\n\n"
+            "## Evidence\n- command output\n"
+            "## Findings\n"
+            "| ID | Severity | File:line | Issue | Disposition | Fix |\n"
+            "|---|---|---|---|---|---|\n"
+            "## Accepted risks\n"
+            "| ID | Rationale | Approver | Expiry |\n"
+            "|---|---|---|---|\n"
+            + (risk_row + "\n" if risk_row else "")
+            + "\n## Ledger delta\n"
+            "### Modified Files\n- a\n### Active Modules\n- b\n### Active Errors\n- c\n"
+            "### Architectural Invariants\n- d\n### Pending Tasks\n- e\n### Operational Constraints\n- f\n"
+            "## Next-phase inputs\n- g\n"
+        )
+
+    def _gate(self, rows: list[str], **kwargs: object) -> dict:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "workflow-run").mkdir()
+            (root / "workflow-run" / "P6-verify.md").write_text(self._artifact(rows, **kwargs), encoding="utf-8")  # type: ignore[arg-type]
+            return allrounder.run_check_gate(root, artifact=True, phase="P6")
+
+    def test_partial_with_accepted_risk_passes(self) -> None:
+        out = self._gate(["| 1 | c | PARTIAL | static | e |"])
+        joined = "\n".join(out["errors"])
+        self.assertNotIn("requires Result=PARTIAL", joined)
+        self.assertNotIn("Status=PASS but", joined)
+        self.assertNotIn("PARTIAL_RELEASE_BLOCKED", out["failure_codes"])
+
+    def test_partial_without_risk_blocks_release(self) -> None:
+        out = self._gate(["| 1 | c | PARTIAL | static | e |"], risk=False)
+        self.assertIn("PARTIAL_RELEASE_BLOCKED", out["failure_codes"])
+
+    def test_fallback_oracle_cannot_pass(self) -> None:
+        out = self._gate(["| 1 | c | PASS | static | e |"])
+        self.assertIn("requires Result=PARTIAL", "\n".join(out["errors"]))
+
+    def test_invalid_result_rejected(self) -> None:
+        out = self._gate(["| 1 | c | GREEN | static | e |"])
+        self.assertIn("invalid Result 'GREEN'", "\n".join(out["errors"]))
+
+    def test_malformed_row_rejected(self) -> None:
+        out = self._gate(["| 1 | c | PASS |"])
+        self.assertIn("malformed exit criteria row", "\n".join(out["errors"]))
+
+
+class TestReceiptExcludes(unittest.TestCase):
+    """Proof receipts stay valid across orchestrator-owned doc edits (#15)."""
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self._tmp.name)
+        self.repo = self.root / "repo"
+        self.repo.mkdir()
+        _git(self.repo, "init", "-q")
+        (self.repo / "app.py").write_text("assert True\n", encoding="utf-8")
+        (self.repo / "CONTEXT_LEDGER.md").write_text("# Ledger\n", encoding="utf-8")
+        (self.repo / "SPEC.md").write_text("# Spec\n", encoding="utf-8")
+        (self.repo / "docs").mkdir()
+        (self.repo / "docs" / "SPEC-notes.md").write_text("# Notes\n", encoding="utf-8")
+        (self.repo / "my file.md").write_text("# Space\n", encoding="utf-8")
+        _git(self.repo, "add", "-A")
+        _git(self.repo, "commit", "-qm", "init")
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def _prove(self) -> None:
+        res = allrounder.run_prove_run(self.repo, [sys.executable, "-m", "py_compile", "app.py"], lane=1)
+        self.assertEqual(res["exit_code"], 0)
+
+    def _codes(self, root: Path | None = None) -> list[str]:
+        return allrounder.run_check_gate(root or self.repo, lane=1)["failure_codes"]
+
+    def test_ledger_and_spec_edits_keep_receipt(self) -> None:
+        self._prove()
+        (self.repo / "CONTEXT_LEDGER.md").write_text("# Ledger v2\n", encoding="utf-8")
+        (self.repo / "SPEC.md").write_text("# Spec v2\n", encoding="utf-8")
+        self.assertNotIn("RECEIPT_STALE", self._codes())
+
+    def test_app_edit_stales_receipt(self) -> None:
+        self._prove()
+        (self.repo / "app.py").write_text("assert True  # v2\n", encoding="utf-8")
+        self.assertIn("RECEIPT_STALE", self._codes())
+
+    def test_nested_and_special_names_are_not_excluded(self) -> None:
+        self._prove()
+        (self.repo / "docs" / "SPEC-notes.md").write_text("# Notes v2\n", encoding="utf-8")
+        self.assertIn("RECEIPT_STALE", self._codes())
+        self._prove()
+        (self.repo / "my file.md").write_text("# Space v2\n", encoding="utf-8")
+        self.assertIn("RECEIPT_STALE", self._codes())
+
+    def test_freeze_toggle_keeps_receipt(self) -> None:
+        self._prove()
+        (self.repo / ".allrounder-freeze").write_text("", encoding="utf-8")
+        self.assertNotIn("RECEIPT_STALE", self._codes())
+
+    def test_rename_mixed_paths_still_stale(self) -> None:
+        self._prove()
+        _git(self.repo, "mv", "SPEC.md", "spec_moved.py")
+        self.assertIn("RECEIPT_STALE", self._codes())
+
+    def test_subdirectory_root_still_excludes_ledger(self) -> None:
+        sub = self.repo / "sub"
+        sub.mkdir()
+        (sub / "worker.py").write_text("assert True\n", encoding="utf-8")
+        _git(self.repo, "add", "-A")
+        _git(self.repo, "commit", "-qm", "sub")
+        res = allrounder.run_prove_run(sub, [sys.executable, "-m", "py_compile", "worker.py"], lane=1)
+        self.assertEqual(res["exit_code"], 0)
+        (self.repo / "CONTEXT_LEDGER.md").write_text("# Ledger v3\n", encoding="utf-8")
+        self.assertNotIn("RECEIPT_STALE", self._codes(sub))
+        (sub / "worker.py").write_text("assert True  # v2\n", encoding="utf-8")
+        self.assertIn("RECEIPT_STALE", self._codes(sub))
+
+
 class TestTranspilerFidelityVerification(unittest.TestCase):
     """Tests for Build-Time Transpiler Fidelity Verification (check-gate --verify-transpiler-fidelity)."""
 
@@ -750,6 +970,14 @@ class TestTranspilerFidelityVerification(unittest.TestCase):
         out = IMPL.run_check_gate(self.root, verify_transpiler_fidelity=True, strict=False)
         self.assertTrue(out["passed"], msg=str(out))
         self.assertNotIn("TRANSPILER_FIDELITY_FAILED", out["failure_codes"])
+
+    def test_verify_transpiler_fidelity_resolves_manifest_repo_dirname(self) -> None:
+        """The manifest repo dirname resolves via the inlined helper."""
+        self.manifest["sources"][0]["transpiler_output_hash"] = "sha256:test_hash_123"
+        self.manifest_path.write_text(json.dumps(self.manifest, indent=2), encoding="utf-8")
+        out = IMPL.run_check_gate(self.root, verify_transpiler_fidelity=True, strict=False)
+        messages = "\n".join(out.get("warnings", []) + out.get("errors", []))
+        self.assertNotIn("no matching manifest entry", messages)
 
     def test_gate_fail_on_semantic_hash_mismatch(self) -> None:
         """Test gate FAIL with field-level diff on semantic hash mismatch."""

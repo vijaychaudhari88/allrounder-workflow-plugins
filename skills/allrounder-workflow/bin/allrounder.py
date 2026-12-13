@@ -31,15 +31,17 @@ except ImportError:  # Windows desktop hosts have no fcntl
 WORKFLOW_ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES_DIR = WORKFLOW_ROOT / "templates"
 BIN_DIR = Path(__file__).resolve().parent
+INVOKED_SKILLS_DIR = Path(__file__).absolute().parents[2]
 if str(BIN_DIR) not in sys.path:
     sys.path.insert(0, str(BIN_DIR))
 import upstream_watch
 
-# Import vendor utilities for repo dirname
-VENDOR_UPSTREAM_PATH = Path(__file__).resolve().parents[3] / "scripts" / "vendor_upstream.py"
-if str(VENDOR_UPSTREAM_PATH.parent) not in sys.path:
-    sys.path.insert(0, str(VENDOR_UPSTREAM_PATH.parent))
-import vendor_upstream
+
+def _owner_repo_dirname(repo: str) -> str:
+    """Return the vendor directory name for a repo (parity with vendor_upstream)."""
+    owner, _, name = repo.partition("/")
+    raw = f"{owner}__{name or repo}"
+    return "".join(ch if ch.isalnum() or ch in "._-" else "-" for ch in raw)
 
 SKIP_DIRS = {
     ".git",
@@ -192,15 +194,15 @@ PROFILES: dict[str, dict[str, Any]] = {
 }
 
 PHASES: list[dict[str, Any]] = [
-    {"id": 1, "name": "Substrate Readiness & Governance", "lanes": [0, 1, 2, 3], "gate": "allrounder.py doctor passes; static AGENTS.md <200L; vetted skills; non-interactive env"},
-    {"id": 2, "name": "Intake, Triage & Knowledge Discovery", "lanes": [0, 1, 2, 3], "gate": "Lane 0-3 + Target Profile locked; .out-of-scope & AST/repo reuse map checked"},
-    {"id": 3, "name": "Alignment, Adaptive Spec & Output Contracts", "lanes": [2, 3], "gate": "1-page SPEC.md (EARS/GWT + Non-Goals) approved or >=20-case AI baseline eval pinned"},
-    {"id": 4, "name": "Architecture Decomposition, DAG & Worktree Isolation", "lanes": [2, 3], "gate": "Acyclic DAG / design.md ready; disjoint write globs; git worktrees created; /clear issued"},
-    {"id": 5, "name": "Test-First Execution & Managed Harness Loop", "lanes": [0, 1, 2, 3], "gate": "Failing test/repro passed cleanly; Two-Strike Reset & ContinueGate respected"},
-    {"id": 6, "name": "Multi-Layer Target Verification & AI Evals", "lanes": [0, 1, 2, 3], "gate": "Target Profile runtime oracle + held-out/mutation/blind-judge metrics green"},
-    {"id": 7, "name": "Independent Fresh-Context Review & Bounded Fix Loop", "lanes": [1, 2, 3], "gate": "Fresh Goldfish / cross-family pass (Spec vs Standards unmerged); Spec Delta updated (<=5x)"},
-    {"id": 8, "name": "Security, Privacy, Egress Firewall & AI-BOM", "lanes": [0, 1, 2, 3], "gate": "check-gate + secret/floor/injection/egress + supply-chain cooldown checks pass"},
-    {"id": 9, "name": "Release, Telemetry, SRE Replay & Compound Learning", "lanes": [0, 1, 2, 3], "gate": "HEAD-bound ship receipt verified + OTEL/eval telemetry + /retro converted to lints/hooks"},
+    {"id": 1, "slug": "substrate", "name": "Substrate Readiness & Governance", "lanes": [0, 1, 2, 3], "gate": "allrounder.py doctor passes; static AGENTS.md <200L; vetted skills; non-interactive env"},
+    {"id": 2, "slug": "triage", "name": "Intake, Triage & Knowledge Discovery", "lanes": [0, 1, 2, 3], "gate": "Lane 0-3 + Target Profile locked; .out-of-scope & AST/repo reuse map checked"},
+    {"id": 3, "slug": "spec", "name": "Alignment, Adaptive Spec & Output Contracts", "lanes": [2, 3], "gate": "1-page SPEC.md (EARS/GWT + Non-Goals) approved or >=20-case AI baseline eval pinned"},
+    {"id": 4, "slug": "plan", "name": "Architecture Decomposition, DAG & Worktree Isolation", "lanes": [2, 3], "gate": "Acyclic DAG / design.md ready; disjoint write globs; git worktrees created; /clear issued"},
+    {"id": 5, "slug": "execute", "name": "Test-First Execution & Managed Harness Loop", "lanes": [0, 1, 2, 3], "gate": "Failing test/repro passed cleanly; Two-Strike Reset & ContinueGate respected"},
+    {"id": 6, "slug": "verify", "name": "Multi-Layer Target Verification & AI Evals", "lanes": [0, 1, 2, 3], "gate": "Target Profile runtime oracle + held-out/mutation/blind-judge metrics green"},
+    {"id": 7, "slug": "review", "name": "Independent Fresh-Context Review & Bounded Fix Loop", "lanes": [1, 2, 3], "gate": "Fresh Goldfish / cross-family pass (Spec vs Standards unmerged); Spec Delta updated (<=5x)"},
+    {"id": 8, "slug": "security", "name": "Security, Privacy, Egress Firewall & AI-BOM", "lanes": [0, 1, 2, 3], "gate": "check-gate + secret/floor/injection/egress + supply-chain cooldown checks pass"},
+    {"id": 9, "slug": "release", "name": "Release, Telemetry, SRE Replay & Compound Learning", "lanes": [0, 1, 2, 3], "gate": "HEAD-bound ship receipt verified + OTEL/eval telemetry + /retro converted to lints/hooks"},
 ]
 
 LANES: dict[int, dict[str, Any]] = {
@@ -503,24 +505,45 @@ def _render_template(template_name: str, replacements: dict[str, str]) -> str:
     return content
 
 
+def _skills_root_for(dest: Path, installed_skills: Path | None = None) -> str:
+    """Return the skills root as seen from `dest` (relative path, or env-var literal)."""
+    dest_res = dest.resolve()
+    candidates = [installed_skills] if installed_skills is not None else []
+    candidates.append(INVOKED_SKILLS_DIR)
+    for candidate in candidates:
+        if candidate is None:
+            continue
+        rel = Path(os.path.relpath(Path(candidate).absolute(), dest_res)).as_posix()
+        if not rel.startswith(".."):
+            return rel
+    return "${ALLROUNDER_SKILLS:?set to the installed skills dir}"
+
+
+def _skills_path(root: str, *parts: str) -> str:
+    """Join a skills root with a pack-relative path (no doubled or leading dot slash)."""
+    joined = "/".join(part.strip("/") for part in parts if part)
+    if root in ("", "."):
+        return joined
+    return f"{root.rstrip('/')}/{joined}"
+
+
 def run_scaffold(dest: Path, lane: int, target: str, force: bool = False, dry_run: bool = False) -> dict[str, Any]:
     """Materialize minimal control-plane files into `dest` without overwriting by default."""
     dest = dest.resolve()
     profile_id = target.lower() if target.lower() in PROFILES else "custom"
     profile = PROFILES[profile_id]
     lane_meta = LANES[lane]
-    try:
-        skills_rel = WORKFLOW_ROOT.parent.relative_to(dest).as_posix()
-    except ValueError:
-        skills_rel = "skills"
+    skills_root = _skills_root_for(dest)
 
     planned: dict[str, str] = {}
     planned["AGENTS.md"] = _render_template(
         "AGENTS.template.md",
         {
             "<playwright / gradle+adb / xcodebuild / dry-run / eval>": profile["oracle"],
-            "{{ALLROUNDER_CLI}}": f"{skills_rel}/allrounder-workflow/bin/allrounder.py",
-            "{{ALLROUNDER_DOC}}": f"{skills_rel}/allrounder-workflow/SKILL.md",
+            "{{SKILLS_ROOT}}": skills_root,
+            "{{ALLROUNDER_CLI}}": _skills_path(skills_root, "allrounder-workflow/bin/allrounder.py"),
+            "{{ALLROUNDER_DOC}}": _skills_path(skills_root, "allrounder-workflow/SKILL.md"),
+            "{{ALLROUNDER_TEMPLATES}}": _skills_path(skills_root, "allrounder-workflow/templates"),
         },
     )
     planned["CONTEXT_LEDGER.md"] = _render_template(
@@ -858,7 +881,7 @@ def _verify_transpiler_fidelity(
                 # Find manifest entry with matching vendor_dirname
                 expected_hash = None
                 for entry in manifest_by_component.values():
-                    entry_vendor_dirname = vendor_upstream._owner_repo_dirname(str(entry.get("repo", "")))
+                    entry_vendor_dirname = _owner_repo_dirname(str(entry.get("repo", "")))
                     if entry_vendor_dirname == vendor_dirname:
                         expected_hash = entry.get("transpiler_output_hash", "")
                         break
@@ -1034,7 +1057,7 @@ def run_check_gate(
     errors.extend(_audit_skill_pack_integrity(root))
 
     if lane is not None or require_receipt:
-        fp = _compute_workspace_fingerprint(root, excludes=["workflow-run/**", ".git/allrounder/**"])
+        fp = _compute_workspace_fingerprint(root, excludes=list(RECEIPT_EXCLUDES))
         if fp.get("unreadable"):
             failure_codes.append("FINGERPRINT_UNREADABLE")
             for item in fp["unreadable"]:
@@ -1105,7 +1128,7 @@ def run_check_gate(
                     failure_codes.append("ARTIFACT_MISSING")
                 elif "ARTIFACT_INVALID" in err:
                     failure_codes.append("ARTIFACT_INVALID")
-                elif "PARTIAL" in err and "RELEASE" in err:
+                elif "PARTIAL" in err and "release" in err.lower():
                     failure_codes.append("PARTIAL_RELEASE_BLOCKED")
 
     return {
@@ -1156,15 +1179,50 @@ def _resolve_receipt_path(root: Path) -> Path:
     return tmp_base / f"{repo_hash}.json"
 
 
+RECEIPT_EXCLUDES = (
+    "workflow-run/**",
+    ".git/allrounder/**",
+    ".allrounder-freeze",
+    "CONTEXT_LEDGER.md",
+    "SPEC.md",
+    "SPEC-*.md",
+)
+
+
+def _path_excluded(rel: str, excludes: list[str] | tuple[str, ...]) -> bool:
+    """Match a relative path against glob excludes (`**` is flattened to `*`)."""
+    import fnmatch
+
+    return any(fnmatch.fnmatch(rel, pat.replace("**", "*")) for pat in excludes)
+
+
+def _receipt_path_excluded(rel_to_root: str) -> bool:
+    """Match a root-relative path against RECEIPT_EXCLUDES."""
+    return _path_excluded(rel_to_root, RECEIPT_EXCLUDES)
+
+
+def _excluded_git_path(path: str, root_res: Path, repo_root: Path, excludes: list[str] | tuple[str, ...]) -> bool:
+    """Check a repo-root-relative git path, also against its root-relative form."""
+    if _path_excluded(path, excludes):
+        return True
+    try:
+        rel = Path(os.path.relpath(repo_root / path, root_res)).as_posix()
+    except (ValueError, OSError):
+        return False
+    return not rel.startswith("..") and _path_excluded(rel, excludes)
+
+
 def _compute_workspace_fingerprint(root: Path, excludes: list[str] | None = None) -> dict[str, Any]:
     """Compute composite workspace snapshot (head_sha, tree_sha, tree_digest).
-    
+
+    `dirty` means dirty outside the excludes.
+
     Args:
         root: Workspace root directory
-        excludes: List of glob patterns to exclude from fingerprint (e.g., ["workflow-run/**"])
+        excludes: List of glob patterns to exclude from fingerprint (default RECEIPT_EXCLUDES)
     """
     if excludes is None:
-        excludes = ["workflow-run/**", ".git/allrounder/**"]
+        excludes = list(RECEIPT_EXCLUDES)
     root_res = root.resolve()
     
     # Build rg command with ignore file for exclude patterns
@@ -1172,13 +1230,11 @@ def _compute_workspace_fingerprint(root: Path, excludes: list[str] | None = None
         """Get list of files respecting excludes via ripgrep."""
         if shutil.which("rg"):
             cmd = ["rg", "--files", "--no-ignore-vcs"]
-            for pattern in excludes:
-                cmd.extend(["--glob", f"!{pattern}"])
             for skip_dir in sorted(SKIP_DIRS):
                 cmd.extend(["--glob", f"!{skip_dir}/**"])
             res = subprocess.run(cmd, cwd=root_res, capture_output=True, text=True)
             if res.returncode == 0:
-                return [p for p in res.stdout.splitlines() if p]
+                return [p for p in res.stdout.splitlines() if p and not _path_excluded(p, excludes)]
         # Fallback: manual filtering
         import fnmatch
         all_files = []
@@ -1189,7 +1245,7 @@ def _compute_workspace_fingerprint(root: Path, excludes: list[str] | None = None
                     continue
                 fp = Path(dirpath) / name
                 rel = fp.relative_to(root_res).as_posix()
-                if not any(fnmatch.fnmatch(rel, pat.replace("**", "*")) for pat in excludes):
+                if not _path_excluded(rel, excludes):
                     all_files.append(rel)
         return all_files
     
@@ -1206,11 +1262,28 @@ def _compute_workspace_fingerprint(root: Path, excludes: list[str] | None = None
         tree_sha = tr.stdout.strip() if tr.returncode == 0 and tr.stdout.strip() else "UNBORN_TREE"
 
         st = subprocess.run(["git", "status", "--porcelain=v1", "-z"], cwd=root_res, capture_output=True, text=True)
-        entries = [e for e in st.stdout.split("\0") if e and not e[3:].strip().startswith(".allrounder-freeze")]
+        raw_entries = st.stdout.split("\0")
+        kept_entries: list[str] = []
+        i = 0
+        while i < len(raw_entries):
+            item = raw_entries[i]
+            i += 1
+            if not item:
+                continue
+            status = item[:2]
+            paths = [item[3:]]
+            if ("R" in status or "C" in status) and i < len(raw_entries):
+                orig = raw_entries[i]
+                i += 1
+                if orig:
+                    paths.append(orig)
+            kept = [p for p in paths if not _excluded_git_path(p, root_res, repo_root, excludes)]
+            if kept:
+                kept_entries.append(f"{status} {' '.join(sorted(kept))}")
         hasher = hashlib.sha256()
         hasher.update(head_sha.encode("utf-8"))
         hasher.update(b"\0")
-        hasher.update("\0".join(sorted(entries)).encode("utf-8"))
+        hasher.update("\0".join(sorted(kept_entries)).encode("utf-8"))
 
         changed_paths: set[str] = set()
         if head_sha != "UNBORN_HEAD":
@@ -1221,10 +1294,8 @@ def _compute_workspace_fingerprint(root: Path, excludes: list[str] | None = None
         )
         changed_paths.update(p for p in untracked.stdout.splitlines() if p)
 
-        # Filter out excluded paths
-        import fnmatch
-        filtered_paths = [p for p in sorted(changed_paths) 
-                         if not any(fnmatch.fnmatch(p, pat.replace("**", "*")) for pat in excludes)]
+        # Filter out excluded paths (repo-relative and root-relative forms)
+        filtered_paths = [p for p in sorted(changed_paths) if not _excluded_git_path(p, root_res, repo_root, excludes)]
 
         unreadable: list[str] = []
         for rel in filtered_paths:
@@ -1244,7 +1315,7 @@ def _compute_workspace_fingerprint(root: Path, excludes: list[str] | None = None
             "head_sha": head_sha,
             "tree_sha": tree_sha,
             "tree_digest": hasher.hexdigest(),
-            "dirty": len(entries) > 0,
+            "dirty": bool(kept_entries),
             "unreadable": sorted(unreadable),
             "excludes": excludes,
         }
@@ -1381,7 +1452,7 @@ def run_prove_run(
     for old_log in existing_logs[:-50]:
         old_log.unlink(missing_ok=True)
 
-    fp = _compute_workspace_fingerprint(root_res, excludes=["workflow-run/**", ".git/allrounder/**"])
+    fp = _compute_workspace_fingerprint(root_res, excludes=list(RECEIPT_EXCLUDES))
     receipt_path = _resolve_receipt_path(root_res)
     receipt_path.parent.mkdir(parents=True, exist_ok=True)
     lock_path = receipt_path.with_suffix(".lock")
@@ -1459,6 +1530,17 @@ def run_prove_run(
     }
 
 
+def _artifact_name(phase: str) -> str:
+    """Return the canonical phase artifact path for a phase like 'P1'."""
+    key = str(phase).strip().upper()
+    if key.startswith("P") and key[1:].isdigit():
+        pid = int(key[1:])
+        for item in PHASES:
+            if item["id"] == pid:
+                return f"workflow-run/P{pid}-{item['slug']}.md"
+    raise ValueError(f"unknown phase {phase!r} (expected P1..P9)")
+
+
 def _validate_artifact(root: Path, phase: str | None = None) -> list[str]:
     """Validate phase artifact against PHASE-ARTIFACT.template.md schema.
     
@@ -1468,15 +1550,29 @@ def _validate_artifact(root: Path, phase: str | None = None) -> list[str]:
     root_res = root.resolve()
     
     if phase:
-        # Validate specific phase artifact
-        artifact_files = list(root_res.glob(f"workflow-run/{phase}-*.md"))
-        if not artifact_files:
-            errors.append(f"ARTIFACT_MISSING: No artifact found for phase {phase} in workflow-run/")
+        # Validate the canonical phase artifact only (auxiliary P<N>-*.md files excluded)
+        try:
+            expected = _artifact_name(phase)
+        except ValueError:
+            errors.append(f"ARTIFACT_INVALID: unknown phase '{phase}' (expected P1..P9)")
             return errors
-        artifacts = artifact_files
+        artifact_path = root_res / expected
+        if not artifact_path.is_file():
+            prefix = str(phase).strip().upper()
+            aux = sorted(
+                p.name for p in root_res.glob(f"workflow-run/{prefix}-*.md")
+                if p.name != Path(expected).name
+            )
+            suffix = f" (found auxiliary: {', '.join(aux)})" if aux else ""
+            errors.append(f"ARTIFACT_MISSING: expected {expected}{suffix}")
+            return errors
+        artifacts = [artifact_path]
     else:
-        # Validate all phase artifacts
-        artifacts = sorted(root_res.glob("workflow-run/P*-*.md"))
+        # All-phase mode validates existing canonical artifacts only
+        artifacts = [
+            path for path in (root_res / f"workflow-run/P{item['id']}-{item['slug']}.md" for item in PHASES)
+            if path.is_file()
+        ]
         if not artifacts:
             return []  # No artifacts is not an error for non-Lane-2+ phases
     
@@ -1499,36 +1595,36 @@ def _validate_artifact(root: Path, phase: str | None = None) -> list[str]:
         
         # Validate Exit criteria table
         if "## Exit criteria" in text:
-            # Extract table rows
             lines = text.splitlines()
             in_table = False
             criteria_count = 0
             for line in lines:
-                if line.strip().startswith("|") and "Criterion" in line:
+                stripped = line.strip()
+                if stripped.startswith("|") and "Criterion" in stripped:
                     in_table = True
                     continue
-                if in_table and line.strip().startswith("|") and not line.strip().startswith("|---"):
-                    # Check if this is still the exit criteria table (not Findings or Accepted risks)
-                    parts = [p.strip() for p in line.split("|")[1:-1]]
-                    if len(parts) >= 4:
-                        # Exit criteria table has columns: # | Criterion | Result | Oracle | Evidence
-                        # The 3rd column (index 2) should be Result
-                        result = parts[2].upper()
-                        oracle = parts[3].lower()
-                        # Validate it looks like an exit criteria row (Result is PASS/FAIL/N/A)
-                        if result in {"PASS", "FAIL", "N/A"}:
-                            criteria_count += 1
-                            # Validate enums
-                            if result not in {"PASS", "FAIL", "N/A"}:
-                                errors.append(f"{rel}: invalid Result '{result}' in exit criteria (must be PASS|FAIL|N/A)")
-                            if oracle not in {"real", "dom-fallback", "static", "n/a"}:
-                                errors.append(f"{rel}: invalid Oracle '{oracle}' in exit criteria (must be real|dom-fallback|static|n/a)")
-                            # PARTIAL gate policy
-                            if oracle != "real" and result == "PASS":
-                                errors.append(f"{rel}: Oracle '{oracle}' requires Result=PARTIAL (never PASS)")
-                        elif len(parts) >= 5:
-                            # This might be Findings or Accepted risks table, skip
-                            pass
+                if not in_table:
+                    continue
+                if not stripped or stripped.startswith("## ") or not stripped.startswith("|"):
+                    in_table = False
+                    continue
+                if stripped.startswith("|---"):
+                    continue
+                # Exit criteria table columns: # | Criterion | Result | Oracle | Evidence
+                parts = [p.strip() for p in stripped.split("|")[1:-1]]
+                if len(parts) != 5:
+                    errors.append(f"{rel}: malformed exit criteria row (expected 5 columns)")
+                    continue
+                criteria_count += 1
+                result = parts[2].upper()
+                oracle = parts[3].lower()
+                if result not in {"PASS", "PARTIAL", "FAIL", "N/A"}:
+                    errors.append(f"{rel}: invalid Result '{parts[2]}' in exit criteria (must be PASS|PARTIAL|FAIL|N/A)")
+                if oracle not in {"real", "dom-fallback", "static", "n/a"}:
+                    errors.append(f"{rel}: invalid Oracle '{parts[3]}' in exit criteria (must be real|dom-fallback|static|n/a)")
+                # PARTIAL gate policy
+                if oracle != "real" and result == "PASS":
+                    errors.append(f"{rel}: Oracle '{oracle}' requires Result=PARTIAL (never PASS)")
             if criteria_count == 0:
                 errors.append(f"{rel}: Exit criteria table has no data rows")
         
@@ -1585,7 +1681,7 @@ def _validate_artifact(root: Path, phase: str | None = None) -> list[str]:
             lines = text.splitlines()
             in_table = False
             has_partial = False
-            all_pass_or_na = True
+            no_fail = True
             for line in lines:
                 if line.strip().startswith("|") and "Criterion" in line:
                     in_table = True
@@ -1604,9 +1700,9 @@ def _validate_artifact(root: Path, phase: str | None = None) -> list[str]:
                         if len(parts) >= 4:
                             result = parts[2].upper()
                             oracle = parts[3].lower()
-                            if result not in {"PASS", "N/A"}:
-                                all_pass_or_na = False
-                            if oracle != "real" and result != "PARTIAL":
+                            if result == "FAIL":
+                                no_fail = False
+                            if result == "PARTIAL":
                                 has_partial = True
             
             # Check for open blocker/major findings
@@ -1633,7 +1729,7 @@ def _validate_artifact(root: Path, phase: str | None = None) -> list[str]:
                     break
             
             if status == "PASS":
-                if not all_pass_or_na:
+                if not no_fail:
                     errors.append(f"{rel}: Status=PASS but some exit criteria are FAIL")
                 if open_blocker_major:
                     errors.append(f"{rel}: Status=PASS but open blocker/major findings exist")
@@ -2072,13 +2168,14 @@ def main(argv: list[str] | None = None) -> int:
         
         redacted = _redact_text(combined)
         
-        # Find the phase artifact and update the Oracle column
-        phase_artifact = None
-        for art_file in sorted(root_res.glob(f"workflow-run/{args.phase}-*.md")):
-            phase_artifact = art_file
-            break
+        # Find the canonical phase artifact and update the Oracle column
+        try:
+            phase_artifact = root_res / _artifact_name(args.phase)
+        except ValueError as exc:
+            print(f"prove-oracle: {exc}", file=sys.stderr)
+            return 2
         
-        if not phase_artifact:
+        if not phase_artifact.is_file():
             print(f"prove-oracle: phase artifact not found for {args.phase}", file=sys.stderr)
             return 2
         

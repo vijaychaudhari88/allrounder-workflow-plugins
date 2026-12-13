@@ -67,10 +67,10 @@ The following four contracts are owned by this workflow skill and referenced by 
 - **Template:** `skills/allrounder-workflow/templates/PHASE-ARTIFACT.template.md` defines the schema (status, round, exit criteria table with `Oracle` column, evidence, findings with `Severity`/`Disposition`, accepted risks, ledger delta, next-phase inputs).
 - **Enums (case-normalized by validator):**
   - `Status` ∈ {`PASS`, `CONDITIONAL`, `FAIL`, `BLOCKED`}
-  - `Result` ∈ {`PASS`, `FAIL`, `N/A`}; `Oracle` ∈ {`real`, `dom-fallback`, `static`, `n/a`}
+  - `Result` ∈ {`PASS`, `PARTIAL`, `FAIL`, `N/A`}; `Oracle` ∈ {`real`, `dom-fallback`, `static`, `n/a`}
   - `Severity` ∈ {`blocker`, `major`, `minor`, `info`}; `Disposition` ∈ {`fixed`, `deferred`, `accepted-risk`}
 - **Cross-field rules:**
-  - `PASS` requires: all criteria `Result` ∈ {`PASS`, `N/A`} AND no open `blocker`/`major` findings AND no `PARTIAL` criteria unless an `Accepted risks` entry exists with `Approver`, `Rationale`, `Expiry`.
+  - `PASS` requires: no criterion `Result=FAIL` AND no open `blocker`/`major` findings AND no `PARTIAL` criteria unless an `Accepted risks` entry exists with `Approver`, `Rationale`, `Expiry`.
   - `BLOCKED` requires: a blocked criterion OR a `DECISIONS NEEDED` section.
   - `fixed` finding → must name a `File:line` that exists.
 - **Accepted-risk policy:** Entries require `Approver` (name/id), `Rationale` (string), `Expiry` (ISO date or `never`). Vocabulary: `blocker` > `major` > `minor` > `info`. Reuses 5-round fix-loop cap (`Round` field).
@@ -91,7 +91,7 @@ The following four contracts are owned by this workflow skill and referenced by 
   ```json
   {"phase": "P3", "status": "BLOCKED", "exit_code": 3,
    "decisions_needed": [{"id": "P3-Q1", "question": "Which profile?", "options": ["web", "backend"], "impact": "changes oracle", "recommendation": "web"}],
-   "last_good_state": {"completed_criteria": [1,2], "artifacts_written": ["workflow-run/P3-SPEC.md"]}}
+   "last_good_state": {"completed_criteria": [1,2], "artifacts_written": ["workflow-run/P3-spec.md"]}}
   ```
 - Phase skills check `sys.stdin.isatty()` and `os.environ.get("CI")` — if non-interactive, emit the block, write state, exit 3.
 - Orchestrator or next invocation reads `P<N>-state.json`, applies answers (via CLI args or env), and continues from `last_good_state`.
@@ -100,7 +100,7 @@ The following four contracts are owned by this workflow skill and referenced by 
 - P7 `interrogate` gets a non-interactive path (emits `DECISIONS NEEDED` for redline items instead of prompting).
 
 ### 7.5 Receipt Lifecycle (Summary)
-- `prove-run` and `check-gate` share `_compute_workspace_fingerprint(root, excludes)`. Default excludes: `workflow-run/**`.
+- `prove-run` and `check-gate` share `_compute_workspace_fingerprint(root, excludes)`. Default excludes: `workflow-run/**`, `.git/allrounder/**`, `.allrounder-freeze`, `CONTEXT_LEDGER.md`, `SPEC.md`, `SPEC-*.md` (generated output, receipt storage, lockfile, and orchestrator-owned docs); `dirty` means dirty outside the excludes.
 - Receipt schema v2 persists `excludes` and `artifact_hashes` under `schema_version: "2.0.0"`. v1 reads with implicit empty excludes.
 - `RECEIPT_STALE` prints changed paths (v2) or generic message (v1).
 - P6 records oracle commands with `prove-run` after browser checks, then writes artifact.

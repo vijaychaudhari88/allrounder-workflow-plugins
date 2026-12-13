@@ -295,6 +295,14 @@ class InitProjectTests(unittest.TestCase):
             self.assertFalse((proj / ".agent").exists())
             self.assertTrue(any(".opencode/skills" in action for action in res["harness_actions"]))
 
+    def test_agents_md_uses_env_var_when_pack_is_external(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            proj = Path(tmp) / "proj"
+            proj.mkdir()
+            self.mod.init_project(proj)
+            agents_text = (proj / "AGENTS.md").read_text(encoding="utf-8")
+            self.assertIn("${ALLROUNDER_SKILLS:?set to the installed skills dir}", agents_text)
+
     def test_managed_block_preserves_content_on_malformed_markers(self) -> None:
         cases = {
             "only start": f"keep\n{self.mod.MD_START}\nstale\nIMPORTANT USER RULE\n",

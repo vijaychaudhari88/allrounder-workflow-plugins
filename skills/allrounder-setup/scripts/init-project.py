@@ -58,17 +58,23 @@ def _load_install_module():
     return mod
 
 
-def _load_profiles() -> dict[str, dict[str, Any]]:
-    """Load the canonical PROFILES table from the Allrounder CLI."""
+def _load_allrounder() -> Any:
+    """Load the Allrounder CLI module (PROFILES and path helpers)."""
     bin_path = SKILLS_ROOT / "allrounder-workflow" / "bin" / "allrounder.py"
     if not bin_path.is_file():
-        return {}
+        return None
     spec = importlib.util.spec_from_file_location("allrounder_profiles", bin_path)
     if spec is None or spec.loader is None:
-        return {}
+        return None
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    return mod.PROFILES
+    return mod
+
+
+def _load_profiles() -> dict[str, dict[str, Any]]:
+    """Load the canonical PROFILES table from the Allrounder CLI."""
+    mod = _load_allrounder()
+    return mod.PROFILES if mod is not None else {}
 
 
 def detect_profile(dest: Path) -> str:
@@ -402,17 +408,21 @@ def init_project(
             )
         else:
             targets = list(HARNESS_TARGETS) if resolved_target == "all" else [resolved_target]
-    try:
-        skills_rel = SKILLS_ROOT.resolve().relative_to(dest).as_posix()
-    except ValueError:
-        skills_rel = ""
-    if targets:
-        skills_rel = inst.target_paths(targets[0], "project", dest)[0].relative_to(dest).as_posix()
-    elif not skills_rel:
-        skills_rel = "skills"
+    allrounder_mod = _load_allrounder()
+    installed_skills = inst.target_paths(targets[0], "project", dest)[0] if targets else None
+    if allrounder_mod is not None:
+        skills_root = allrounder_mod._skills_root_for(dest, installed_skills)
+        cli_rel = allrounder_mod._skills_path(skills_root, "allrounder-workflow/bin/allrounder.py")
+        doc_rel = allrounder_mod._skills_path(skills_root, "allrounder-workflow/SKILL.md")
+    else:
+        skills_root = "skills"
+        cli_rel = "skills/allrounder-workflow/bin/allrounder.py"
+        doc_rel = "skills/allrounder-workflow/SKILL.md"
     tpl_vars = {
-        "{{ALLROUNDER_CLI}}": f"{skills_rel}/allrounder-workflow/bin/allrounder.py",
-        "{{ALLROUNDER_DOC}}": f"{skills_rel}/allrounder-workflow/SKILL.md",
+        "{{SKILLS_ROOT}}": skills_root,
+        "{{ALLROUNDER_CLI}}": cli_rel,
+        "{{ALLROUNDER_DOC}}": doc_rel,
+        "{{ALLROUNDER_TEMPLATES}}": allrounder_mod._skills_path(skills_root, "allrounder-workflow/templates") if allrounder_mod is not None else "skills/allrounder-workflow/templates",
     }
     agents_md = dest / "AGENTS.md"
     if not agents_md.exists():

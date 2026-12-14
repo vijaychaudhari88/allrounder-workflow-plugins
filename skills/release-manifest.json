@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "repository": "https://github.com/vijaychaudhari88/allrounder-workflow-plugins",
   "raw_base_url": "https://raw.githubusercontent.com/vijaychaudhari88/allrounder-workflow-plugins/main",
-  "file_count": 159,
+  "file_count": 161,
   "files": {
     "skills/allrounder-p1-substrate/SKILL.md": {
       "sha256": "0c00d7d2a2ec13c1516e295e5754898677b6982e9a7d5fd5eeb52c5516484838",
@@ -92,6 +92,14 @@
     "skills/allrounder-setup/scripts/scan_ecosystem.py": {
       "sha256": "5b38b633a7ca84b07f879c6512d496e79599792d9554bec4823d74bf386b394f",
       "size": 19975
+    },
+    "skills/allrounder-workflow/AGENT-GUIDE.md": {
+      "sha256": "7b7b8ee2f23e874fff8a6dbcaa42a80bd102d046cf7e22b7ed0925ea8b3e9743",
+      "size": 2512
+    },
+    "skills/allrounder-workflow/README.md": {
+      "sha256": "cb473394a5115e0007e1eec09eccd7d9f19912665420631a69d08ec24ade9321",
+      "size": 2572
     },
     "skills/allrounder-workflow/SKILL.md": {
       "sha256": "975a8e5d2b8ccbbb2df5352e6930fc9919cd82d52acae56ff9114aa07c5f4384",

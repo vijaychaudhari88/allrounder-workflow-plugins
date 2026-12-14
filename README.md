@@ -50,7 +50,7 @@ All workflow code, templates, references, and attribution live directly inside `
 - `skills/allrounder-p1-substrate` .. `skills/allrounder-p9-release` — Progressive modular phase skills with self-explaining step narration & `Next ->` guidance
 - `skills/token-economy` — Locate-first, bounded-CLI, prefix-cache, & Focus Mode rules
 
-See [skills/README.md](./skills/README.md) and [skills/allrounder-workflow/commands/README.md](./skills/allrounder-workflow/commands/README.md) for the full catalog.
+See [skills/README.md](./skills/README.md), [skills/allrounder-workflow/README.md](./skills/allrounder-workflow/README.md), the [AI agent guide](./skills/allrounder-workflow/AGENT-GUIDE.md), and [skills/allrounder-workflow/commands/README.md](./skills/allrounder-workflow/commands/README.md) for the full catalog.
 
 ## Vendored Upstream Sources (`vendor/upstream/`)
 An audit snapshot of the license-clean upstream sources adopted by the workflow, pinned by SHA with per-file blob hashes in `vendor/upstream/vendor-manifest.json` and attribution in `vendor/upstream/NOTICE.md`. It is reference material only: the installer does not copy it into user workspaces.

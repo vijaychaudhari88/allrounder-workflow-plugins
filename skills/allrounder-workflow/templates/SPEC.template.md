@@ -24,3 +24,11 @@
   - Layer 1 Static/Floor: `<syntax / typecheck / check-gate command>`
   - Layer 4 Runtime Oracle: `<Playwright A11y / adb test / xcodebuild / IPC / dry-run / 20-case AI eval>`
 - **Open Assumptions:** `[UNVERIFIED] <assumption needing confirmation or empirical check>`
+
+## 5. Locked Decisions
+- **D1:** `<decision taken during P3 alignment>` — `<why> (locked: do not re-open in P4/P5 without a SPEC delta)`
+
+## 6. Data & Persistence Contract
+- **Storage:** `<where state lives: localStorage key / DB table / file path / none>`
+- **Schema & Versioning:** `<shape, version field, migration rule>`
+- **Lifecycle:** `<retention, cap, clear/delete, corruption fallback>`

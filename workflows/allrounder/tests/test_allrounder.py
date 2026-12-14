@@ -66,6 +66,14 @@ class TestAllrounderDefectFixes(unittest.TestCase):
             out2 = allrounder.run_scaffold(dest, lane=0, target="script", force=True)
             self.assertEqual([w for w in out2["warnings"] if "git init" in w], [])
 
+    def test_optional_capability_not_reported_required(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out = allrounder.run_doctor(Path(tmp))
+        summary = out["capabilities"]["summary"]
+        self.assertNotIn("qmd", summary["absent"])
+        if not shutil.which("qmd"):
+            self.assertIn("qmd", summary["optional"])
+
     def test_cli_help_works_in_installed_layout(self) -> None:
         """The CLI must not depend on scripts/vendor_upstream.py being present."""
         with tempfile.TemporaryDirectory() as tmp:
@@ -307,6 +315,29 @@ class TestAllrounderDefectFixes(unittest.TestCase):
             self.assertIn("id\tfile\tsha256\tproperty\tstatus", synced)
             self.assertIn("p2\t../../etc/hostname\toutdated00000000\tescape\toutside", synced)
             self.assertTrue(any(line.startswith("p1\tapp.py\t") and line.endswith("\tverified") for line in synced))
+
+    def test_verify_ledger_from_artifacts_materializes_tsv(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "workflow-run").mkdir()
+            (root / "workflow-run" / "P1-substrate.md").write_text("# P1\n", encoding="utf-8")
+            (root / "CONTEXT_LEDGER.md").write_text(
+                "# Ledger\n\n## 7. Phase Artifact Registry\n"
+                "| Phase | Artifact Path | Status |\n|-------|---------------|--------|\n"
+                "| P1 | workflow-run/P1-substrate.md | PASS |\n"
+                "| P2 | workflow-run/P2-triage.md | PASS |\n",
+                encoding="utf-8",
+            )
+            res = allrounder.run_verify_ledger(root, from_artifacts=True, sync=True)
+            tsv = root / "verify" / "ledger.tsv"
+            self.assertTrue(tsv.is_file())
+            lines = tsv.read_text(encoding="utf-8").splitlines()
+            self.assertIn("id\tfile\tsha256\tproperty\tstatus", lines)
+            self.assertTrue(any(ln.startswith("P1\tworkflow-run/P1-substrate.md\t") and ln.endswith("\tverified") for ln in lines))
+            self.assertTrue(any(ln.startswith("P2\tworkflow-run/P2-triage.md\t") and ln.endswith("\tmissing") for ln in lines))
+            self.assertEqual(res["missing"], ["P2"])
+            gate = allrounder.run_check_gate(root, strict_ledger=True)
+            self.assertNotIn("verify/ledger.tsv not found", "\n".join(gate["warnings"]))
 
     def test_proxy_only_heuristic_keeps_legitimate_commands(self) -> None:
         self.assertFalse(allrounder._is_proxy_only_command("echo building && make test"))
@@ -830,6 +861,24 @@ class TestPartialResultPolicy(unittest.TestCase):
         out = self._gate(["| 1 | c | PASS |"])
         self.assertIn("malformed exit criteria row", "\n".join(out["errors"]))
 
+    def _gate_with_finding(self, disposition: str) -> dict:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "workflow-run").mkdir()
+            text = self._artifact(["| 1 | c | PARTIAL | real | e |"])
+            row = f"| F1 | major | app.py:1 | issue text | {disposition} | done |\n"
+            text = text.replace("|---|---|---|---|---|---|\n", "|---|---|---|---|---|---|\n" + row, 1)
+            (root / "workflow-run" / "P6-verify.md").write_text(text, encoding="utf-8")
+            return allrounder.run_check_gate(root, artifact=True, phase="P6")
+
+    def test_fixed_disposition_read_from_header(self) -> None:
+        out = self._gate_with_finding("fixed")
+        self.assertNotIn("open blocker/major", "\n".join(out["errors"]))
+
+    def test_deferred_disposition_still_blocks_pass(self) -> None:
+        out = self._gate_with_finding("deferred")
+        self.assertIn("open blocker/major", "\n".join(out["errors"]))
+
 
 class TestReceiptExcludes(unittest.TestCase):
     """Proof receipts stay valid across orchestrator-owned doc edits (#15)."""
@@ -900,6 +949,46 @@ class TestReceiptExcludes(unittest.TestCase):
         self.assertNotIn("RECEIPT_STALE", self._codes(sub))
         (sub / "worker.py").write_text("assert True  # v2\n", encoding="utf-8")
         self.assertIn("RECEIPT_STALE", self._codes(sub))
+
+
+class TestProveOracle(unittest.TestCase):
+    """prove-oracle defers the artifact write and matches the Oracle column exactly (#8)."""
+
+    def test_missing_artifact_runs_command_and_defers_write(self) -> None:
+        import contextlib
+        import io
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            err = io.StringIO()
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+                rc = allrounder.main([
+                    "prove-oracle", "--root", str(root), "--phase", "P6", "--oracle", "static",
+                    "--command", f"{sys.executable} -c pass",
+                ])
+            self.assertEqual(rc, 0)
+            self.assertIn("oracle result not recorded", err.getvalue())
+            self.assertFalse((root / "workflow-run").exists())
+
+    def test_rewrites_only_exact_oracle_row(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "workflow-run").mkdir()
+            art = root / "workflow-run" / "P6-verify.md"
+            art.write_text(
+                "# P6\n## Exit criteria\n| # | Criterion | Result | Oracle | Evidence |\n|---|---|---|---|---|\n"
+                "| 1 | static check mentioned in criterion | PARTIAL | real | e1 |\n"
+                "| 2 | other | PARTIAL | static | e2 |\n",
+                encoding="utf-8",
+            )
+            rc = allrounder.main([
+                "prove-oracle", "--root", str(root), "--phase", "P6", "--oracle", "static",
+                "--command", f"{sys.executable} -c pass",
+            ])
+            self.assertEqual(rc, 0)
+            rows = [ln for ln in art.read_text(encoding="utf-8").splitlines() if ln.startswith(("| 1 ", "| 2 "))]
+            self.assertNotIn("prove-oracle", rows[0])
+            self.assertIn("prove-oracle rc=0", rows[1])
 
 
 class TestTranspilerFidelityVerification(unittest.TestCase):

@@ -485,8 +485,8 @@ def run_doctor(root: Path) -> dict[str, Any]:
         capabilities[name] = _probe_capability(spec, root)
 
     available = [k for k, v in capabilities.items() if v["available"]]
-    absent = [k for k, v in capabilities.items() if not v["available"] and v["fallback"] != "optional"]
-    optional = [k for k, v in capabilities.items() if not v["available"] and v["fallback"] == "optional"]
+    optional = [k for k, v in capabilities.items() if not v["available"] and str(v["fallback"]).lower().startswith("optional")]
+    absent = [k for k, v in capabilities.items() if not v["available"] and k not in optional]
 
     tmp_base = Path(os.environ.get("TMPDIR", "/tmp"))
     tmp_ok = tmp_base.exists() and os.access(tmp_base, os.W_OK)
@@ -1737,17 +1737,20 @@ def _validate_artifact(root: Path, phase: str | None = None) -> list[str]:
             open_blocker_major = False
             if "## Findings" in text:
                 in_findings = False
+                header: list[str] = []
                 for line in lines:
                     if line.strip().startswith("|") and "Severity" in line:
                         in_findings = True
+                        header = [p.strip().lower() for p in line.split("|")[1:-1]]
                         continue
                     if in_findings and line.strip().startswith("|") and not line.strip().startswith("|---"):
                         parts = [p.strip() for p in line.split("|")[1:-1]]
-                        if len(parts) >= 4:
-                            severity = parts[1].lower()
-                            disposition = parts[3].lower()
-                            if severity in {"blocker", "major"} and disposition != "fixed":
-                                open_blocker_major = True
+                        if not header or len(parts) != len(header):
+                            continue
+                        severity = parts[header.index("severity")].lower() if "severity" in header else parts[1].lower()
+                        disposition = parts[header.index("disposition")].lower() if "disposition" in header else parts[4].lower()
+                        if severity in {"blocker", "major"} and disposition != "fixed":
+                            open_blocker_major = True
             
             # Determine status from artifact (look for Status line)
             status = "FAIL"
@@ -1874,6 +1877,7 @@ def run_verify_ledger(root: Path, ledger_rel: str = "verify/ledger.tsv", sync: b
     
     If from_artifacts=True, reconstructs expected ledger from workflow-run/ artifacts
     and diffs against CONTEXT_LEDGER.md (reconcile mode for crash recovery).
+    With sync=True, also materializes verify/ledger.tsv from the artifact registry.
     """
     root_path = root.resolve()
     
@@ -1919,6 +1923,20 @@ def run_verify_ledger(root: Path, ledger_rel: str = "verify/ledger.tsv", sync: b
                 entries.append({"id": phase, "file": artifact_path, "sha256": "", "property": expected_status, "status": "missing"})
                 missing.append(phase)
         
+        if sync:
+            tsv_path = root_path / ledger_rel
+            tsv_path.parent.mkdir(parents=True, exist_ok=True)
+            rows = [
+                "# verification ledger (generated from workflow-run artifacts)",
+                "# regenerate: allrounder.py verify-ledger --from-artifacts --sync",
+                "id\tfile\tsha256\tproperty\tstatus",
+            ]
+            rows.extend(
+                f"{e['id']}\t{e['file']}\t{e['sha256']}\t{e['property']}\t{e['status']}"
+                for e in entries
+            )
+            tsv_path.write_text("\n".join(rows) + "\n", encoding="utf-8")
+
         return {
             "passed": len(missing) == 0,
             "ledger": str(ledger),
@@ -2198,38 +2216,41 @@ def main(argv: list[str] | None = None) -> int:
         
         redacted = _redact_text(combined)
         
-        # Find the canonical phase artifact and update the Oracle column
+        # Record the oracle result in the canonical phase artifact when it exists
         try:
             phase_artifact = root_res / _artifact_name(args.phase)
         except ValueError as exc:
             print(f"prove-oracle: {exc}", file=sys.stderr)
             return 2
         
-        if not phase_artifact.is_file():
-            print(f"prove-oracle: phase artifact not found for {args.phase}", file=sys.stderr)
-            return 2
-        
-        text = phase_artifact.read_text(encoding="utf-8", errors="replace")
-        lines = text.splitlines()
-        
-        # Find the exit criteria table and update the Oracle column for the matching criterion
-        # For simplicity, we'll just append a note or update if we can find it
-        # In practice, this would update the specific row's Oracle column
         updated = False
-        for i, line in enumerate(lines):
-            if line.strip().startswith("|") and args.oracle in line.lower() and "criterion" not in line.lower():
-                # Found a row with this oracle type, update it
-                parts = [p.strip() for p in line.split("|")[1:-1]]
-                if len(parts) >= 4:
-                    # Update Oracle column (index 3) - it's already correct
-                    # Add evidence note
-                    parts[4] = f"{parts[4]} | prove-oracle rc={rc}"
+        if not phase_artifact.is_file():
+            print(f"prove-oracle: phase artifact not found for {args.phase}; oracle result not recorded", file=sys.stderr)
+        else:
+            lines = phase_artifact.read_text(encoding="utf-8", errors="replace").splitlines()
+            in_table = False
+            for i, line in enumerate(lines):
+                stripped = line.strip()
+                if stripped.startswith("|") and "Criterion" in stripped:
+                    in_table = True
+                    continue
+                if not in_table:
+                    continue
+                if not stripped or stripped.startswith("## ") or not stripped.startswith("|"):
+                    in_table = False
+                    continue
+                if stripped.startswith("|---"):
+                    continue
+                parts = [p.strip() for p in stripped.split("|")[1:-1]]
+                # Exact Oracle-column match only: # | Criterion | Result | Oracle | Evidence
+                if len(parts) == 5 and parts[3].lower() == args.oracle.lower():
+                    note = f"prove-oracle rc={rc}"
+                    parts[4] = f"{parts[4]} | {note}" if parts[4] else note
                     lines[i] = "| " + " | ".join(parts) + " |"
                     updated = True
                     break
-        
-        if updated:
-            phase_artifact.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            if updated:
+                phase_artifact.write_text("\n".join(lines) + "\n", encoding="utf-8")
         
         if args.json:
             print(json.dumps({

@@ -11,7 +11,7 @@ allowed-tools: read_file edit_file run_command invoke_subagent
 Use this modular skill for **Lanes `1–3`** (`check-freeze`, `egm-review-loop`, `egm-resolve`, `egm-drift-report`, `interrogate`, `unslop`, `ui-unslop`, `receiving-code-review`).
 
 ## Checklist
-1. **Freeze & Clean Context (`Goldfish`):** Pause edits (`check-freeze`) and spawn fresh-context reviewers (`omitClaudeMd` / clean subagent) with zero prior chat bias.
+1. **Freeze & Clean Context (`Goldfish`):** Pause edits (`check-freeze`) and spawn fresh-context reviewers (`omitClaudeMd` / clean subagent) with zero prior chat bias. If the harness caps subagent nesting (e.g., depth 1), run the review in this fresh context and record fan-out as `N/A`.
 2. **Unmerged Review Axes:**
    - **Spec Compliance:** Does it fulfill `SPEC.md` / user requirements (`comprehension` test)?
    - **Engineering Standards:** Fan out specialist auditors (`structural`, `style`, `design_critic`, `security-auditor`, `accessibility-auditor`, `web-performance-auditor`). For UI changes, run the 9-pass redline audit in [ui-redline-passes.md](./references/ui-redline-passes.md) (and [rtl-checklist.md](./references/rtl-checklist.md) when RTL is supported).

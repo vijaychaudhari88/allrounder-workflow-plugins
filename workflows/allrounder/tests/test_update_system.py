@@ -508,6 +508,29 @@ class TestInstallerDefects(unittest.TestCase):
             self.assertEqual(rc, 2)
             self.assertIn("pass --target", stderr.getvalue())
 
+    def test_uninstall_removes_installed_skills_and_commands(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            proj = Path(tmp)
+            skills_dest, cmds_dest, cmd_ext = install_allrounder.target_paths("opencode", "project", proj)
+            skill = install_allrounder.discover_skills()[0]
+            cmd = install_allrounder.discover_commands(cmd_ext)[0]
+            skill_dir = skills_dest / skill.name
+            skill_dir.mkdir(parents=True)
+            (skill_dir / "SKILL.md").write_text("# x\n", encoding="utf-8")
+            cmd_path = cmds_dest / cmd.name
+            cmd_path.parent.mkdir(parents=True, exist_ok=True)
+            cmd_path.write_text("# c\n", encoding="utf-8")
+
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                rc = install_allrounder.main(
+                    ["--uninstall", "--target", "opencode", "--scope", "project", "--project-dir", str(proj)]
+                )
+            self.assertEqual(rc, 0)
+            self.assertFalse(skill_dir.exists())
+            self.assertFalse(cmd_path.exists())
+            self.assertIn("REMOVED", out.getvalue())
+
     def test_a9_check_exits_nonzero_when_updates_available(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

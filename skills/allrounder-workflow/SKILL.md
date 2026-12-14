@@ -97,7 +97,10 @@ The following four contracts are owned by this workflow skill and referenced by 
 - Orchestrator or next invocation reads `P<N>-state.json`, applies answers (via CLI args or env), and continues from `last_good_state`.
 - `/clear` reworded: "reset context if the harness has a reset mechanism; fresh-subagent execution already satisfies this".
 - P3 records delegated approval explicitly: `Approved by: delegated (orchestrator)` when the user has delegated; delegation recorded in ledger before P3 may use it.
+- Auxiliary `workflow-run/` files are outside the phase-artifact schema: `P<N>-capabilities.md` (tool matrix), `P<N>-state.json` (non-interactive state), `P4-tickets.json` (ticket DAG), `briefs/P<N>-brief.md` (subagent briefs). `check-gate --artifact` validates only canonical `P<N>-<slug>.md` artifacts.
 - P7 `interrogate` gets a non-interactive path (emits `DECISIONS NEEDED` for redline items instead of prompting).
+- Harness limits are recorded, not fought: if subagent nesting is capped (e.g., depth 1) or a browser cannot attach inside subagents, run the phase in one fresh context and record the step as `N/A` (with an accepted risk when it is the L4 oracle).
+- Platform notes (Termux/Android): no `/usr/bin/env` (prefer `node <entry>` over `node_modules/.bin` shims), `/tmp` may be unwritable (use `$TMPDIR`), and background processes are subject to Android limits.
 
 ### 7.5 Receipt Lifecycle (Summary)
 - `prove-run` and `check-gate` share `_compute_workspace_fingerprint(root, excludes)`. Default excludes: `workflow-run/**`, `.git/allrounder/**`, `.allrounder-freeze`, `CONTEXT_LEDGER.md`, `SPEC.md`, `SPEC-*.md` (generated output, receipt storage, lockfile, and orchestrator-owned docs); `dirty` means dirty outside the excludes.

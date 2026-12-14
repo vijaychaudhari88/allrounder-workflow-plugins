@@ -17,7 +17,7 @@ Run this modular skill after Phase 1 to match workflow depth to task risk and pr
    - `Lane 2` (major/greenfield/auth/payments/schema/ambiguous) -> `P1–P9`.
    - `Lane 3` (AI/Agent/RAG/MCP/Eval) -> `P1–P9` + `>=20`-case eval lock.
 2. **Rejection Ledger Check:** Check `.out-of-scope/*.md` (if present) so previously rejected ideas are not re-proposed.
-3. **Locate Before Reading (Strict Token-Saver Priority):** Search via installed token-saving tools listed in `ECOSYSTEM_TOOLS.md` first, when that file exists (`graphify query`, `jcodemunch`, `qmd`, `agy-fast_fast` `batch_search`/`quick_outline`, `rg --files`), then read only targeted `<=200`-line ranges or `# Heading` sections (`md-section`). Improvise phase execution to use any installed domain skills or MCPs (e.g., `browser_mcp`, `context7`).
+3. **Locate Before Reading (Strict Token-Saver Priority):** Search via installed token-saving tools listed in `ECOSYSTEM_TOOLS.md` first, when that file exists (`graphify query`, `jcodemunch`, `qmd`, `agy-fast_fast` `batch_search`/`quick_outline`, `rg --files`), use `graphify query` only when a graph exists (otherwise `rg --files`), then read only targeted `<=200`-line ranges or `# Heading` sections (`md-section`). Improvise phase execution to use any installed domain skills or MCPs (e.g., `browser_mcp`, `context7`).
 4. **Impact & Uncertainty:** Map callers/dependents (`blast-radius`) and tag unconfirmed assumptions `[⚠️ UNVERIFIED]`.
 
 ## Exit Gate

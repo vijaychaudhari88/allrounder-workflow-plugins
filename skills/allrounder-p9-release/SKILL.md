@@ -12,7 +12,7 @@ Use this modular skill to close every task cleanly (`show-me-your-work`, `finish
 
 ## Checklist
 1. **`HEAD`-Bound Ship Receipt (`show-me-your-work` & `CLAIM` Gate):** Enforce Step 5 (`CLAIM`) of [verification-gate.md](../allrounder-workflow/references/verification-gate.md)—never claim completion without fresh `prove-run` + `check-gate --lane <N>` confirmation, exact observed pass/fail/skip counts, and `git rev-parse --short HEAD` (plus `finishing-a-development-branch` cleanup if on a feature branch).
-2. **Ledger & Debt Tracking:** Update all 6 sections of `CONTEXT_LEDGER.md` (`handoff`) and record any intentional shortcuts with `shortcut: <ceiling>, <trigger>` (`ponytail-debt`).
+2. **Ledger & Debt Tracking:** Update all 6 sections of `CONTEXT_LEDGER.md` (`handoff`), materialize `verify/ledger.tsv` with `allrounder.py verify-ledger --from-artifacts --sync` before the final gate, and record any intentional shortcuts with `shortcut: <ceiling>, <trigger>` (`ponytail-debt`).
 3. **Compound Learning (`/retro`):** Convert recurring friction or review catches into permanent lints, tests, pre-commit hooks, or skill rules (`encode-lessons-in-structure`).
 
 ## Exit Gate

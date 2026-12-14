@@ -12,7 +12,7 @@ Use this modular skill to verify changes in the **real target runtime** ([03-tar
 
 ## Checklist
 1. **Run Target Profile Oracle:**
-   - **web:** Typecheck + build + Playwright/browser A11y tree (`a11y`), layout/bounds, console/network errors, `webperf`, permanent `.spec` test.
+   - **web:** Typecheck + build + Playwright/browser A11y tree (`a11y`), layout/bounds, console/network errors, `webperf`, permanent `.spec` test. If no browser can attach (e.g., subagent session), record the L4 gap as an accepted risk and fall back to `dom-fallback` + `static`.
    - **android:** `./gradlew` lint/unit + single-owner `adb` / UI-tree check + manifest permission diff.
    - **macos:** `swift test` / `xcodebuild` (or remote macOS runner) + XCTest/entitlements audit.
    - **desktop:** Strict build + headless IPC/logic tests + WebView/display smoke check.

@@ -102,12 +102,12 @@
       "size": 2572
     },
     "skills/allrounder-workflow/SKILL.md": {
-      "sha256": "975a8e5d2b8ccbbb2df5352e6930fc9919cd82d52acae56ff9114aa07c5f4384",
-      "size": 14367
+      "sha256": "f71e126477915d85bc235deda9bb37855f00068499dd8133d577ad17408c5f56",
+      "size": 14401
     },
     "skills/allrounder-workflow/bin/allrounder.py": {
-      "sha256": "07d66dfe96963eb4284d59c6cc24095b4fdee7a5a247c1153496d661c8ec1f32",
-      "size": 108768
+      "sha256": "ffd865fcaa0b8b5e23e56b91fd551fa8e99329f1235c4f92a94eefcbc2517cfc",
+      "size": 108824
     },
     "skills/allrounder-workflow/bin/upstream_watch.py": {
       "sha256": "181e4f16a029b48f976156df66a51364051bcbb6c654ef73366610a6804f5f65",

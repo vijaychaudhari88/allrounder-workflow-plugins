@@ -59,6 +59,7 @@ class TestAllrounderDefectFixes(unittest.TestCase):
             out = allrounder.run_scaffold(dest, lane=0, target="script")
             gitignore = (dest / ".gitignore").read_text(encoding="utf-8")
             self.assertIn("workflow-run/", gitignore)
+            self.assertIn("verify/", gitignore)
             self.assertIn("node_modules/", gitignore)
             self.assertIn(".env", gitignore)
             self.assertTrue(any("git init" in w for w in out["warnings"]))
@@ -857,6 +858,20 @@ class TestPartialResultPolicy(unittest.TestCase):
         out = self._gate(["| 1 | c | GREEN | static | e |"])
         self.assertIn("invalid Result 'GREEN'", "\n".join(out["errors"]))
 
+    def test_prove_oracle_note_keeps_row_valid(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "workflow-run").mkdir()
+            (root / "workflow-run" / "P6-verify.md").write_text(
+                self._artifact(["| 1 | c | PARTIAL | static | e |"]), encoding="utf-8"
+            )
+            rc = allrounder.main([
+                "prove-oracle", "--root", str(root), "--phase", "P6", "--oracle", "static",
+                "--command", f"{sys.executable} -c pass",
+            ])
+            self.assertEqual(rc, 0)
+            self.assertEqual(allrounder._validate_artifact(root, "P6"), [])
+
     def test_malformed_row_rejected(self) -> None:
         out = self._gate(["| 1 | c | PASS |"])
         self.assertIn("malformed exit criteria row", "\n".join(out["errors"]))
@@ -927,6 +942,12 @@ class TestReceiptExcludes(unittest.TestCase):
         (self.repo / "my file.md").write_text("# Space v2\n", encoding="utf-8")
         self.assertIn("RECEIPT_STALE", self._codes())
 
+    def test_verify_ledger_does_not_stale_receipt(self) -> None:
+        self._prove()
+        (self.repo / "verify").mkdir()
+        (self.repo / "verify" / "ledger.tsv").write_text("id\tfile\tsha256\tproperty\tstatus\n", encoding="utf-8")
+        self.assertNotIn("RECEIPT_STALE", self._codes())
+
     def test_freeze_toggle_keeps_receipt(self) -> None:
         self._prove()
         (self.repo / ".allrounder-freeze").write_text("", encoding="utf-8")
@@ -989,6 +1010,7 @@ class TestProveOracle(unittest.TestCase):
             rows = [ln for ln in art.read_text(encoding="utf-8").splitlines() if ln.startswith(("| 1 ", "| 2 "))]
             self.assertNotIn("prove-oracle", rows[0])
             self.assertIn("prove-oracle rc=0", rows[1])
+            self.assertEqual(len(rows[1].split("|")[1:-1]), 5)
 
 
 class TestTranspilerFidelityVerification(unittest.TestCase):

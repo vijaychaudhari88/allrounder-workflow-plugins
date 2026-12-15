@@ -562,6 +562,7 @@ def run_scaffold(dest: Path, lane: int, target: str, force: bool = False, dry_ru
     )
     planned[".ignore"] = (
         "# Search exclusions for token-lean discovery\n"
+        "verify/\n"
         "node_modules/\n.venv/\n__pycache__/\ndist/\nbuild/\n"
         "*.lock\n*-lock.yaml\npackage-lock.json\nyarn.lock\n"
         "*.min.js\n*.min.css\n*.map\n"
@@ -570,6 +571,7 @@ def run_scaffold(dest: Path, lane: int, target: str, force: bool = False, dry_ru
     planned[".gitignore"] = (
         "# Local workflow state & generated output\n"
         "workflow-run/\n"
+        "verify/\n"
         "node_modules/\n"
         ".venv/\n"
         "__pycache__/\n"
@@ -1209,6 +1211,7 @@ def _resolve_receipt_path(root: Path) -> Path:
 
 RECEIPT_EXCLUDES = (
     "workflow-run/**",
+    "verify/**",
     ".git/allrounder/**",
     ".allrounder-freeze",
     "CONTEXT_LEDGER.md",
@@ -2245,7 +2248,7 @@ def main(argv: list[str] | None = None) -> int:
                 # Exact Oracle-column match only: # | Criterion | Result | Oracle | Evidence
                 if len(parts) == 5 and parts[3].lower() == args.oracle.lower():
                     note = f"prove-oracle rc={rc}"
-                    parts[4] = f"{parts[4]} | {note}" if parts[4] else note
+                    parts[4] = f"{parts[4]}; {note}" if parts[4] else note
                     lines[i] = "| " + " | ".join(parts) + " |"
                     updated = True
                     break

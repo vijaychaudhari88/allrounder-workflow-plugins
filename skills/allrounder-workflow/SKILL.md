@@ -103,7 +103,7 @@ The following four contracts are owned by this workflow skill and referenced by 
 - Platform notes (Termux/Android): no `/usr/bin/env` (prefer `node <entry>` over `node_modules/.bin` shims), `/tmp` may be unwritable (use `$TMPDIR`), and background processes are subject to Android limits.
 
 ### 7.5 Receipt Lifecycle (Summary)
-- `prove-run` and `check-gate` share `_compute_workspace_fingerprint(root, excludes)`. Default excludes: `workflow-run/**`, `.git/allrounder/**`, `.allrounder-freeze`, `CONTEXT_LEDGER.md`, `SPEC.md`, `SPEC-*.md` (generated output, receipt storage, lockfile, and orchestrator-owned docs); `dirty` means dirty outside the excludes.
+- `prove-run` and `check-gate` share `_compute_workspace_fingerprint(root, excludes)`. Default excludes: `workflow-run/**`, `verify/**`, `.git/allrounder/**`, `.allrounder-freeze`, `CONTEXT_LEDGER.md`, `SPEC.md`, `SPEC-*.md` (generated output, verification ledger, receipt storage, lockfile, and orchestrator-owned docs); `dirty` means dirty outside the excludes.
 - Receipt schema v2 persists `excludes` and `artifact_hashes` under `schema_version: "2.0.0"`. v1 reads with implicit empty excludes.
 - `RECEIPT_STALE` prints changed paths (v2) or generic message (v1).
 - P6 records oracle commands with `prove-run` after browser checks, then writes artifact.
